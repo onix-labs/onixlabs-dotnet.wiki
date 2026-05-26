@@ -27,9 +27,43 @@ dotnet add package OnixLabs.Core
 
 ## API Reference
 
+### Patterns and primitives
+
 | Type | Description |
 | --- | --- |
 | [Enumeration&lt;T&gt;](OnixLabs.Core.Enumeration) | Base class for the smart enumeration pattern — a class-based alternative to `enum` whose entries carry data and behaviour. |
+| [Optional&lt;T&gt;](OnixLabs.Core.Optional) | Functional optional/maybe type with `Some<T>` and `None<T>` cases, plus `OptionalEqualityComparer<T>`. |
+| [Result](OnixLabs.Core.Result) | Functional error-handling result with `Success` and `Failure` cases (railway-oriented programming). |
+| [Result&lt;T&gt;](OnixLabs.Core.Result-T) | Generic result carrying a value, with `Success<T>`, `Failure<T>`, and `ResultEqualityComparer<T>`. |
+| [Specification&lt;T&gt;](OnixLabs.Core.Specification) | Composable specification pattern over LINQ expression trees, with `CriteriaSpecification<T>`. |
+| [Preconditions](OnixLabs.Core.Preconditions) | Guard-clause helpers (`Check`, `Require`, `RequireNotNull`, and related). |
+
+### Abstractions
+
+| Type | Description |
+| --- | --- |
+| [Value semantics](OnixLabs.Core.ValueSemantics) | `IValueEquatable<T>` and `IValueComparable<T>` — value-based equality and comparison contracts. |
+| [Binary conversion](OnixLabs.Core.BinaryConvertible) | `IBinaryConvertible`, `ISpanBinaryConvertible`, and `IMemoryBinaryConvertible`. |
+
+### Collections, LINQ, and reflection
+
+| Type | Description |
+| --- | --- |
+| [Collections](OnixLabs.Core.Collections) | The `Collection` factory generators and `IEqualityComparer` extensions. |
+| [LINQ extensions](OnixLabs.Core.Linq) | `Expression`, `IEnumerable`, and `IQueryable` extensions, including specification-aware queries. |
+| [Reflection extensions](OnixLabs.Core.Reflection) | `Type` extensions for rendering C# type declarations, with `TypeDeclarationFlags`. |
+| [General extensions](OnixLabs.Core.Extensions) | Extensions for arrays, `DateTime`, comparables, parsing, objects, `Random`, sequences, and strings. |
+
+### Text and Base-N encoding
+
+| Type | Description |
+| --- | --- |
+| [Base16](OnixLabs.Core.Text.Base16) | Strongly typed Base-16 (hexadecimal) value. |
+| [Base32](OnixLabs.Core.Text.Base32) | Strongly typed Base-32 value. |
+| [Base58](OnixLabs.Core.Text.Base58) | Strongly typed Base-58 value. |
+| [Base64](OnixLabs.Core.Text.Base64) | Strongly typed Base-64 value. |
+| [Codecs and providers](OnixLabs.Core.Text.Codecs) | `IBaseCodec`, `IBaseValue`, the Base-N codecs, and their format providers. |
+| [Text extensions](OnixLabs.Core.Text.Extensions) | Extensions for `Encoding`, `ReadOnlySpan<byte>`, and `StringBuilder`. |
 
 ## Requirements
 
