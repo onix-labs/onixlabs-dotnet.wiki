@@ -16,6 +16,15 @@ dotnet add package OnixLabs.Security
 - Support for pseudo-random and cryptographically secure RNGs.
 - Configurable token alphabets (upper, lower, numeric, special characters).
 
+## API Reference
+
+All types are in the `OnixLabs.Security` namespace.
+
+| Type | Description |
+| --- | --- |
+| [SecurityToken](OnixLabs.Security.SecurityToken) | An immutable, opaque security token with content-based value equality. |
+| [SecurityTokenBuilder](OnixLabs.Security.SecurityTokenBuilder) | A fluent builder that generates a `SecurityToken` from a configurable character set using a pseudo-random or cryptographically secure random source. |
+
 ## Requirements
 
 | Item | Supported |

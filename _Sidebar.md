@@ -46,6 +46,8 @@
   - [ConversionMode](OnixLabs.Numerics.ConversionMode)
   - [ScaleMode](OnixLabs.Numerics.ScaleMode)
 - [OnixLabs.Security](OnixLabs.Security)
+  - [SecurityToken](OnixLabs.Security.SecurityToken)
+  - [SecurityTokenBuilder](OnixLabs.Security.SecurityTokenBuilder)
 - [OnixLabs.Security.Cryptography](OnixLabs.Security.Cryptography)
 
 ---
