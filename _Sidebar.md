@@ -7,11 +7,11 @@
 
 **Packages**
 
-- [OnixLabs.Core](Home#onixlabscore)
-- [OnixLabs.DependencyInjection](Home#onixlabsdependencyinjection)
-- [OnixLabs.Numerics](Home#onixlabsnumerics)
-- [OnixLabs.Security](Home#onixlabssecurity)
-- [OnixLabs.Security.Cryptography](Home#onixlabssecuritycryptography)
+- [OnixLabs.Core](OnixLabs.Core)
+- [OnixLabs.DependencyInjection](OnixLabs.DependencyInjection)
+- [OnixLabs.Numerics](OnixLabs.Numerics)
+- [OnixLabs.Security](OnixLabs.Security)
+- [OnixLabs.Security.Cryptography](OnixLabs.Security.Cryptography)
 
 ---
 
