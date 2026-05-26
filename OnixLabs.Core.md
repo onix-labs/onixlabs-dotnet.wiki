@@ -25,6 +25,12 @@ dotnet add package OnixLabs.Core
 - Strongly typed `Base16`, `Base32`, `Base58`, and `Base64` text types.
 - Extensions for `StringBuilder` and `Encoding`.
 
+## API Reference
+
+| Type | Description |
+| --- | --- |
+| [Enumeration&lt;T&gt;](OnixLabs.Core.Enumeration) | Base class for the smart enumeration pattern — a class-based alternative to `enum` whose entries carry data and behaviour. |
+
 ## Requirements
 
 | Item | Supported |

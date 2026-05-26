@@ -8,6 +8,7 @@
 **Packages**
 
 - [OnixLabs.Core](OnixLabs.Core)
+  - [Enumeration&lt;T&gt;](OnixLabs.Core.Enumeration)
 - [OnixLabs.DependencyInjection](OnixLabs.DependencyInjection)
 - [OnixLabs.Numerics](OnixLabs.Numerics)
 - [OnixLabs.Security](OnixLabs.Security)
