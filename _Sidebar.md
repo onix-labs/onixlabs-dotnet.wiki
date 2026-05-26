@@ -27,6 +27,7 @@
   - [Text: Codecs & providers](OnixLabs.Core.Text.Codecs)
   - [Text: Extensions](OnixLabs.Core.Text.Extensions)
 - [OnixLabs.DependencyInjection](OnixLabs.DependencyInjection)
+  - [IServiceCollection extensions](OnixLabs.DependencyInjection.IServiceCollectionExtensions)
 - [OnixLabs.Numerics](OnixLabs.Numerics)
 - [OnixLabs.Security](OnixLabs.Security)
 - [OnixLabs.Security.Cryptography](OnixLabs.Security.Cryptography)

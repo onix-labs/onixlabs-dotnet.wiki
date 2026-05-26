@@ -16,6 +16,12 @@ dotnet add package OnixLabs.DependencyInjection
 - Configuration-driven service lifetime selection.
 - Cleaner, more consistent registration APIs.
 
+## API Reference
+
+| Type | Description |
+| --- | --- |
+| [IServiceCollectionExtensions](OnixLabs.DependencyInjection.IServiceCollectionExtensions) | `IServiceCollection` extension methods that register keyed and unkeyed services with a configurable `ServiceLifetime` selected at the call site. |
+
 ## Requirements
 
 | Item | Supported |
