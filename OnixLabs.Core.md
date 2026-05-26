@@ -27,7 +27,11 @@ dotnet add package OnixLabs.Core
 
 ## API Reference
 
-### Patterns and primitives
+The `OnixLabs.Core` package spans several namespaces. The reference is organised by namespace below.
+
+### OnixLabs.Core
+
+Foundational patterns, primitives, abstractions, and general-purpose extensions.
 
 | Type | Description |
 | --- | --- |
@@ -37,24 +41,29 @@ dotnet add package OnixLabs.Core
 | [Result&lt;T&gt;](OnixLabs.Core.Result-T) | Generic result carrying a value, with `Success<T>`, `Failure<T>`, and `ResultEqualityComparer<T>`. |
 | [Specification&lt;T&gt;](OnixLabs.Core.Specification) | Composable specification pattern over LINQ expression trees, with `CriteriaSpecification<T>`. |
 | [Preconditions](OnixLabs.Core.Preconditions) | Guard-clause helpers (`Check`, `Require`, `RequireNotNull`, and related). |
-
-### Abstractions
-
-| Type | Description |
-| --- | --- |
 | [Value semantics](OnixLabs.Core.ValueSemantics) | `IValueEquatable<T>` and `IValueComparable<T>` — value-based equality and comparison contracts. |
 | [Binary conversion](OnixLabs.Core.BinaryConvertible) | `IBinaryConvertible`, `ISpanBinaryConvertible`, and `IMemoryBinaryConvertible`. |
+| [General extensions](OnixLabs.Core.Extensions) | Extensions for arrays, `DateTime`, comparables, parsing, objects, `Random`, sequences, and strings. |
 
-### Collections, LINQ, and reflection
+### OnixLabs.Core.Collections
 
 | Type | Description |
 | --- | --- |
-| [Collections](OnixLabs.Core.Collections) | The `Collection` factory generators and `IEqualityComparer` extensions. |
-| [LINQ extensions](OnixLabs.Core.Linq) | `Expression`, `IEnumerable`, and `IQueryable` extensions, including specification-aware queries. |
-| [Reflection extensions](OnixLabs.Core.Reflection) | `Type` extensions for rendering C# type declarations, with `TypeDeclarationFlags`. |
-| [General extensions](OnixLabs.Core.Extensions) | Extensions for arrays, `DateTime`, comparables, parsing, objects, `Random`, sequences, and strings. |
+| [Collections](OnixLabs.Core.Collections) | The `Collection` factory generators (`OnixLabs.Core.Collections`) and `IEqualityComparer` extensions (`OnixLabs.Core.Collections.Generic`). |
 
-### Text and Base-N encoding
+### OnixLabs.Core.Linq
+
+| Type | Description |
+| --- | --- |
+| [LINQ extensions](OnixLabs.Core.Linq) | `Expression`, `IEnumerable`, and `IQueryable` extensions, including specification-aware queries. |
+
+### OnixLabs.Core.Reflection
+
+| Type | Description |
+| --- | --- |
+| [Reflection extensions](OnixLabs.Core.Reflection) | `Type` extensions for rendering C# type declarations, with `TypeDeclarationFlags`. |
+
+### OnixLabs.Core.Text
 
 | Type | Description |
 | --- | --- |
