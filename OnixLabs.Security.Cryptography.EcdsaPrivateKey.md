@@ -44,7 +44,7 @@ All signing overloads accept an optional `DSASignatureFormat` parameter (default
 **Named key.** Call [`ToNamedPrivateKey()`](#tonamedprivatekey) to wrap this key in a [`NamedPrivateKey`](OnixLabs.Security.Cryptography.NamedPrivateKey) that carries the algorithm name `"ECDSA"` alongside the key bytes.
 
 > **Note**
-> `EcdsaPrivateKey` inherits [value semantics](OnixLabs.Core.ValueSemantics) from `PrivateKey`: equality and hash codes are based on the key bytes, not reference identity. Equality comparisons use constant-time byte comparison to prevent timing side-channel attacks.
+> `EcdsaPrivateKey` inherits [value semantics](OnixLabs.Core.IValueEquatable) from `PrivateKey`: equality and hash codes are based on the key bytes, not reference identity. Equality comparisons use constant-time byte comparison to prevent timing side-channel attacks.
 
 ## Examples
 
@@ -605,5 +605,5 @@ Creates a new [`NamedPrivateKey`](OnixLabs.Security.Cryptography.NamedPrivateKey
 - [PublicKey](OnixLabs.Security.Cryptography.PublicKey)
 - [DigitalSignature](OnixLabs.Security.Cryptography.DigitalSignature)
 - [NamedPrivateKey](OnixLabs.Security.Cryptography.NamedPrivateKey)
-- [Private Key Interfaces](OnixLabs.Security.Cryptography.PrivateKeyInterfaces)
+- [Private Key Interfaces](OnixLabs.Security.Cryptography.PrivateKey)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

@@ -1,0 +1,83 @@
+# Sha3Hash384 Class
+
+Represents the FIPS 202 SHA-3 384-bit fixed-length hash algorithm.
+
+| | |
+| --- | --- |
+| **Namespace** | `OnixLabs.Security.Cryptography` |
+| **Assembly** | OnixLabs.Security.Cryptography.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)) |
+| **Inheritance** | `object` → [`HashAlgorithm`](https://learn.microsoft.com/dotnet/api/system.security.cryptography.hashalgorithm) → [`Sha3`](OnixLabs.Security.Cryptography.Sha3) → `Sha3Hash384` |
+
+## Definition
+
+```csharp
+public sealed class Sha3Hash384 : Sha3
+```
+
+## Remarks
+
+`Sha3Hash384` implements the SHA3-384 variant of the FIPS 202 standard. It always produces a **384-bit (48-byte)** digest. The sponge rate is fixed at **104 bytes** and the domain-separation delimiter `0x06` (`HashDelimiter`) is applied during padding, as required by FIPS 202 for the fixed-length hash family.
+
+Because the output length is baked into the constructor, the digest size cannot be changed after construction. Use [`Sha3Shake128`](OnixLabs.Security.Cryptography.Sha3Shake128) or [`Sha3Shake256`](OnixLabs.Security.Cryptography.Sha3Shake256) if a variable-length output is needed.
+
+The preferred instantiation path is the static factory method [`Sha3.CreateSha3Hash384()`](OnixLabs.Security.Cryptography.Sha3#createsha3hash384). Constructing directly with `new Sha3Hash384()` is equivalent.
+
+Because `Sha3Hash384` extends [`HashAlgorithm`](https://learn.microsoft.com/dotnet/api/system.security.cryptography.hashalgorithm), it integrates with all BCL hashing idioms: `ComputeHash`, `TransformBlock` / `TransformFinalBlock`, the `using`-disposable pattern, and [`Hash.Compute`](OnixLabs.Security.Cryptography.Hash) all work without modification.
+
+## Examples
+
+### Computing a SHA3-384 digest
+
+```csharp
+using OnixLabs.Security.Cryptography;
+
+byte[] input = System.Text.Encoding.UTF8.GetBytes("Hello, World!");
+
+using Sha3Hash384 sha3 = Sha3.CreateSha3Hash384();
+byte[] hash = sha3.ComputeHash(input);
+
+Console.WriteLine(Convert.ToHexString(hash)); // 96 hex characters
+```
+
+### Computing a SHA3-384 digest via the Hash wrapper
+
+```csharp
+using System.Security.Cryptography;
+using OnixLabs.Security.Cryptography;
+
+byte[] input = System.Text.Encoding.UTF8.GetBytes("Hello, World!");
+
+using HashAlgorithm sha3 = new Sha3Hash384();
+Hash hash = Hash.Compute(sha3, input);
+
+Console.WriteLine(hash.Length); // 48
+```
+
+## Constructors
+
+| Constructor | Description |
+| --- | --- |
+| [`Sha3Hash384()`](#sha3hash384) | Initializes a new instance of the `Sha3Hash384` class. |
+
+---
+
+### Sha3Hash384()
+
+```csharp
+public Sha3Hash384()
+```
+
+Initializes a new instance of the `Sha3Hash384` class, configuring the Keccak sponge with a rate of **104 bytes** and a **384-bit** output length. The sponge state is reset immediately via `Initialize`.
+
+## See Also
+
+- [Sha3](OnixLabs.Security.Cryptography.Sha3) — abstract base class and factory methods
+- [Sha3Hash224](OnixLabs.Security.Cryptography.Sha3Hash224)
+- [Sha3Hash256](OnixLabs.Security.Cryptography.Sha3Hash256)
+- [Sha3Hash512](OnixLabs.Security.Cryptography.Sha3Hash512)
+- [Sha3Shake128](OnixLabs.Security.Cryptography.Sha3Shake128)
+- [Sha3Shake256](OnixLabs.Security.Cryptography.Sha3Shake256)
+- [Hash](OnixLabs.Security.Cryptography.Hash)
+- [OnixLabs.Security.Cryptography](OnixLabs.Security.Cryptography)
+- [Home](Home)
+- [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

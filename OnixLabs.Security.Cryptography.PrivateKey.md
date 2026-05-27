@@ -22,7 +22,7 @@ public abstract partial class PrivateKey : ICryptoPrimitive<PrivateKey>, IDispos
 
 Because the constructor is `protected`, only subclasses can instantiate `PrivateKey`. Three overloads accept `ReadOnlySpan<byte>`, `ReadOnlyMemory<byte>`, and `ReadOnlySequence<byte>` respectively; all three create a defensive internal copy so that the caller's buffer does not alias the stored key material.
 
-Algorithm-specific capabilities — signing data, deriving shared secrets, deriving the corresponding public key, and all import/export formats — are expressed through the key interface family described on the [Private Key Interfaces](OnixLabs.Security.Cryptography.PrivateKeyInterfaces) page. The concrete subclasses implement the appropriate combination of those interfaces.
+Algorithm-specific capabilities — signing data, deriving shared secrets, deriving the corresponding public key, and all import/export formats — are expressed through the key interface family such as [IPrivateKeyExportable](OnixLabs.Security.Cryptography.IPrivateKeyExportable), [IPrivateKeyImportable&lt;T&gt;](OnixLabs.Security.Cryptography.IPrivateKeyImportable), and the algorithm interfaces (e.g. [IEcdsaPrivateKey](OnixLabs.Security.Cryptography.IEcdsaPrivateKey)). The concrete subclasses implement the appropriate combination of those interfaces.
 
 `PrivateKey` implements `IDisposable`. Always dispose private-key instances (or use a `using` statement) to ensure the in-memory key bytes are zeroed promptly. Reading `KeyData` or any method that accesses it after disposal throws `ObjectDisposedException`.
 
@@ -31,7 +31,7 @@ Equality comparisons use `System.Security.Cryptography.CryptographicOperations.F
 `ToString()` returns a hexadecimal (Base16) encoding of the raw key bytes. An alternative encoding can be obtained by passing an `IFormatProvider` (such as a Base58 or Base64 provider) to `ToString(IFormatProvider)`. For a self-describing representation that embeds the algorithm name, call [`ToNamedPrivateKey()`](#tonamedprivatekey) to obtain a [`NamedPrivateKey`](OnixLabs.Security.Cryptography.NamedPrivateKey).
 
 > **Note**
-> `PrivateKey` uses [value semantics](OnixLabs.Core.ValueSemantics): equality and hash codes are based on the runtime type and key bytes, not reference identity. The `==` and `!=` operators are defined accordingly.
+> `PrivateKey` uses [value semantics](OnixLabs.Core.IValueEquatable): equality and hash codes are based on the runtime type and key bytes, not reference identity. The `==` and `!=` operators are defined accordingly.
 
 ## Examples
 
@@ -351,6 +351,7 @@ Performs an inequality comparison between two `PrivateKey` instances. Returns `t
 - [RsaPrivateKey](OnixLabs.Security.Cryptography.RsaPrivateKey)
 - [PublicKey](OnixLabs.Security.Cryptography.PublicKey)
 - [NamedPrivateKey](OnixLabs.Security.Cryptography.NamedPrivateKey)
-- [Private Key Interfaces](OnixLabs.Security.Cryptography.PrivateKeyInterfaces)
-- [Value semantics](OnixLabs.Core.ValueSemantics)
+- [IPrivateKeyExportable](OnixLabs.Security.Cryptography.IPrivateKeyExportable)
+- [IPrivateKeyImportable&lt;T&gt;](OnixLabs.Security.Cryptography.IPrivateKeyImportable)
+- [Value semantics](OnixLabs.Core.IValueEquatable)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

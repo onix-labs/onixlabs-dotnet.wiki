@@ -1,30 +1,31 @@
-# Cryptography Extensions
+# HashAlgorithmExtensions Class
 
-A collection of extension method classes that augment BCL cryptographic types — [`HashAlgorithm`](https://learn.microsoft.com/dotnet/api/system.security.cryptography.hashalgorithm) and [`ReadOnlySpan<byte>`](https://learn.microsoft.com/dotnet/api/system.readonlyspan-1) — with crypto-oriented helpers for computing hashes and converting spans into cryptographic primitives.
+Provides extension methods for [`HashAlgorithm`](https://learn.microsoft.com/dotnet/api/system.security.cryptography.hashalgorithm) instances, offering multi-round hash computation over byte spans, sliced byte spans, text, [`IBinaryConvertible`](OnixLabs.Core.IBinaryConvertible) data, streams, and a low-level try-pattern overload.
 
 | | |
 | --- | --- |
 | **Namespace** | `OnixLabs.Security.Cryptography` |
 | **Assembly** | OnixLabs.Security.Cryptography.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)) |
+| **Inheritance** | `object` → `HashAlgorithmExtensions` |
 
-## Remarks
-
-These classes are `public static` extension containers. They are decorated with `[EditorBrowsable(EditorBrowsableState.Never)]`, which keeps the container classes themselves out of IntelliSense lists while their extension methods remain fully usable on the receiver types. Bring them into scope with `using OnixLabs.Security.Cryptography;`.
-
-Both classes use C# 14 *extension blocks* (`extension(Receiver receiver) { ... }`), so the receiver type appears in the block declaration rather than as a `this` parameter. The signatures shown below are the call-site signatures as consumed by user code.
-
----
-
-## HashAlgorithmExtensions
-
-Extension methods for [`HashAlgorithm`](https://learn.microsoft.com/dotnet/api/system.security.cryptography.hashalgorithm) instances, providing multi-round hash computation over byte spans, sliced byte spans, text, [`IBinaryConvertible`](https://www.nuget.org/packages/OnixLabs.Core) data, and streams, together with a low-level try-pattern overload.
+## Definition
 
 ```csharp
 [EditorBrowsable(EditorBrowsableState.Never)]
 public static class HashAlgorithmExtensions
 ```
 
-### Methods
+## Remarks
+
+`HashAlgorithmExtensions` is a `public static` extension container decorated with `[EditorBrowsable(EditorBrowsableState.Never)]`, which keeps the class itself out of IntelliSense lists while its extension methods remain fully usable on `HashAlgorithm` receivers. Bring the methods into scope with `using OnixLabs.Security.Cryptography;`.
+
+The class uses C# 14 *extension blocks* (`extension(HashAlgorithm algorithm) { ... }`), so the receiver type appears in the block declaration rather than as a `this` parameter. The signatures below are the call-site signatures as consumed by user code.
+
+The `rounds` parameter available on most overloads enables iterative re-hashing: when `rounds` is `2`, the output of the first hash pass is hashed again, yielding double-hash patterns such as double-SHA-256 used in Bitcoin.
+
+The low-level `TryComputeHash` overload writes directly into a caller-allocated `Span<byte>` and follows the standard .NET try-pattern: it returns `false` without throwing when the destination buffer is too short, `rounds` is less than `1`, or any error occurs during computation.
+
+## Methods
 
 | Method | Returns | Description |
 | --- | --- | --- |
@@ -38,6 +39,8 @@ public static class HashAlgorithmExtensions
 | [`ComputeHash(Stream, int)`](#computehashstream-int) | `byte[]` | Computes the hash value for the specified `Stream`, optionally repeating for multiple rounds. |
 | [`TryComputeHash(ReadOnlySpan<byte>, Span<byte>, int, int, int, out int)`](#trycomputehashreadonlyspanbyte-spanbyte-int-int-int-out-int) | `bool` | Attempts to compute the hash value for the specified `ReadOnlySpan<byte>` into a pre-allocated destination span. |
 
+---
+
 ### ComputeHash(ReadOnlySpan&lt;byte&gt;, int)
 
 ```csharp
@@ -48,7 +51,7 @@ Computes the hash value for the specified `ReadOnlySpan<byte>` value. When `roun
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `data` | `ReadOnlySpan<byte>` | The input data to compute the hash for. |
+| `data` | [`ReadOnlySpan<byte>`](https://learn.microsoft.com/en-us/dotnet/api/system.readonlyspan-1) | The input data to compute the hash for. |
 | `rounds` | `int` | The number of rounds that the input data should be hashed. Defaults to `1`. |
 
 **Returns** — A new `byte[]` containing the computed hash value.
@@ -57,7 +60,7 @@ Computes the hash value for the specified `ReadOnlySpan<byte>` value. When `roun
 
 | Exception | Condition |
 | --- | --- |
-| `CryptographicException` | The hash could not be computed for the specified input data. |
+| [`CryptographicException`](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicexception) | The hash could not be computed for the specified input data. |
 
 ```csharp
 using System.Security.Cryptography;
@@ -66,6 +69,8 @@ byte[] data = [0x01, 0x02, 0x03];
 byte[] hash = SHA256.Create().ComputeHash((ReadOnlySpan<byte>)data);
 byte[] doubleHash = SHA256.Create().ComputeHash((ReadOnlySpan<byte>)data, rounds: 2);
 ```
+
+---
 
 ### ComputeHash(ReadOnlySpan&lt;byte&gt;, int, int, int)
 
@@ -77,7 +82,7 @@ Computes the hash value for a contiguous region of the specified `ReadOnlySpan<b
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `data` | `ReadOnlySpan<byte>` | The input data to compute the hash for. |
+| `data` | [`ReadOnlySpan<byte>`](https://learn.microsoft.com/en-us/dotnet/api/system.readonlyspan-1) | The input data to compute the hash for. |
 | `offset` | `int` | The offset into the input from which to begin using data. |
 | `count` | `int` | The number of bytes in the input to use as data. |
 | `rounds` | `int` | The number of rounds that the input data should be hashed. Defaults to `1`. |
@@ -88,13 +93,15 @@ Computes the hash value for a contiguous region of the specified `ReadOnlySpan<b
 
 | Exception | Condition |
 | --- | --- |
-| `CryptographicException` | The hash could not be computed for the specified input data. |
+| [`CryptographicException`](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicexception) | The hash could not be computed for the specified input data. |
 
 ```csharp
 byte[] data = [0x00, 0x01, 0x02, 0x03, 0x04];
 // Hash only bytes at index 1, 2, 3 (count = 3)
 byte[] hash = SHA256.Create().ComputeHash((ReadOnlySpan<byte>)data, offset: 1, count: 3);
 ```
+
+---
 
 ### ComputeHash(ReadOnlySpan&lt;char&gt;, Encoding?, int)
 
@@ -106,8 +113,8 @@ Computes the hash value for the specified `ReadOnlySpan<char>` value by first en
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `data` | `ReadOnlySpan<char>` | The input data to compute the hash for. |
-| `encoding` | `Encoding?` | The `Encoding` used to convert the character span to bytes. Defaults to `null`. |
+| `data` | [`ReadOnlySpan<char>`](https://learn.microsoft.com/en-us/dotnet/api/system.readonlyspan-1) | The input data to compute the hash for. |
+| `encoding` | [`Encoding?`](https://learn.microsoft.com/en-us/dotnet/api/system.text.encoding) | The `Encoding` used to convert the character span to bytes. Defaults to `null`. |
 | `rounds` | `int` | The number of rounds that the input data should be hashed. Defaults to `1`. |
 
 **Returns** — A new `byte[]` containing the computed hash value.
@@ -116,11 +123,13 @@ Computes the hash value for the specified `ReadOnlySpan<char>` value by first en
 
 | Exception | Condition |
 | --- | --- |
-| `CryptographicException` | The hash could not be computed for the specified input data. |
+| [`CryptographicException`](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicexception) | The hash could not be computed for the specified input data. |
 
 ```csharp
 byte[] hash = SHA256.Create().ComputeHash("hello world".AsSpan(), Encoding.UTF8);
 ```
+
+---
 
 ### ComputeHash(IBinaryConvertible, int)
 
@@ -128,11 +137,11 @@ byte[] hash = SHA256.Create().ComputeHash("hello world".AsSpan(), Encoding.UTF8)
 public byte[] ComputeHash(IBinaryConvertible data, int rounds = 1)
 ```
 
-Computes the hash value for the specified [`IBinaryConvertible`](https://www.nuget.org/packages/OnixLabs.Core) value by obtaining its underlying byte span. When `rounds` is greater than `1`, the hash is re-applied to its own output for the specified number of iterations.
+Computes the hash value for the specified [`IBinaryConvertible`](OnixLabs.Core.IBinaryConvertible) value by obtaining its underlying byte span. When `rounds` is greater than `1`, the hash is re-applied to its own output for the specified number of iterations.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `data` | `IBinaryConvertible` | The input data to compute the hash for. |
+| `data` | [`IBinaryConvertible`](OnixLabs.Core.IBinaryConvertible) | The input data to compute the hash for. |
 | `rounds` | `int` | The number of rounds that the input data should be hashed. Defaults to `1`. |
 
 **Returns** — A new `byte[]` containing the computed hash value.
@@ -141,7 +150,9 @@ Computes the hash value for the specified [`IBinaryConvertible`](https://www.nug
 
 | Exception | Condition |
 | --- | --- |
-| `CryptographicException` | The hash could not be computed for the specified input data. |
+| [`CryptographicException`](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicexception) | The hash could not be computed for the specified input data. |
+
+---
 
 ### ComputeHash(IBinaryConvertible, int, int, int)
 
@@ -149,11 +160,11 @@ Computes the hash value for the specified [`IBinaryConvertible`](https://www.nug
 public byte[] ComputeHash(IBinaryConvertible data, int offset, int count, int rounds = 1)
 ```
 
-Computes the hash value for a contiguous region of the specified [`IBinaryConvertible`](https://www.nuget.org/packages/OnixLabs.Core) value, defined by `offset` and `count`. When `rounds` is greater than `1`, the hash is re-applied to its own output for the specified number of iterations.
+Computes the hash value for a contiguous region of the specified [`IBinaryConvertible`](OnixLabs.Core.IBinaryConvertible) value, defined by `offset` and `count`. When `rounds` is greater than `1`, the hash is re-applied to its own output for the specified number of iterations.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `data` | `IBinaryConvertible` | The input data to compute the hash for. |
+| `data` | [`IBinaryConvertible`](OnixLabs.Core.IBinaryConvertible) | The input data to compute the hash for. |
 | `offset` | `int` | The offset into the input from which to begin using data. |
 | `count` | `int` | The number of bytes in the input to use as data. |
 | `rounds` | `int` | The number of rounds that the input data should be hashed. Defaults to `1`. |
@@ -164,7 +175,9 @@ Computes the hash value for a contiguous region of the specified [`IBinaryConver
 
 | Exception | Condition |
 | --- | --- |
-| `CryptographicException` | The hash could not be computed for the specified input data. |
+| [`CryptographicException`](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicexception) | The hash could not be computed for the specified input data. |
+
+---
 
 ### ComputeHash(ISpanBinaryConvertible, int)
 
@@ -172,11 +185,11 @@ Computes the hash value for a contiguous region of the specified [`IBinaryConver
 public byte[] ComputeHash(ISpanBinaryConvertible data, int rounds = 1)
 ```
 
-Computes the hash value for the specified [`ISpanBinaryConvertible`](https://www.nuget.org/packages/OnixLabs.Core) value by obtaining its underlying byte span. When `rounds` is greater than `1`, the hash is re-applied to its own output for the specified number of iterations.
+Computes the hash value for the specified [`ISpanBinaryConvertible`](OnixLabs.Core.ISpanBinaryConvertible) value by obtaining its underlying byte span. When `rounds` is greater than `1`, the hash is re-applied to its own output for the specified number of iterations.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `data` | `ISpanBinaryConvertible` | The input data to compute the hash for. |
+| `data` | [`ISpanBinaryConvertible`](OnixLabs.Core.ISpanBinaryConvertible) | The input data to compute the hash for. |
 | `rounds` | `int` | The number of rounds that the input data should be hashed. Defaults to `1`. |
 
 **Returns** — A new `byte[]` containing the computed hash value.
@@ -185,7 +198,9 @@ Computes the hash value for the specified [`ISpanBinaryConvertible`](https://www
 
 | Exception | Condition |
 | --- | --- |
-| `CryptographicException` | The hash could not be computed for the specified input data. |
+| [`CryptographicException`](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicexception) | The hash could not be computed for the specified input data. |
+
+---
 
 ### ComputeHash(ISpanBinaryConvertible, int, int, int)
 
@@ -193,11 +208,11 @@ Computes the hash value for the specified [`ISpanBinaryConvertible`](https://www
 public byte[] ComputeHash(ISpanBinaryConvertible data, int offset, int count, int rounds = 1)
 ```
 
-Computes the hash value for a contiguous region of the specified [`ISpanBinaryConvertible`](https://www.nuget.org/packages/OnixLabs.Core) value, defined by `offset` and `count`. When `rounds` is greater than `1`, the hash is re-applied to its own output for the specified number of iterations.
+Computes the hash value for a contiguous region of the specified [`ISpanBinaryConvertible`](OnixLabs.Core.ISpanBinaryConvertible) value, defined by `offset` and `count`. When `rounds` is greater than `1`, the hash is re-applied to its own output for the specified number of iterations.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `data` | `ISpanBinaryConvertible` | The input data to compute the hash for. |
+| `data` | [`ISpanBinaryConvertible`](OnixLabs.Core.ISpanBinaryConvertible) | The input data to compute the hash for. |
 | `offset` | `int` | The offset into the input from which to begin using data. |
 | `count` | `int` | The number of bytes in the input to use as data. |
 | `rounds` | `int` | The number of rounds that the input data should be hashed. Defaults to `1`. |
@@ -208,7 +223,9 @@ Computes the hash value for a contiguous region of the specified [`ISpanBinaryCo
 
 | Exception | Condition |
 | --- | --- |
-| `CryptographicException` | The hash could not be computed for the specified input data. |
+| [`CryptographicException`](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicexception) | The hash could not be computed for the specified input data. |
+
+---
 
 ### ComputeHash(Stream, int)
 
@@ -216,11 +233,11 @@ Computes the hash value for a contiguous region of the specified [`ISpanBinaryCo
 public byte[] ComputeHash(Stream stream, int rounds)
 ```
 
-Computes the hash value for the specified `Stream`. When `rounds` is greater than `1`, the hash is re-applied to its own output for the specified number of iterations.
+Computes the hash value for the specified [`Stream`](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream). When `rounds` is greater than `1`, the hash is re-applied to its own output for the specified number of iterations.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `stream` | `Stream` | The input data to compute the hash for. |
+| `stream` | [`Stream`](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream) | The input data to compute the hash for. |
 | `rounds` | `int` | The number of rounds that the input data should be hashed. |
 
 **Returns** — A new `byte[]` containing the computed hash value.
@@ -229,12 +246,14 @@ Computes the hash value for the specified `Stream`. When `rounds` is greater tha
 
 | Exception | Condition |
 | --- | --- |
-| `CryptographicException` | The hash could not be computed for the specified input data. |
+| [`CryptographicException`](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicexception) | The hash could not be computed for the specified input data. |
 
 ```csharp
 using FileStream fs = File.OpenRead("data.bin");
 byte[] hash = SHA256.Create().ComputeHash(fs, rounds: 1);
 ```
+
+---
 
 ### TryComputeHash(ReadOnlySpan&lt;byte&gt;, Span&lt;byte&gt;, int, int, int, out int)
 
@@ -246,8 +265,8 @@ Attempts to compute the hash value for the specified `ReadOnlySpan<byte>` into a
 
 | Parameter | Type | Description |
 | --- | --- | --- |
-| `source` | `ReadOnlySpan<byte>` | The input to compute the hash code for. |
-| `destination` | `Span<byte>` | The buffer to receive the hash value. |
+| `source` | [`ReadOnlySpan<byte>`](https://learn.microsoft.com/en-us/dotnet/api/system.readonlyspan-1) | The input to compute the hash code for. |
+| `destination` | [`Span<byte>`](https://learn.microsoft.com/en-us/dotnet/api/system.span-1) | The buffer to receive the hash value. |
 | `offset` | `int` | The offset into the input from which to begin using data. |
 | `count` | `int` | The number of bytes in the input to use as data. |
 | `rounds` | `int` | The number of rounds that the input data should be hashed. |
@@ -266,60 +285,12 @@ if (sha.TryComputeHash(data, dest, offset: 0, count: data.Length, rounds: 1, out
 }
 ```
 
----
-
-## ReadOnlySpanExtensions
-
-Extension methods for `ReadOnlySpan<byte>` instances, providing conversions into cryptographic primitive types defined in this library.
-
-```csharp
-[EditorBrowsable(EditorBrowsableState.Never)]
-public static class ReadOnlySpanExtensions
-```
-
-### Methods
-
-| Method | Returns | Description |
-| --- | --- | --- |
-| [`ToHash()`](#tohash) | [`Hash`](OnixLabs.Security.Cryptography.Hash) | Converts the current `ReadOnlySpan<byte>` into a new `Hash` instance. |
-| [`ToSecret()`](#tosecret) | `Secret` | Converts the current `ReadOnlySpan<byte>` into a new `Secret` instance. |
-
-### ToHash()
-
-```csharp
-public Hash ToHash()
-```
-
-Converts the current `ReadOnlySpan<byte>` into a new [`Hash`](OnixLabs.Security.Cryptography.Hash) instance by implicitly converting the span.
-
-**Returns** — A new [`Hash`](OnixLabs.Security.Cryptography.Hash) instance created from the current `ReadOnlySpan<byte>`.
-
-```csharp
-ReadOnlySpan<byte> bytes = [0xde, 0xad, 0xbe, 0xef];
-Hash hash = bytes.ToHash();
-```
-
-### ToSecret()
-
-```csharp
-public Secret ToSecret()
-```
-
-Converts the current `ReadOnlySpan<byte>` into a new `Secret` instance by implicitly converting the span.
-
-**Returns** — A new `Secret` instance created from the current `ReadOnlySpan<byte>`.
-
-```csharp
-ReadOnlySpan<byte> keyMaterial = [0x00, 0x01, 0x02, 0x03];
-Secret secret = keyMaterial.ToSecret();
-```
-
----
-
 ## See Also
 
 - [OnixLabs.Security.Cryptography](OnixLabs.Security.Cryptography)
 - [Home](Home)
+- [OnixLabs.Security.Cryptography.ReadOnlySpanExtensions](OnixLabs.Security.Cryptography.ReadOnlySpanExtensions)
 - [OnixLabs.Security.Cryptography.Hash](OnixLabs.Security.Cryptography.Hash)
+- [OnixLabs.Core.IBinaryConvertible](OnixLabs.Core.IBinaryConvertible)
 - [`HashAlgorithm` on Microsoft Docs](https://learn.microsoft.com/dotnet/api/system.security.cryptography.hashalgorithm)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

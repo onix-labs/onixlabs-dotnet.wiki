@@ -24,9 +24,9 @@ public readonly partial struct Hash :
 
 ### Producing a hash
 
-The most direct route is the family of static [`Compute`](#static-methods) overloads. Each overload accepts any [`System.Security.Cryptography.HashAlgorithm`](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.hashalgorithm) — including the SHA-3 variants provided by [`Sha3`](OnixLabs.Security.Cryptography.Sha3) — and accepts data as a `byte[]`, a `ReadOnlySpan<byte>`, a [`Stream`](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream), an [`IBinaryConvertible`](OnixLabs.Core.BinaryConvertible), an `ISpanBinaryConvertible`, or a `ReadOnlySpan<char>` with an optional `Encoding`. An optional `rounds` parameter (default `1`) causes the hash to be applied iteratively, which is useful for schemes such as double-SHA-256.
+The most direct route is the family of static [`Compute`](#static-methods) overloads. Each overload accepts any [`System.Security.Cryptography.HashAlgorithm`](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.hashalgorithm) — including the SHA-3 variants provided by [`Sha3`](OnixLabs.Security.Cryptography.Sha3) — and accepts data as a `byte[]`, a `ReadOnlySpan<byte>`, a [`Stream`](https://learn.microsoft.com/en-us/dotnet/api/system.io.stream), an [`IBinaryConvertible`](OnixLabs.Core.IBinaryConvertible), an `ISpanBinaryConvertible`, or a `ReadOnlySpan<char>` with an optional `Encoding`. An optional `rounds` parameter (default `1`) causes the hash to be applied iteratively, which is useful for schemes such as double-SHA-256.
 
-Types that implement the [`IHashable`](OnixLabs.Security.Cryptography.CryptoAbstractions) interface expose a `ComputeHash(HashAlgorithm)` method that delegates to `Hash.Compute` internally. Any `IBinaryConvertible` value can also be passed directly to the `Compute` overload that accepts that interface.
+Types that implement the [`IHashable`](OnixLabs.Security.Cryptography.IHashable) interface expose a `ComputeHash(HashAlgorithm)` method that delegates to `Hash.Compute` internally. Any `IBinaryConvertible` value can also be passed directly to the `Compute` overload that accepts that interface.
 
 ### Formatting and parsing
 
@@ -48,7 +48,7 @@ Use [`ToNamedHash`](#tonamedhashstring) to pair a `Hash` with the name of the al
 
 ### Value semantics
 
-`Hash` participates fully in C# [value semantics](OnixLabs.Core.ValueSemantics): it implements `IEquatable<Hash>`, `IComparable<Hash>`, `IComparable`, and the full set of comparison operators (`==`, `!=`, `<`, `<=`, `>`, `>=`).
+`Hash` participates fully in C# [value semantics](OnixLabs.Core.IValueEquatable): it implements `IEquatable<Hash>`, `IComparable<Hash>`, `IComparable`, and the full set of comparison operators (`==`, `!=`, `<`, `<=`, `>`, `>=`).
 
 > **Note**
 > The default value of `Hash` (produced by `default(Hash)` or an uninitialized field) has an empty byte array with `Length = 0`. It formats as an empty string and compares as less than any non-empty hash.
@@ -837,7 +837,7 @@ Implicitly converts a `ReadOnlySequence<byte>` to a `Hash` by flattening and cop
 - [Home](Home)
 - [OnixLabs.Security.Cryptography.NamedHash](OnixLabs.Security.Cryptography.NamedHash)
 - [OnixLabs.Security.Cryptography.Sha3](OnixLabs.Security.Cryptography.Sha3)
-- [OnixLabs.Security.Cryptography.CryptoAbstractions](OnixLabs.Security.Cryptography.CryptoAbstractions)
-- [OnixLabs.Core.ValueSemantics](OnixLabs.Core.ValueSemantics)
-- [OnixLabs.Core.BinaryConvertible](OnixLabs.Core.BinaryConvertible)
+- [ICryptoPrimitive](OnixLabs.Security.Cryptography.ICryptoPrimitive)
+- [IValueEquatable](OnixLabs.Core.IValueEquatable)
+- [IBinaryConvertible](OnixLabs.Core.IBinaryConvertible)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

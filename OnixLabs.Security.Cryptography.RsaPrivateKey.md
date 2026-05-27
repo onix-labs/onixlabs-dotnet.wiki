@@ -40,7 +40,7 @@ public sealed partial class RsaPrivateKey : PrivateKey, IRsaPrivateKey, ISpanPar
 `ToString()` returns the raw key bytes encoded as uppercase hexadecimal (Base16). Call [`ToNamedPrivateKey()`](#tonamedprivatekey) to obtain a [`NamedPrivateKey`](OnixLabs.Security.Cryptography.NamedPrivateKey) tagged with the algorithm name `"RSA"`.
 
 > **Note**
-> `RsaPrivateKey` inherits [value semantics](OnixLabs.Core.ValueSemantics) from `PrivateKey`: equality and hash codes are based on the runtime type and key bytes, not reference identity.
+> `RsaPrivateKey` inherits [value semantics](OnixLabs.Core.IValueEquatable) from `PrivateKey`: equality and hash codes are based on the runtime type and key bytes, not reference identity.
 
 ## Examples
 
@@ -596,6 +596,6 @@ Creates a new `RsaPrivateKey` instance from the specified `ReadOnlySequence<byte
 - [PrivateKey](OnixLabs.Security.Cryptography.PrivateKey)
 - [NamedPrivateKey](OnixLabs.Security.Cryptography.NamedPrivateKey)
 - [DigitalSignature](OnixLabs.Security.Cryptography.DigitalSignature)
-- [IRsaPrivateKey](OnixLabs.Security.Cryptography.PrivateKeyInterfaces#irsaprivatekey-interface)
-- [Private Key Interfaces](OnixLabs.Security.Cryptography.PrivateKeyInterfaces)
+- [IRsaPrivateKey](OnixLabs.Security.Cryptography.IRsaPrivateKey#irsaprivatekey-interface)
+- [Private Key Interfaces](OnixLabs.Security.Cryptography.PrivateKey)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

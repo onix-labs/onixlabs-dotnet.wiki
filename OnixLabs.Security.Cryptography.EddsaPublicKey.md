@@ -809,6 +809,6 @@ Creates a new `EddsaPublicKey` from the specified `ReadOnlySequence<byte>` value
 - [PublicKey](OnixLabs.Security.Cryptography.PublicKey)
 - [DigitalSignature](OnixLabs.Security.Cryptography.DigitalSignature)
 - [NamedPublicKey](OnixLabs.Security.Cryptography.NamedPublicKey)
-- [IEddsaPublicKey](OnixLabs.Security.Cryptography.PublicKeyInterfaces#ieddsapublickey-interface)
-- [Public Key Interfaces](OnixLabs.Security.Cryptography.PublicKeyInterfaces)
+- [IEddsaPublicKey](OnixLabs.Security.Cryptography.IEddsaPublicKey#ieddsapublickey-interface)
+- [Public Key Interfaces](OnixLabs.Security.Cryptography.PublicKey)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

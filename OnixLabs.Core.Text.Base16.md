@@ -21,7 +21,7 @@ public readonly partial struct Base16 : IBaseValue<Base16>
 
 The struct is **immutable** and has **value semantics**. The byte content is captured defensively on construction — the public constructors copy the supplied data — and equality is determined by comparing the byte content rather than the reference. Two `Base16` values are equal when their byte sequences are equal.
 
-Encoding and decoding are delegated to the Base-16 codec exposed by [OnixLabs.Core.Text.Codecs](OnixLabs.Core.Text.Codecs) (`IBaseCodec.Base16`). The Base-16 alphabet used for formatting and parsing is supplied through an `IFormatProvider`, specifically a `Base16FormatProvider` (for example `Base16FormatProvider.Invariant`, `Base16FormatProvider.Uppercase`, or `Base16FormatProvider.Lowercase`).
+Encoding and decoding are delegated to the Base-16 codec exposed by [Text](OnixLabs.Core.Text) (`IBaseCodec.Base16`). The Base-16 alphabet used for formatting and parsing is supplied through an `IFormatProvider`, specifically a `Base16FormatProvider` (for example `Base16FormatProvider.Invariant`, `Base16FormatProvider.Uppercase`, or `Base16FormatProvider.Lowercase`).
 
 > **Note**
 > The parameterless [`ToString()`](#tostring) uses `Base16FormatProvider.Invariant`, which favours lowercase output and accepts both uppercase and lowercase hexadecimal digits when parsing.
@@ -439,7 +439,7 @@ Implicitly converts the specified character sequence into a new `Base16` instanc
 
 - [OnixLabs.Core](OnixLabs.Core)
 - [Home](Home)
-- [OnixLabs.Core.Text.Codecs](OnixLabs.Core.Text.Codecs)
+- [Text](OnixLabs.Core.Text)
 - [OnixLabs.Core.Text.Base32](OnixLabs.Core.Text.Base32)
 - [OnixLabs.Core.Text.Base58](OnixLabs.Core.Text.Base58)
 - [OnixLabs.Core.Text.Base64](OnixLabs.Core.Text.Base64)

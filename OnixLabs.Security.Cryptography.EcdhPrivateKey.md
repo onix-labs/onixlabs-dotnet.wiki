@@ -931,6 +931,6 @@ Creates a new [`NamedPrivateKey`](OnixLabs.Security.Cryptography.NamedPrivateKey
 - [EcdhPublicKey](OnixLabs.Security.Cryptography.EcdhPublicKey)
 - [PrivateKey](OnixLabs.Security.Cryptography.PrivateKey)
 - [NamedPrivateKey](OnixLabs.Security.Cryptography.NamedPrivateKey)
-- [Private Key Interfaces](OnixLabs.Security.Cryptography.PrivateKeyInterfaces)
-- [Public Key Interfaces](OnixLabs.Security.Cryptography.PublicKeyInterfaces)
+- [Private Key Interfaces](OnixLabs.Security.Cryptography.PrivateKey)
+- [Public Key Interfaces](OnixLabs.Security.Cryptography.PublicKey)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

@@ -23,12 +23,12 @@ public readonly partial struct BigDecimal :
 
 `BigDecimal` is an arbitrary-precision signed decimal built on top of [`BigInteger`](https://learn.microsoft.com/dotnet/api/system.numerics.biginteger). Every value is stored as an **unscaled integer** (`UnscaledValue`) together with a non-negative **scale** that records the number of decimal digits to the right of the decimal point. For example, the value `1.23` is represented as `UnscaledValue = 123, Scale = 2`. Because neither component has a fixed bit-width there is no minimum or maximum representable value.
 
-**Equality — strict versus semantic.** Two equality modes are available through [`BigDecimalEqualityComparer`](#bigdecimalequalitycomparer-class):
+**Equality — strict versus semantic.** Two equality modes are available through [`BigDecimalEqualityComparer`](OnixLabs.Numerics.BigDecimalEqualityComparer):
 
 - **Strict** equality — used by [`Equals(BigDecimal)`](#equalsbigdecimal), [`Equals(BigDecimal, BigDecimalEqualityComparer)`](#equalsbigdecimal-bigdecimalequalitycomparer), [`GetHashCode()`](#gethashcode), and [`Equals(BigDecimal, BigDecimal)`](#equalsbigdecimal-bigdecimal) — requires the same `UnscaledValue` **and** the same `Scale`. For example, `1.20 ≠ 1.2` under strict equality.
 - **Semantic** equality — used by `operator ==` and `operator !=` — compares the numeric values, treating `1.20` and `1.2` as equal.
 
-**Ordering** is always semantic (by numeric value) and is delegated to [`BigDecimalOrdinalityComparer.Default`](#bigdecimalordinalitycomparer-class).
+**Ordering** is always semantic (by numeric value) and is delegated to [`BigDecimalOrdinalityComparer.Default`](OnixLabs.Numerics.BigDecimalOrdinalityComparer).
 
 **Constructors and conversions.** `BigDecimal` can be constructed directly from a [`BigInteger`](https://learn.microsoft.com/dotnet/api/system.numerics.biginteger) significand and scale, or from any built-in floating-point or integer type. Implicit conversion operators are provided for all standard integer types (`sbyte` through `ulong`, `Int128`, `UInt128`, `BigInteger`), `float`, `double`, and `decimal`. Explicit conversion operators narrow a `BigDecimal` back to any of those types; integer conversions truncate the fractional part and throw `OverflowException` if the integral component is out of range.
 
@@ -374,7 +374,7 @@ Gets the number of decimal digits to the right of the decimal point. Always non-
 | [`IsNegative(BigDecimal)`](#isnegativebigdecimal) | `bool` | Returns `true` if the value is negative. |
 | [`IsPositive(BigDecimal)`](#ispositivebigdecimal) | `bool` | Returns `true` if the value is positive. |
 | [`IsZero(BigDecimal)`](#iszerobigdecimal) | `bool` | Returns `true` if the value is zero. |
-| [`Equals(BigDecimal, BigDecimal)`](#equalsbigdecimal-bigdecimal-1) | `bool` | Compares two values for strict equality (same `UnscaledValue` and `Scale`). |
+| [`Equals(BigDecimal, BigDecimal)`](#equalsbigdecimal-bigdecimal) | `bool` | Compares two values for strict equality (same `UnscaledValue` and `Scale`). |
 | [`Equals(BigDecimal, BigDecimal, BigDecimalEqualityComparer)`](#equalsbigdecimal-bigdecimal-bigdecimalequalitycomparer) | `bool` | Compares two values using the specified equality comparer. |
 | [`Parse(string, IFormatProvider?)`](#parsestring-iformatprovider) | `BigDecimal` | Parses a `string` into a `BigDecimal`. |
 | [`Parse(string, NumberStyles, IFormatProvider?)`](#parsestring-numberstyles-iformatprovider) | `BigDecimal` | Parses a `string` into a `BigDecimal` using the specified number styles. |
@@ -908,7 +908,7 @@ public static bool IsZero(BigDecimal value)
 public static bool Equals(BigDecimal left, BigDecimal right)
 ```
 
-Compares two `BigDecimal` values using [`BigDecimalEqualityComparer.Strict`](#bigdecimalequalitycomparer-class). Both the `UnscaledValue` and `Scale` must be identical.
+Compares two `BigDecimal` values using [`BigDecimalEqualityComparer.Strict`](OnixLabs.Numerics.BigDecimalEqualityComparer). Both the `UnscaledValue` and `Scale` must be identical.
 
 **Returns** — `true` if the values are strictly equal; otherwise, `false`.
 
@@ -926,7 +926,7 @@ Compares two `BigDecimal` values using the specified equality comparer.
 | --- | --- | --- |
 | `left` | `BigDecimal` | The left operand. |
 | `right` | `BigDecimal` | The right operand. |
-| `comparer` | `BigDecimalEqualityComparer` | The equality comparer to use. |
+| `comparer` | [`BigDecimalEqualityComparer`](OnixLabs.Numerics.BigDecimalEqualityComparer) | The equality comparer to use. |
 
 **Returns** — `true` if the values are equal under `comparer`; otherwise, `false`.
 
@@ -1093,7 +1093,7 @@ Attempts to parse a `ReadOnlySpan<char>` using the specified number styles and f
 public int CompareTo(BigDecimal other)
 ```
 
-Compares the current instance with another `BigDecimal` value. Delegates to [`BigDecimalOrdinalityComparer.Default`](#bigdecimalordinalitycomparer-class).
+Compares the current instance with another `BigDecimal` value. Delegates to [`BigDecimalOrdinalityComparer.Default`](OnixLabs.Numerics.BigDecimalOrdinalityComparer).
 
 **Returns** — A negative integer if this instance precedes `other`, zero if they are equal in value, or a positive integer if this instance follows `other`.
 
@@ -1117,7 +1117,7 @@ Compares the current instance with another object. Behaves as [`CompareTo(BigDec
 public bool Equals(BigDecimal other)
 ```
 
-Compares this instance with `other` using [`BigDecimalEqualityComparer.Strict`](#bigdecimalequalitycomparer-class). Both `UnscaledValue` and `Scale` must match.
+Compares this instance with `other` using [`BigDecimalEqualityComparer.Strict`](OnixLabs.Numerics.BigDecimalEqualityComparer). Both `UnscaledValue` and `Scale` must match.
 
 **Returns** — `true` if strictly equal; otherwise, `false`.
 
@@ -1165,7 +1165,7 @@ Determines whether this instance is equal to another object using the specified 
 public override int GetHashCode()
 ```
 
-Returns a hash code for the current instance. The hash is computed using [`BigDecimalEqualityComparer.Strict`](#bigdecimalequalitycomparer-class), incorporating both `UnscaledValue` and `Scale`.
+Returns a hash code for the current instance. The hash is computed using [`BigDecimalEqualityComparer.Strict`](OnixLabs.Numerics.BigDecimalEqualityComparer), incorporating both `UnscaledValue` and `Scale`.
 
 **Returns** — A 32-bit signed integer hash code.
 
@@ -1865,260 +1865,13 @@ Converts a `BigDecimal` to `decimal` via a round-trip through `"E"` format with 
 | --- | --- |
 | `OverflowException` | The value is outside the range of `decimal`. |
 
----
-
-## BigDecimalEqualityComparer Class
-
-Provides equality comparison for `BigDecimal` values. Two concrete strategies are available as static fields: [`Strict`](#strict) and [`Semantic`](#semantic). The class is `abstract` with a private constructor; the only instances are the two pre-built fields, and all user-defined strategies are served through the `comparer` parameter overloads on `BigDecimal`.
-
-| | |
-| --- | --- |
-| **Namespace** | `OnixLabs.Numerics` |
-| **Assembly** | OnixLabs.Numerics.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Numerics)) |
-| **Implements** | `IEqualityComparer<BigDecimal>`, `IEqualityComparer` |
-
-### Definition
-
-```csharp
-public abstract class BigDecimalEqualityComparer : IEqualityComparer<BigDecimal>, IEqualityComparer
-```
-
-### Fields
-
-| Member | Type | Description |
-| --- | --- | --- |
-| [`Strict`](#strict) | `BigDecimalEqualityComparer` | Compares both `UnscaledValue` and `Scale`; `1.20 ≠ 1.2`. |
-| [`Semantic`](#semantic) | `BigDecimalEqualityComparer` | Compares by numeric value only; `1.20 == 1.2`. |
-
----
-
-#### Strict
-
-```csharp
-public static readonly BigDecimalEqualityComparer Strict;
-```
-
-An equality comparer that requires both `UnscaledValue` and `Scale` to be identical. Used by `BigDecimal.Equals(BigDecimal)`, `BigDecimal.GetHashCode()`, and `BigDecimal.Equals(BigDecimal, BigDecimal)`.
-
----
-
-#### Semantic
-
-```csharp
-public static readonly BigDecimalEqualityComparer Semantic;
-```
-
-An equality comparer that considers two `BigDecimal` values equal when they represent the same numeric value, regardless of scale. Used by `operator ==` and `operator !=`.
-
-### Methods
-
-| Method | Returns | Description |
-| --- | --- | --- |
-| [`Equals(BigDecimal, BigDecimal)`](#equalsbigdecimal-bigdecimal-1) | `bool` | Determines whether two `BigDecimal` values are equal. |
-| [`GetHashCode(BigDecimal)`](#gethashcodebigdecimal) | `int` | Returns a hash code for the specified `BigDecimal` value. |
-| [`Equals(object?, object?)`](#equalsobject-object) | `bool` | Determines whether two objects are equal. |
-| [`GetHashCode(object)`](#gethashcodeobject) | `int` | Returns a hash code for the specified object. |
-
----
-
-#### Equals(BigDecimal, BigDecimal)
-
-```csharp
-public abstract bool Equals(BigDecimal x, BigDecimal y)
-```
-
-Determines whether the two specified `BigDecimal` values are equal according to the comparer's strategy.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `x` | `BigDecimal` | The first value to compare. |
-| `y` | `BigDecimal` | The second value to compare. |
-
-**Returns** — `true` if the values are equal; otherwise, `false`.
-
----
-
-#### GetHashCode(BigDecimal)
-
-```csharp
-public abstract int GetHashCode(BigDecimal obj)
-```
-
-Returns a hash code for the specified `BigDecimal` value, consistent with the comparer's equality strategy.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `obj` | `BigDecimal` | The value for which to compute a hash code. |
-
-**Returns** — A 32-bit signed integer hash code.
-
----
-
-#### Equals(object?, object?)
-
-```csharp
-public new bool Equals(object? x, object? y)
-```
-
-Determines whether the two specified objects are equal. Returns `true` only when both `x` and `y` are `BigDecimal` values that are equal under this comparer's strategy.
-
-**Returns** — `true` if both are equal `BigDecimal` values; otherwise, `false`.
-
----
-
-#### GetHashCode(object)
-
-```csharp
-public int GetHashCode(object obj)
-```
-
-Returns a hash code for the specified object. Delegates to [`GetHashCode(BigDecimal)`](#gethashcodebigdecimal) when `obj` is a `BigDecimal`; otherwise delegates to `object.GetHashCode()`.
-
-**Returns** — A 32-bit signed integer hash code.
-
----
-
-## BigDecimalOrdinalityComparer Class
-
-Provides ordinal (ordering) comparison for `BigDecimal` values. The single instance is available via the [`Default`](#default) field. Ordering is always semantic, comparing the underlying numeric values regardless of scale.
-
-| | |
-| --- | --- |
-| **Namespace** | `OnixLabs.Numerics` |
-| **Assembly** | OnixLabs.Numerics.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Numerics)) |
-| **Implements** | `IComparer<BigDecimal>`, `IComparer` |
-
-### Definition
-
-```csharp
-public sealed class BigDecimalOrdinalityComparer : IComparer<BigDecimal>, IComparer
-```
-
-### Fields
-
-| Member | Type | Description |
-| --- | --- | --- |
-| [`Default`](#default) | `BigDecimalOrdinalityComparer` | The single shared instance of the ordinal comparer. |
-
----
-
-#### Default
-
-```csharp
-public static readonly BigDecimalOrdinalityComparer Default;
-```
-
-The default ordinal comparer for `BigDecimal` values. This is the only publicly accessible instance; the constructor is private.
-
-### Methods
-
-| Method | Returns | Description |
-| --- | --- | --- |
-| [`Compare(BigDecimal, BigDecimal)`](#comparebigdecimal-bigdecimal-1) | `int` | Compares two `BigDecimal` values by numeric value. |
-| [`Compare(object?, object?)`](#compareobject-object) | `int` | Compares two objects assumed to be `BigDecimal` values. |
-| [`IsEqual(BigDecimal, BigDecimal)`](#isequalbigdecimal-bigdecimal) | `bool` | Returns `true` if the two values are numerically equal. |
-| [`IsGreaterThan(BigDecimal, BigDecimal)`](#isgreaterthanbigdecimal-bigdecimal) | `bool` | Returns `true` if `left` is greater than `right`. |
-| [`IsGreaterThanOrEqual(BigDecimal, BigDecimal)`](#isgreaterthanorequalbigdecimal-bigdecimal) | `bool` | Returns `true` if `left` is greater than or equal to `right`. |
-| [`IsLessThan(BigDecimal, BigDecimal)`](#islessthanbigdecimal-bigdecimal) | `bool` | Returns `true` if `left` is less than `right`. |
-| [`IsLessThanOrEqual(BigDecimal, BigDecimal)`](#islessthanorequalbigdecimal-bigdecimal) | `bool` | Returns `true` if `left` is less than or equal to `right`. |
-
----
-
-#### Compare(BigDecimal, BigDecimal)
-
-```csharp
-public int Compare(BigDecimal x, BigDecimal y)
-```
-
-Compares two `BigDecimal` values and returns a signed integer indicating their relative order. Delegates to `NumberInfoOrdinalityComparer.Default`.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `x` | `BigDecimal` | The first value to compare. |
-| `y` | `BigDecimal` | The second value to compare. |
-
-**Returns** — A negative integer if `x < y`, zero if `x == y`, or a positive integer if `x > y`.
-
----
-
-#### Compare(object?, object?)
-
-```csharp
-public int Compare(object? x, object? y)
-```
-
-Compares two objects. Both must be `BigDecimal` values.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `x` | `object?` | The first value to compare. |
-| `y` | `object?` | The second value to compare. |
-
-**Returns** — A signed integer indicating the relative order of the two values.
-
-**Exceptions**
-
-| Exception | Condition |
-| --- | --- |
-| `ArgumentException` | `x` or `y` is not of type `BigDecimal`. |
-
----
-
-#### IsEqual(BigDecimal, BigDecimal)
-
-```csharp
-public bool IsEqual(BigDecimal left, BigDecimal right)
-```
-
-**Returns** — `true` if `left` and `right` are numerically equal; otherwise, `false`.
-
----
-
-#### IsGreaterThan(BigDecimal, BigDecimal)
-
-```csharp
-public bool IsGreaterThan(BigDecimal left, BigDecimal right)
-```
-
-**Returns** — `true` if `left` is greater than `right`; otherwise, `false`.
-
----
-
-#### IsGreaterThanOrEqual(BigDecimal, BigDecimal)
-
-```csharp
-public bool IsGreaterThanOrEqual(BigDecimal left, BigDecimal right)
-```
-
-**Returns** — `true` if `left` is greater than or equal to `right`; otherwise, `false`.
-
----
-
-#### IsLessThan(BigDecimal, BigDecimal)
-
-```csharp
-public bool IsLessThan(BigDecimal left, BigDecimal right)
-```
-
-**Returns** — `true` if `left` is less than `right`; otherwise, `false`.
-
----
-
-#### IsLessThanOrEqual(BigDecimal, BigDecimal)
-
-```csharp
-public bool IsLessThanOrEqual(BigDecimal left, BigDecimal right)
-```
-
-**Returns** — `true` if `left` is less than or equal to `right`; otherwise, `false`.
-
----
-
 ## See Also
 
 - [OnixLabs.Numerics](OnixLabs.Numerics)
 - [Home](Home)
 - [OnixLabs.Numerics.NumberInfo](OnixLabs.Numerics.NumberInfo)
+- [OnixLabs.Numerics.BigDecimalEqualityComparer](OnixLabs.Numerics.BigDecimalEqualityComparer)
+- [OnixLabs.Numerics.BigDecimalOrdinalityComparer](OnixLabs.Numerics.BigDecimalOrdinalityComparer)
 - [OnixLabs.Numerics.NumericsExtensions](OnixLabs.Numerics.NumericsExtensions)
-- [OnixLabs.Core.ValueSemantics](OnixLabs.Core.ValueSemantics)
+- [IValueEquatable](OnixLabs.Core.IValueEquatable)
 - [OnixLabs.Numerics on NuGet](https://www.nuget.org/packages/OnixLabs.Numerics)

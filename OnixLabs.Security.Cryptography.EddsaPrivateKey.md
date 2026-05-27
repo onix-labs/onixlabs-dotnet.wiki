@@ -1013,6 +1013,6 @@ Creates a new `EddsaPrivateKey` from the specified `ReadOnlySequence<byte>` valu
 - [PrivateKey](OnixLabs.Security.Cryptography.PrivateKey)
 - [DigitalSignature](OnixLabs.Security.Cryptography.DigitalSignature)
 - [NamedPrivateKey](OnixLabs.Security.Cryptography.NamedPrivateKey)
-- [IEddsaPrivateKey](OnixLabs.Security.Cryptography.PrivateKeyInterfaces#ieddsaprivatekey-interface)
-- [Private Key Interfaces](OnixLabs.Security.Cryptography.PrivateKeyInterfaces)
+- [IEddsaPrivateKey](OnixLabs.Security.Cryptography.IEddsaPrivateKey#ieddsaprivatekey-interface)
+- [Private Key Interfaces](OnixLabs.Security.Cryptography.PrivateKey)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

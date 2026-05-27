@@ -22,14 +22,14 @@ public abstract partial class PublicKey : ICryptoPrimitive<PublicKey>
 
 Key bytes are held in a `protected byte[]` field. The constructor creates a defensive internal copy from the supplied `ReadOnlySpan<byte>`, `ReadOnlyMemory<byte>`, or `ReadOnlySequence<byte>` so that the caller's buffer does not alias the stored key material. Because the constructor is `protected`, only subclasses can instantiate `PublicKey`.
 
-Algorithm-specific capabilities — signature verification, public-key import/export — are expressed through the key interface family described on the [Public Key Interfaces](OnixLabs.Security.Cryptography.PublicKeyInterfaces) page. The concrete subclasses implement the appropriate combination of those interfaces.
+Algorithm-specific capabilities — signature verification, public-key import/export — are expressed through the key interface family such as [IPublicKeyExportable](OnixLabs.Security.Cryptography.IPublicKeyExportable), [IPublicKeyImportable&lt;T&gt;](OnixLabs.Security.Cryptography.IPublicKeyImportable), and the algorithm interfaces (e.g. [IEcdsaPublicKey](OnixLabs.Security.Cryptography.IEcdsaPublicKey)). The concrete subclasses implement the appropriate combination of those interfaces.
 
 Equality comparisons use `System.Security.Cryptography.CryptographicOperations.FixedTimeEquals` to avoid timing side-channels. Two instances are equal only when they share the same runtime type and identical key bytes.
 
 `ToString()` returns a hexadecimal (Base16) encoding of the raw key bytes. An alternative encoding can be obtained by passing an `IFormatProvider` (such as a Base58 or Base64 provider) to `ToString(IFormatProvider)`. For a self-describing representation that embeds the algorithm name, call [`ToNamedPublicKey()`](#tonamedpublickey) to obtain a [`NamedPublicKey`](OnixLabs.Security.Cryptography.NamedPublicKey). A [`Hash`](OnixLabs.Security.Cryptography.Hash) of the raw key bytes can be computed directly via [`GetHash(HashAlgorithm)`](#gethashhashalgorithm), which is useful for key fingerprinting.
 
 > **Note**
-> `PublicKey` uses [value semantics](OnixLabs.Core.ValueSemantics): equality and hash codes are based on the runtime type and key bytes, not reference identity. The `==` and `!=` operators are defined accordingly.
+> `PublicKey` uses [value semantics](OnixLabs.Core.IValueEquatable): equality and hash codes are based on the runtime type and key bytes, not reference identity. The `==` and `!=` operators are defined accordingly.
 
 ## Examples
 
@@ -324,6 +324,7 @@ Performs an inequality comparison between two `PublicKey` instances. Returns `tr
 - [RsaPublicKey](OnixLabs.Security.Cryptography.RsaPublicKey)
 - [PrivateKey](OnixLabs.Security.Cryptography.PrivateKey)
 - [NamedPublicKey](OnixLabs.Security.Cryptography.NamedPublicKey)
-- [Public Key Interfaces](OnixLabs.Security.Cryptography.PublicKeyInterfaces)
-- [Value semantics](OnixLabs.Core.ValueSemantics)
+- [IPublicKeyExportable](OnixLabs.Security.Cryptography.IPublicKeyExportable)
+- [IPublicKeyImportable&lt;T&gt;](OnixLabs.Security.Cryptography.IPublicKeyImportable)
+- [Value semantics](OnixLabs.Core.IValueEquatable)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

@@ -35,15 +35,35 @@ Foundational patterns, primitives, abstractions, and general-purpose extensions.
 
 | Type | Description |
 | --- | --- |
-| [Enumeration&lt;T&gt;](OnixLabs.Core.Enumeration) | Base class for the smart enumeration pattern — a class-based alternative to `enum` whose entries carry data and behaviour. |
-| [Optional&lt;T&gt;](OnixLabs.Core.Optional) | Functional optional/maybe type with `Some<T>` and `None<T>` cases, plus `OptionalEqualityComparer<T>`. |
-| [Result](OnixLabs.Core.Result) | Functional error-handling result with `Success` and `Failure` cases (railway-oriented programming). |
-| [Result&lt;T&gt;](OnixLabs.Core.Result-T) | Generic result carrying a value, with `Success<T>`, `Failure<T>`, and `ResultEqualityComparer<T>`. |
-| [Specification&lt;T&gt;](OnixLabs.Core.Specification) | Composable specification pattern over LINQ expression trees, with `CriteriaSpecification<T>`. |
-| [Preconditions](OnixLabs.Core.Preconditions) | Guard-clause helpers (`Check`, `Require`, `RequireNotNull`, and related). |
-| [Value semantics](OnixLabs.Core.ValueSemantics) | `IValueEquatable<T>` and `IValueComparable<T>` — value-based equality and comparison contracts. |
-| [Binary conversion](OnixLabs.Core.BinaryConvertible) | `IBinaryConvertible`, `ISpanBinaryConvertible`, and `IMemoryBinaryConvertible`. |
-| [General extensions](OnixLabs.Core.Extensions) | Extensions for arrays, `DateTime`, comparables, parsing, objects, `Random`, sequences, and strings. |
+| [Enumeration&lt;T&gt;](OnixLabs.Core.Enumeration) | Base class for the smart enumeration pattern. |
+| [Optional&lt;T&gt;](OnixLabs.Core.Optional) | Functional optional/maybe base type. |
+| [Some&lt;T&gt;](OnixLabs.Core.Some) | The `Optional<T>` case representing a present value. |
+| [None&lt;T&gt;](OnixLabs.Core.None) | The `Optional<T>` case representing an absent value. |
+| [OptionalEqualityComparer&lt;T&gt;](OnixLabs.Core.OptionalEqualityComparer) | Equality comparer for `Optional<T>` values. |
+| [Result](OnixLabs.Core.Result) | Functional error-handling result (railway-oriented programming). |
+| [Success](OnixLabs.Core.Success) | The successful `Result` case. |
+| [Failure](OnixLabs.Core.Failure) | The failed `Result` case, carrying an `Exception`. |
+| [Result&lt;T&gt;](OnixLabs.Core.Result-T) | Generic result carrying a value. |
+| [Success&lt;T&gt;](OnixLabs.Core.Success-T) | The successful `Result<T>` case. |
+| [Failure&lt;T&gt;](OnixLabs.Core.Failure-T) | The failed `Result<T>` case. |
+| [ResultEqualityComparer&lt;T&gt;](OnixLabs.Core.ResultEqualityComparer) | Equality comparer for `Result<T>` values. |
+| [ResultExtensions](OnixLabs.Core.ResultExtensions) | Extension methods over `Result`/`Result<T>`, including async combinators. |
+| [Specification&lt;T&gt;](OnixLabs.Core.Specification) | Composable specification pattern over LINQ expression trees. |
+| [CriteriaSpecification&lt;T&gt;](OnixLabs.Core.CriteriaSpecification) | Concrete criteria-based specification. |
+| [Preconditions](OnixLabs.Core.Preconditions) | Guard-clause helpers (`Check`, `Require`, `RequireNotNull`). |
+| [IValueEquatable&lt;T&gt;](OnixLabs.Core.IValueEquatable) | Value-based equality contract. |
+| [IValueComparable&lt;T&gt;](OnixLabs.Core.IValueComparable) | Value-based comparison contract. |
+| [IBinaryConvertible](OnixLabs.Core.IBinaryConvertible) | Conversion to a `byte[]`. |
+| [ISpanBinaryConvertible](OnixLabs.Core.ISpanBinaryConvertible) | Conversion to a `ReadOnlySpan<byte>`. |
+| [IMemoryBinaryConvertible](OnixLabs.Core.IMemoryBinaryConvertible) | Conversion to a `ReadOnlyMemory<byte>`. |
+| [ArrayExtensions](OnixLabs.Core.ArrayExtensions) | Extensions for arrays. |
+| [ComparableExtensions](OnixLabs.Core.ComparableExtensions) | Extensions for `IComparable<T>`. |
+| [DateTimeExtensions](OnixLabs.Core.DateTimeExtensions) | Extensions for `DateTime`. |
+| [ISpanParsableExtensions](OnixLabs.Core.ISpanParsableExtensions) | Throwing parse helper for `ISpanParsable<T>`. |
+| [ObjectExtensions](OnixLabs.Core.ObjectExtensions) | Functional and conversion helpers for `object`. |
+| [RandomExtensions](OnixLabs.Core.RandomExtensions) | Extensions for `Random`. |
+| [ReadOnlySequenceExtensions](OnixLabs.Core.ReadOnlySequenceExtensions) | Extensions for `ReadOnlySequence<T>`. |
+| [StringExtensions](OnixLabs.Core.StringExtensions) | Extensions for `string`. |
 
 ### OnixLabs.Core.Collections
 
@@ -75,8 +95,20 @@ Foundational patterns, primitives, abstractions, and general-purpose extensions.
 | [Base32](OnixLabs.Core.Text.Base32) | Strongly typed Base-32 value. |
 | [Base58](OnixLabs.Core.Text.Base58) | Strongly typed Base-58 value. |
 | [Base64](OnixLabs.Core.Text.Base64) | Strongly typed Base-64 value. |
-| [Codecs and providers](OnixLabs.Core.Text.Codecs) | `IBaseCodec`, `IBaseValue`, the Base-N codecs, and their format providers. |
-| [Text extensions](OnixLabs.Core.Text.Extensions) | Extensions for `Encoding`, `ReadOnlySpan<byte>`, and `StringBuilder`. |
+| [IBaseCodec](OnixLabs.Core.Text.IBaseCodec) | Base-N codec contract (encode/decode). |
+| [IBaseValue](OnixLabs.Core.Text.IBaseValue) | Non-generic Base-N value contract. |
+| [IBaseValue&lt;T&gt;](OnixLabs.Core.Text.IBaseValue-T) | Generic Base-N value contract. |
+| [Base16Codec](OnixLabs.Core.Text.Base16Codec) | Base-16 codec. |
+| [Base32Codec](OnixLabs.Core.Text.Base32Codec) | Base-32 codec. |
+| [Base58Codec](OnixLabs.Core.Text.Base58Codec) | Base-58 codec. |
+| [Base64Codec](OnixLabs.Core.Text.Base64Codec) | Base-64 codec. |
+| [Base16FormatProvider](OnixLabs.Core.Text.Base16FormatProvider) | Base-16 format provider. |
+| [Base32FormatProvider](OnixLabs.Core.Text.Base32FormatProvider) | Base-32 format provider. |
+| [Base58FormatProvider](OnixLabs.Core.Text.Base58FormatProvider) | Base-58 format provider. |
+| [Base64FormatProvider](OnixLabs.Core.Text.Base64FormatProvider) | Base-64 format provider. |
+| [EncodingExtensions](OnixLabs.Core.Text.EncodingExtensions) | Extensions for `Encoding`. |
+| [ReadOnlySpanExtensions](OnixLabs.Core.Text.ReadOnlySpanExtensions) | Base-N conversion extensions for `ReadOnlySpan<byte>`. |
+| [StringBuilderExtensions](OnixLabs.Core.Text.StringBuilderExtensions) | Extensions for `StringBuilder`. |
 
 ## Requirements
 

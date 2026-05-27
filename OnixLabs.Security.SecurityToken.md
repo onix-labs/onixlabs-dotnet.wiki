@@ -19,7 +19,7 @@ public readonly partial struct SecurityToken(ReadOnlySpan<char> value) : IValueE
 
 `SecurityToken` is a lightweight wrapper around a sequence of characters, intended to model a security-sensitive value as a distinct type rather than a bare `string`. The value is captured from the constructor's `ReadOnlySpan<char>` and held internally as a `string`.
 
-Equality is **value-based**, in line with [`IValueEquatable<T>`](OnixLabs.Core.ValueSemantics): two tokens are equal when their character sequences are equal, and [`GetHashCode`](#gethashcode) is derived from the content. This means equal tokens produce equal hash codes and can be used safely as dictionary keys or set elements.
+Equality is **value-based**, in line with [`IValueEquatable<T>`](OnixLabs.Core.IValueEquatable): two tokens are equal when their character sequences are equal, and [`GetHashCode`](#gethashcode) is derived from the content. This means equal tokens produce equal hash codes and can be used safely as dictionary keys or set elements.
 
 The `default(SecurityToken)` value has no underlying string; it behaves as an empty token — [`Length`](#length) returns `0` and [`ToString`](#tostring) returns [`string.Empty`](https://learn.microsoft.com/dotnet/api/system.string.empty).
 
@@ -171,5 +171,5 @@ Performs an inequality comparison between two tokens. Returns `true` if `left` d
 - [OnixLabs.Security](OnixLabs.Security)
 - [Home](Home)
 - [OnixLabs.Security.SecurityTokenBuilder](OnixLabs.Security.SecurityTokenBuilder)
-- [Value semantics](OnixLabs.Core.ValueSemantics)
+- [Value semantics](OnixLabs.Core.IValueEquatable)
 - [OnixLabs.Security on NuGet](https://www.nuget.org/packages/OnixLabs.Security)

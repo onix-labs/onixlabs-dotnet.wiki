@@ -21,7 +21,7 @@ public readonly partial struct Base32 : IBaseValue<Base32>
 
 The struct is **immutable** and has **value semantics**. The byte content is captured defensively on construction — the public constructors copy the supplied data — and equality is determined by comparing the byte content rather than the reference. Two `Base32` values are equal when their byte sequences are equal.
 
-Encoding and decoding are delegated to the Base-32 codec exposed by [OnixLabs.Core.Text.Codecs](OnixLabs.Core.Text.Codecs) (`IBaseCodec.Base32`). The Base-32 alphabet used for formatting and parsing, together with whether padding is applied, is supplied through an `IFormatProvider`, specifically a `Base32FormatProvider`. The library provides unpadded and padded variants of several well-known alphabets, including `Rfc4648`, `ZBase32`, `GeoHash`, `Crockford`, and `Base32Hex`.
+Encoding and decoding are delegated to the Base-32 codec exposed by [Text](OnixLabs.Core.Text) (`IBaseCodec.Base32`). The Base-32 alphabet used for formatting and parsing, together with whether padding is applied, is supplied through an `IFormatProvider`, specifically a `Base32FormatProvider`. The library provides unpadded and padded variants of several well-known alphabets, including `Rfc4648`, `ZBase32`, `GeoHash`, `Crockford`, and `Base32Hex`.
 
 > **Note**
 > The parameterless [`ToString()`](#tostring) uses `Base32FormatProvider.Rfc4648`, the unpadded RFC 4648 alphabet.
@@ -439,7 +439,7 @@ Implicitly converts the specified character sequence into a new `Base32` instanc
 
 - [OnixLabs.Core](OnixLabs.Core)
 - [Home](Home)
-- [OnixLabs.Core.Text.Codecs](OnixLabs.Core.Text.Codecs)
+- [Text](OnixLabs.Core.Text)
 - [OnixLabs.Core.Text.Base16](OnixLabs.Core.Text.Base16)
 - [OnixLabs.Core.Text.Base58](OnixLabs.Core.Text.Base58)
 - [OnixLabs.Core.Text.Base64](OnixLabs.Core.Text.Base64)

@@ -7,7 +7,7 @@ Represents the base class for the **specification pattern**: an encapsulated, na
 | **Namespace** | `OnixLabs.Core` |
 | **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
 | **Inheritance** | `object` → `Specification<T>` |
-| **Derived** | [`CriteriaSpecification<T>`](#criteriaspecificationt-class) |
+| **Derived** | [`CriteriaSpecification<T>`](OnixLabs.Core.CriteriaSpecification) |
 
 ## Definition
 
@@ -28,7 +28,7 @@ A specification encapsulates a business rule as an object. The rule itself is ex
 - **In-memory evaluation** — call [`IsSatisfiedBy(T)`](#issatisfiedbyt) to test a single subject. The expression is compiled to a delegate on first use and cached, so repeated calls do not recompile.
 - **`IQueryable` translation** — because [`Criteria`](#criteria) is an expression tree, it can be passed directly to LINQ providers such as Entity Framework Core (`dbSet.Where(spec.Criteria)`), where it is translated into SQL and executed in the database rather than in memory.
 
-Specifications are **composable**. The logical combinators [`And`](#andspecificationt), [`Or`](#orspecificationt) and [`Not`](#not) each return a new `Specification<T>` whose `Criteria` is the corresponding combination of the operand expressions. Because composition happens at the expression-tree level (via the `And`/`Or`/`Not` expression extensions in [OnixLabs.Core.Linq](OnixLabs.Core.Linq)), the composed specification remains fully translatable by a LINQ provider.
+Specifications are **composable**. The logical combinators [`And(Specification<T>)`](#andspecificationt), [`Or(Specification<T>)`](#orspecificationt), and [`Not()`](#not) each return a new `Specification<T>` whose `Criteria` is the corresponding combination of the operand expressions. Because composition happens at the expression-tree level (via the `And`/`Or`/`Not` expression extensions in [OnixLabs.Core.Linq](OnixLabs.Core.Linq)), the composed specification remains fully translatable by a LINQ provider.
 
 Two static identity specifications are provided:
 
@@ -40,7 +40,7 @@ The static [`And(params IEnumerable<Specification<T>>)`](#andparams-ienumerables
 > **Note**
 > The compiled criteria are cached in a `Lazy<Func<T, bool>>` that uses double-checked locking, so the expression is compiled exactly once even under concurrent access.
 
-To define a concrete specification, either derive from `Specification<T>` and override [`Criteria`](#criteria), or construct a [`CriteriaSpecification<T>`](#criteriaspecificationt-class) directly from an expression.
+To define a concrete specification, either derive from `Specification<T>` and override [`Criteria`](#criteria), or construct a [`CriteriaSpecification<T>`](OnixLabs.Core.CriteriaSpecification) directly from an expression.
 
 ## Examples
 
@@ -265,90 +265,10 @@ Evaluates whether the specified subject satisfies the current specification. On 
 
 **Returns** — `true` if the subject satisfies the specification; otherwise, `false`.
 
----
-
-# CriteriaSpecification&lt;T&gt; Class
-
-Represents a specification that wraps a supplied `Expression<Func<T, bool>>` criteria directly, without requiring a dedicated derived class.
-
-| | |
-| --- | --- |
-| **Namespace** | `OnixLabs.Core` |
-| **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
-| **Inheritance** | `object` → [`Specification<T>`](#specificationt-class) → `CriteriaSpecification<T>` |
-
-## Definition
-
-```csharp
-public class CriteriaSpecification<T>(Expression<Func<T, bool>> criteria) : Specification<T>
-```
-
-### Type Parameters
-
-| Parameter | Description |
-| --- | --- |
-| `T` | The underlying type of the subject to which the specification applies. |
-
-## Remarks
-
-`CriteriaSpecification<T>` is the simplest way to create a specification: pass an expression to the primary constructor and the type exposes it as [`Criteria`](#criteria-1). It is useful when a rule does not warrant its own named class, and it is the base used internally to implement the [`And`](#andspecificationt), [`Or`](#orspecificationt) and [`Not`](#not) combinators of [`Specification<T>`](#specificationt-class).
-
-## Examples
-
-### Wrapping an expression directly
-
-```csharp
-using System;
-using System.Linq.Expressions;
-using OnixLabs.Core;
-
-public sealed record Customer(string Name, int Age, bool IsActive);
-
-Specification<Customer> isAdult = new CriteriaSpecification<Customer>(customer => customer.Age >= 18);
-
-bool result = isAdult.IsSatisfiedBy(new Customer("Alice", 30, true)); // true
-
-// Wrapped specifications compose just like derived ones.
-Specification<Customer> activeAdult = isAdult
-    .And(new CriteriaSpecification<Customer>(customer => customer.IsActive));
-```
-
-## Constructors
-
-| Constructor | Description |
-| --- | --- |
-| [`CriteriaSpecification(Expression<Func<T, bool>>)`](#criteriaspecificationexpressionfunct-bool) | Initializes a new instance of the `CriteriaSpecification<T>` class with the specified criteria. |
-
-### CriteriaSpecification(Expression&lt;Func&lt;T, bool&gt;&gt;)
-
-```csharp
-public CriteriaSpecification(Expression<Func<T, bool>> criteria)
-```
-
-Initializes a new instance of the `CriteriaSpecification<T>` class that wraps the specified expression criteria.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `criteria` | `Expression<Func<T, bool>>` | The expression criteria to wrap. |
-
-## Properties
-
-| Property | Type | Description |
-| --- | --- | --- |
-| [`Criteria`](#criteria-1) | `Expression<Func<T, bool>>` | Gets the wrapped expression criteria of the current specification. |
-
-### Criteria
-
-```csharp
-public override Expression<Func<T, bool>> Criteria { get; }
-```
-
-Gets the expression criteria supplied to the constructor. Overrides [`Specification<T>.Criteria`](#criteria).
-
 ## See Also
 
 - [OnixLabs.Core](OnixLabs.Core)
 - [Home](Home)
+- [CriteriaSpecification&lt;T&gt;](OnixLabs.Core.CriteriaSpecification)
 - [OnixLabs.Core.Linq](OnixLabs.Core.Linq)
-- [OnixLabs.Core.Preconditions](OnixLabs.Core.Preconditions)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)

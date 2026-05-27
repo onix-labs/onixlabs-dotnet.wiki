@@ -38,7 +38,7 @@ Both families also have hash variants (`IsHashValid` / `VerifyHash`) that accept
 **Named key.** Call [`ToNamedPublicKey()`](#tonamedpublickey) to wrap this key in a [`NamedPublicKey`](OnixLabs.Security.Cryptography.NamedPublicKey) that carries the algorithm name `"ECDSA"` alongside the key bytes.
 
 > **Note**
-> `EcdsaPublicKey` inherits [value semantics](OnixLabs.Core.ValueSemantics) from `PublicKey`: equality and hash codes are based on the key bytes, not reference identity. Equality comparisons use constant-time byte comparison to prevent timing side-channel attacks.
+> `EcdsaPublicKey` inherits [value semantics](OnixLabs.Core.IValueEquatable) from `PublicKey`: equality and hash codes are based on the key bytes, not reference identity. Equality comparisons use constant-time byte comparison to prevent timing side-channel attacks.
 
 ## Examples
 
@@ -534,5 +534,5 @@ Creates a new [`NamedPublicKey`](OnixLabs.Security.Cryptography.NamedPublicKey) 
 - [PublicKey](OnixLabs.Security.Cryptography.PublicKey)
 - [DigitalSignature](OnixLabs.Security.Cryptography.DigitalSignature)
 - [NamedPublicKey](OnixLabs.Security.Cryptography.NamedPublicKey)
-- [Public Key Interfaces](OnixLabs.Security.Cryptography.PublicKeyInterfaces)
+- [Public Key Interfaces](OnixLabs.Security.Cryptography.PublicKey)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

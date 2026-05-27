@@ -499,5 +499,5 @@ Determines whether two `Secret` values are not equal. Returns `true` if `left` i
 - [Home](Home)
 - [OnixLabs.Security.Cryptography.Salt](OnixLabs.Security.Cryptography.Salt)
 - [OnixLabs.Security.Cryptography.Hash](OnixLabs.Security.Cryptography.Hash)
-- [OnixLabs.Core.ValueSemantics](OnixLabs.Core.ValueSemantics)
+- [IValueEquatable](OnixLabs.Core.IValueEquatable)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

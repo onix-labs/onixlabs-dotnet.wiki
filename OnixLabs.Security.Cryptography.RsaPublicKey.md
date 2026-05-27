@@ -43,7 +43,7 @@ Signatures may be supplied as either a raw `ReadOnlySpan<byte>` or a [`DigitalSi
 `ToString()` returns the raw key bytes encoded as uppercase hexadecimal (Base16). Call [`ToNamedPublicKey()`](#tonamedpublickey) to obtain a [`NamedPublicKey`](OnixLabs.Security.Cryptography.NamedPublicKey) tagged with the algorithm name `"RSA"`. A key fingerprint can be computed via the inherited `GetHash(HashAlgorithm)` method.
 
 > **Note**
-> `RsaPublicKey` inherits [value semantics](OnixLabs.Core.ValueSemantics) from `PublicKey`: equality and hash codes are based on the runtime type and key bytes, not reference identity.
+> `RsaPublicKey` inherits [value semantics](OnixLabs.Core.IValueEquatable) from `PublicKey`: equality and hash codes are based on the runtime type and key bytes, not reference identity.
 
 ## Examples
 
@@ -538,6 +538,6 @@ Creates a new `RsaPublicKey` instance from the specified `ReadOnlySequence<byte>
 - [PublicKey](OnixLabs.Security.Cryptography.PublicKey)
 - [NamedPublicKey](OnixLabs.Security.Cryptography.NamedPublicKey)
 - [DigitalSignature](OnixLabs.Security.Cryptography.DigitalSignature)
-- [IRsaPublicKey](OnixLabs.Security.Cryptography.PublicKeyInterfaces#irsapublickey-interface)
-- [Public Key Interfaces](OnixLabs.Security.Cryptography.PublicKeyInterfaces)
+- [IRsaPublicKey](OnixLabs.Security.Cryptography.IRsaPublicKey#irsapublickey-interface)
+- [Public Key Interfaces](OnixLabs.Security.Cryptography.PublicKey)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

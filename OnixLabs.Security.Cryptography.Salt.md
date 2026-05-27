@@ -334,5 +334,5 @@ Determines whether two `Salt` values are not equal. Returns `true` if `left` is 
 - [Home](Home)
 - [OnixLabs.Security.Cryptography.Secret](OnixLabs.Security.Cryptography.Secret)
 - [OnixLabs.Security.Cryptography.Hash](OnixLabs.Security.Cryptography.Hash)
-- [OnixLabs.Core.ValueSemantics](OnixLabs.Core.ValueSemantics)
+- [IValueEquatable](OnixLabs.Core.IValueEquatable)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)

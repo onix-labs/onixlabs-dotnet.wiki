@@ -27,8 +27,12 @@ All types are in the `OnixLabs.Numerics` namespace.
 
 | Type | Description |
 | --- | --- |
-| [BigDecimal](OnixLabs.Numerics.BigDecimal) | Arbitrary-precision decimal built on generic math, with strict and semantic equality. Includes `BigDecimalEqualityComparer` and `BigDecimalOrdinalityComparer`. |
-| [NumberInfo](OnixLabs.Numerics.NumberInfo) | Dissects a rational number into its constituent parts (unscaled value, scale, significand, exponent, sign, precision). Includes `NumberInfoEqualityComparer` and `NumberInfoOrdinalityComparer`. |
+| [BigDecimal](OnixLabs.Numerics.BigDecimal) | Arbitrary-precision decimal built on generic math, with strict and semantic equality. |
+| [BigDecimalEqualityComparer](OnixLabs.Numerics.BigDecimalEqualityComparer) | Strict/semantic equality comparer for `BigDecimal`. |
+| [BigDecimalOrdinalityComparer](OnixLabs.Numerics.BigDecimalOrdinalityComparer) | Ordinal comparer for `BigDecimal`. |
+| [NumberInfo](OnixLabs.Numerics.NumberInfo) | Dissects a rational number into its constituent parts (unscaled value, scale, significand, exponent, sign, precision). |
+| [NumberInfoEqualityComparer](OnixLabs.Numerics.NumberInfoEqualityComparer) | Strict/semantic equality comparer for `NumberInfo`. |
+| [NumberInfoOrdinalityComparer](OnixLabs.Numerics.NumberInfoOrdinalityComparer) | Ordinal comparer for `NumberInfo`. |
 
 ### Extended-width integers
 

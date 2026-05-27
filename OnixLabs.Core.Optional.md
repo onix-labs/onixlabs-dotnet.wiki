@@ -8,7 +8,7 @@ Represents an **optional value** — a functional *Optional* (also known as *May
 | **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
 | **Inheritance** | `object` → `Optional<T>` |
 | **Implements** | `IValueEquatable<Optional<T>>` (and therefore `IEquatable<Optional<T>>`) |
-| **Derived** | [`Some<T>`](#somet-class), [`None<T>`](#nonet-class) |
+| **Derived** | [`Some<T>`](OnixLabs.Core.Some), [`None<T>`](OnixLabs.Core.None) |
 
 ## Definition
 
@@ -27,8 +27,8 @@ public abstract class Optional<T> : IValueEquatable<Optional<T>>
 
 `Optional<T>` models the **Optional / Maybe pattern** as a closed (discriminated) hierarchy with exactly two cases:
 
-- [`Some<T>`](#somet-class) — a *present* value, holding the underlying `T` in its [`Value`](#value) property.
-- [`None<T>`](#nonet-class) — an *absent* value, carrying no data.
+- [`Some<T>`](OnixLabs.Core.Some) — a *present* value, holding the underlying `T` in its `Value` property.
+- [`None<T>`](OnixLabs.Core.None) — an *absent* value, carrying no data.
 
 The base constructor is `internal`, and both cases are `sealed`, so the only instances that can exist are `Some<T>` and `None<T>`. This lets you pattern-match exhaustively over the two cases, or use the [`Match`](#matchactiont-action), [`Select`](#selecttresultfunct-tresult), and [`SelectMany`](#selectmanytresultfunct-optionaltresult) methods to operate on the value without ever touching `null`.
 
@@ -42,7 +42,13 @@ There are several ways to construct an `Optional<T>`, and they differ in how the
 > **Note**
 > Choose the construction style by intent. Prefer [`Of(T?)`](#oft) when value-type defaults should be treated as absent (for example, dictionary-lookup or struct-default APIs). Prefer [`Some`](#somet) or the implicit conversion when only `null` should be treated as absent.
 
-Equality is **value-based** and delegates to [`OptionalEqualityComparer<T>`](#optionalequalitycomparert-class): two `None` instances are equal, a `Some` is never equal to a `None`, and two `Some` instances are equal when their underlying values are equal. [`GetHashCode()`](#gethashcode) returns the hash of the underlying value for `Some`, and `0` for `None`. [`ToString()`](#tostring) returns the underlying value's string representation for `Some`, and `"None"` for `None`.
+Equality is **value-based** and delegates to [`OptionalEqualityComparer<T>`](OnixLabs.Core.OptionalEqualityComparer): two `None` instances are equal, a `Some` is never equal to a `None`, and two `Some` instances are equal when their underlying values are equal. [`GetHashCode()`](#gethashcode) returns the hash of the underlying value for `Some`, and `0` for `None`. [`ToString()`](#tostring) returns the underlying value's string representation for `Some`, and `"None"` for `None`.
+
+The concrete cases are documented on their own pages:
+
+- [`Some<T>`](OnixLabs.Core.Some) — the present case.
+- [`None<T>`](OnixLabs.Core.None) — the absent case.
+- [`OptionalEqualityComparer<T>`](OnixLabs.Core.OptionalEqualityComparer) — the equality comparer used by `Optional<T>.Equals` and the equality operators.
 
 ## Examples
 
@@ -108,7 +114,7 @@ string orDefault = Optional<string>.None.GetValueOrDefault("fallback"); // "fall
 public static readonly None<T> None
 ```
 
-The shared [`None<T>`](#nonet-class) singleton instance representing an absent optional value for the type `T`.
+The shared [`None<T>`](OnixLabs.Core.None) singleton instance representing an absent optional value for the type `T`.
 
 ## Properties
 
@@ -124,7 +130,7 @@ public bool HasValue { get; }
 
 Gets a value indicating whether the underlying value of the current `Optional<T>` instance is present.
 
-**Returns** — `true` if the current instance is a [`Some<T>`](#somet-class); otherwise, `false`.
+**Returns** — `true` if the current instance is a [`Some<T>`](OnixLabs.Core.Some); otherwise, `false`.
 
 ## Methods
 
@@ -132,8 +138,8 @@ Gets a value indicating whether the underlying value of the current `Optional<T>
 
 | Method | Returns | Description |
 | --- | --- | --- |
-| [`IsNone(Optional<T>)`](#isnoneoptionalt) | `bool` | Determines whether the specified instance is [`None<T>`](#nonet-class). |
-| [`IsSome(Optional<T>)`](#issomeoptionalt) | `bool` | Determines whether the specified instance is [`Some<T>`](#somet-class). |
+| [`IsNone(Optional<T>)`](#isnoneoptionalt) | `bool` | Determines whether the specified instance is [`None<T>`](OnixLabs.Core.None). |
+| [`IsSome(Optional<T>)`](#issomeoptionalt) | `bool` | Determines whether the specified instance is [`Some<T>`](OnixLabs.Core.Some). |
 | [`Of(T?)`](#oft) | `Optional<T>` | Creates an optional value, treating `null`/`default` as absent. |
 | [`Of<TStruct>(TStruct?)`](#oftstructtstruct) | `Optional<TStruct>` | Lifts a `Nullable<TStruct>` into an optional value. |
 | [`Some(T)`](#somet) | `Some<T>` | Creates a present optional value from a non-`null` value. |
@@ -163,13 +169,13 @@ Gets a value indicating whether the underlying value of the current `Optional<T>
 public static bool IsNone(Optional<T> value)
 ```
 
-Determines whether the specified `Optional<T>` instance is [`None<T>`](#nonet-class).
+Determines whether the specified `Optional<T>` instance is [`None<T>`](OnixLabs.Core.None).
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `value` | `Optional<T>` | The optional value to check. |
 
-**Returns** — `true` if `value` is a [`None<T>`](#nonet-class); otherwise, `false`.
+**Returns** — `true` if `value` is a [`None<T>`](OnixLabs.Core.None); otherwise, `false`.
 
 ### IsSome(Optional&lt;T&gt;)
 
@@ -177,13 +183,13 @@ Determines whether the specified `Optional<T>` instance is [`None<T>`](#nonet-cl
 public static bool IsSome(Optional<T> value)
 ```
 
-Determines whether the specified `Optional<T>` instance is [`Some<T>`](#somet-class).
+Determines whether the specified `Optional<T>` instance is [`Some<T>`](OnixLabs.Core.Some).
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `value` | `Optional<T>` | The optional value to check. |
 
-**Returns** — `true` if `value` is a [`Some<T>`](#somet-class); otherwise, `false`.
+**Returns** — `true` if `value` is a [`Some<T>`](OnixLabs.Core.Some); otherwise, `false`.
 
 ### Of(T?)
 
@@ -224,13 +230,13 @@ Creates a new `Optional<TStruct>` instance from a `Nullable<TStruct>`, where the
 public static Some<T> Some(T value)
 ```
 
-Creates a new [`Some<T>`](#somet-class) instance wrapping the specified non-`null` value. Unlike [`Of(T?)`](#oft), value-type defaults (for example `0`) are preserved as `Some`.
+Creates a new [`Some<T>`](OnixLabs.Core.Some) instance wrapping the specified non-`null` value. Unlike [`Of(T?)`](#oft), value-type defaults (for example `0`) are preserved as `Some`.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `value` | `T` | The underlying optional value. Must not be `null`. |
 
-**Returns** — A [`Some<T>`](#somet-class) instance holding `value`.
+**Returns** — A [`Some<T>`](OnixLabs.Core.Some) instance holding `value`.
 
 **Exceptions**
 
@@ -244,7 +250,7 @@ Creates a new [`Some<T>`](#somet-class) instance wrapping the specified non-`nul
 public bool Equals(Optional<T>? other)
 ```
 
-Determines whether the current instance is equal to another `Optional<T>` instance, delegating to [`OptionalEqualityComparer<T>.Default`](#default). Two `None` instances are equal; a `Some` and a `None` are not equal; two `Some` instances are equal when their underlying values are equal.
+Determines whether the current instance is equal to another `Optional<T>` instance, delegating to [`OptionalEqualityComparer<T>.Default`](OnixLabs.Core.OptionalEqualityComparer#default). Two `None` instances are equal; a `Some` and a `None` are not equal; two `Some` instances are equal when their underlying values are equal.
 
 **Returns** — `true` if the instances are equal; otherwise, `false`.
 
@@ -264,7 +270,7 @@ Determines whether the current instance is equal to another object. Behaves as [
 public sealed override int GetHashCode()
 ```
 
-Returns a hash code for the current instance. For a [`Some<T>`](#somet-class), returns the hash code of the underlying value; for a [`None<T>`](#nonet-class), returns `0`.
+Returns a hash code for the current instance. For a [`Some<T>`](OnixLabs.Core.Some), returns the hash code of the underlying value; for a [`None<T>`](OnixLabs.Core.None), returns `0`.
 
 **Returns** — A 32-bit signed integer hash code.
 
@@ -276,7 +282,7 @@ public T? GetValueOrDefault()
 
 Gets the underlying value if present; otherwise returns the default value of `T`.
 
-**Returns** — The underlying value if the current instance is a [`Some<T>`](#somet-class); otherwise `default(T)`.
+**Returns** — The underlying value if the current instance is a [`Some<T>`](OnixLabs.Core.Some); otherwise `default(T)`.
 
 ### GetValueOrDefault(T)
 
@@ -290,7 +296,7 @@ Gets the underlying value if present; otherwise returns the specified default va
 | --- | --- | --- |
 | `defaultValue` | `T` | The default value to return when the underlying value is absent. |
 
-**Returns** — The underlying value if the current instance is a [`Some<T>`](#somet-class); otherwise `defaultValue`.
+**Returns** — The underlying value if the current instance is a [`Some<T>`](OnixLabs.Core.Some); otherwise `defaultValue`.
 
 ### GetValueOrThrow()
 
@@ -300,13 +306,13 @@ public T GetValueOrThrow()
 
 Gets the underlying value if present; otherwise throws.
 
-**Returns** — The underlying value held by the current [`Some<T>`](#somet-class).
+**Returns** — The underlying value held by the current [`Some<T>`](OnixLabs.Core.Some).
 
 **Exceptions**
 
 | Exception | Condition |
 | --- | --- |
-| `InvalidOperationException` | The underlying value is absent (the current instance is a [`None<T>`](#nonet-class)). |
+| `InvalidOperationException` | The underlying value is absent (the current instance is a [`None<T>`](OnixLabs.Core.None)). |
 
 ### Match(Action&lt;T&gt;, Action)
 
@@ -394,7 +400,7 @@ Wraps the current instance into a new, successful [`Result<T>`](OnixLabs.Core.Re
 public sealed override string ToString()
 ```
 
-Returns the string representation of the current instance. For a [`Some<T>`](#somet-class), returns the underlying value's `ToString()` (or `string.Empty` if that returns `null`); for a [`None<T>`](#nonet-class), returns `"None"`.
+Returns the string representation of the current instance. For a [`Some<T>`](OnixLabs.Core.Some), returns the underlying value's `ToString()` (or `string.Empty` if that returns `null`); for a [`None<T>`](OnixLabs.Core.None), returns `"None"`.
 
 **Returns** — The string representation of the underlying value, or `"None"`.
 
@@ -449,183 +455,13 @@ public static bool operator !=(Optional<T>? left, Optional<T>? right)
 
 Performs an inequality comparison between two instances. Returns `true` if `left` is not equal to `right`; otherwise, `false`.
 
----
-
-# Some&lt;T&gt; Class
-
-Represents a **present** optional value — the case of [`Optional<T>`](#optionalt-class) that holds an underlying value.
-
-| | |
-| --- | --- |
-| **Namespace** | `OnixLabs.Core` |
-| **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
-| **Inheritance** | `object` → `Optional<T>` → `Some<T>` |
-
-## Definition
-
-```csharp
-public sealed class Some<T> : Optional<T>
-    where T : notnull
-```
-
-## Remarks
-
-`Some<T>` is one of the two cases of [`Optional<T>`](#optionalt-class) and signifies that a value is present. Instances are created through [`Optional<T>.Some(T)`](#somet), [`Optional<T>.Of(T?)`](#oft) (for non-default values), or the [implicit conversion](#implicit-operator-optionaltt) — the constructor is `internal`, so `Some<T>` cannot be instantiated directly. The wrapped value is exposed through the [`Value`](#value) property.
-
-## Properties
-
-| Property | Type | Description |
-| --- | --- | --- |
-| [`Value`](#value) | `T` | Gets the underlying optional value held by this instance. |
-
-### Value
-
-```csharp
-public T Value { get; }
-```
-
-Gets the underlying value held by the current `Some<T>` instance. This value is guaranteed to be non-`null`.
-
-**Returns** — The underlying optional value.
-
----
-
-# None&lt;T&gt; Class
-
-Represents an **absent** optional value — the case of [`Optional<T>`](#optionalt-class) that holds no value.
-
-| | |
-| --- | --- |
-| **Namespace** | `OnixLabs.Core` |
-| **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
-| **Inheritance** | `object` → `Optional<T>` → `None<T>` |
-
-## Definition
-
-```csharp
-public sealed class None<T> : Optional<T>
-    where T : notnull
-```
-
-## Remarks
-
-`None<T>` is one of the two cases of [`Optional<T>`](#optionalt-class) and signifies that no value is present. It carries no data and exposes no public members of its own. Its constructor is `private`, and a single shared instance is reused for each `T`, accessible through the static [`Optional<T>.None`](#none) field. Use `IsNone`, `HasValue`, or pattern matching to detect the absent case.
-
----
-
-# OptionalEqualityComparer&lt;T&gt; Class
-
-Represents an equality comparer for comparing [`Optional<T>`](#optionalt-class) instances by value.
-
-| | |
-| --- | --- |
-| **Namespace** | `OnixLabs.Core` |
-| **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
-| **Inheritance** | `object` → `OptionalEqualityComparer<T>` |
-| **Implements** | `IEqualityComparer<Optional<T>>` |
-
-## Definition
-
-```csharp
-public sealed class OptionalEqualityComparer<T>(EqualityComparer<T>? valueEqualityComparer = null)
-    : IEqualityComparer<Optional<T>>
-    where T : notnull
-```
-
-### Type Parameters
-
-| Parameter | Description |
-| --- | --- |
-| `T` | The underlying type of the `Optional<T>` instances being compared. Constrained to `notnull`. |
-
-## Remarks
-
-`OptionalEqualityComparer<T>` defines the value-equality semantics used by [`Optional<T>.Equals`](#equalsoptionalt) and the equality operators. It compares two optional values by case and then by underlying value:
-
-- Two `null` references, or the same reference, are equal.
-- Two [`None<T>`](#nonet-class) instances are equal.
-- A [`Some<T>`](#somet-class) and a [`None<T>`](#nonet-class) are never equal.
-- Two [`Some<T>`](#somet-class) instances are equal when their underlying values are equal, as determined by the supplied `valueEqualityComparer`, or `EqualityComparer<T>.Default` if none was supplied.
-
-The primary constructor accepts an optional `EqualityComparer<T>` used to compare the underlying values; pass a custom comparer to override the default value-equality behaviour. The [`Default`](#default) static field exposes a shared instance that uses `EqualityComparer<T>.Default`.
-
-## Examples
-
-```csharp
-using OnixLabs.Core;
-using System;
-using System.Collections.Generic;
-
-// Case-insensitive comparison of the underlying string values.
-var comparer = new OptionalEqualityComparer<string>(
-    EqualityComparer<string>.Create((x, y) => string.Equals(x, y, StringComparison.OrdinalIgnoreCase)));
-
-Optional<string> a = "HELLO";
-Optional<string> b = "hello";
-
-bool equal = comparer.Equals(a, b); // true
-
-// The default comparer is used by Optional<T> equality.
-bool defaultEqual = OptionalEqualityComparer<int>.Default.Equals(
-    Optional<int>.Some(1),
-    Optional<int>.Some(1)); // true
-```
-
-## Fields
-
-| Field | Type | Description |
-| --- | --- | --- |
-| [`Default`](#default) | `OptionalEqualityComparer<T>` | The default comparer instance. |
-
-### Default
-
-```csharp
-public static readonly OptionalEqualityComparer<T> Default
-```
-
-The default `OptionalEqualityComparer<T>` instance, which compares underlying values using `EqualityComparer<T>.Default`. This is the comparer used by [`Optional<T>.Equals`](#equalsoptionalt).
-
-## Methods
-
-| Method | Returns | Description |
-| --- | --- | --- |
-| [`Equals(Optional<T>?, Optional<T>?)`](#equalsoptionalt-optionalt) | `bool` | Determines whether two optional values are equal. |
-| [`GetHashCode(Optional<T>)`](#gethashcodeoptionalt) | `int` | Returns a hash code for the specified optional value. |
-
-### Equals(Optional&lt;T&gt;?, Optional&lt;T&gt;?)
-
-```csharp
-public bool Equals(Optional<T>? x, Optional<T>? y)
-```
-
-Determines whether two `Optional<T>` instances are equal, following the case-and-value semantics described in the [Remarks](#remarks-3).
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `x` | `Optional<T>?` | The first optional value to compare. |
-| `y` | `Optional<T>?` | The second optional value to compare. |
-
-**Returns** — `true` if `x` and `y` are equal; otherwise, `false`.
-
-### GetHashCode(Optional&lt;T&gt;)
-
-```csharp
-public int GetHashCode(Optional<T> obj)
-```
-
-Returns a hash code for the specified `Optional<T>` instance. For a [`Some<T>`](#somet-class), returns the hash code of its underlying value (computed using the configured value comparer or `EqualityComparer<T>.Default`); for a [`None<T>`](#nonet-class), returns `0`.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `obj` | `Optional<T>` | The optional value for which to obtain a hash code. |
-
-**Returns** — A 32-bit signed integer hash code.
-
 ## See Also
 
+- [Some&lt;T&gt;](OnixLabs.Core.Some)
+- [None&lt;T&gt;](OnixLabs.Core.None)
+- [OptionalEqualityComparer&lt;T&gt;](OnixLabs.Core.OptionalEqualityComparer)
 - [OnixLabs.Core](OnixLabs.Core)
 - [Home](Home)
 - [OnixLabs.Core.Result](OnixLabs.Core.Result)
 - [Result&lt;T&gt;](OnixLabs.Core.Result-T)
-- [OnixLabs.Core.ValueSemantics](OnixLabs.Core.ValueSemantics)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)

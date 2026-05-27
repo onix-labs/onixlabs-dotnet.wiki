@@ -7,7 +7,7 @@ Represents the abstract base class for the FIPS 202 SHA-3 family of hash algorit
 | **Namespace** | `OnixLabs.Security.Cryptography` |
 | **Assembly** | OnixLabs.Security.Cryptography.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)) |
 | **Inheritance** | `object` → `HashAlgorithm` → `Sha3` |
-| **Derived** | [`Sha3Hash224`](#sha3hash224), [`Sha3Hash256`](#sha3hash256), [`Sha3Hash384`](#sha3hash384), [`Sha3Hash512`](#sha3hash512), [`Sha3Shake128`](#sha3shake128-class), [`Sha3Shake256`](#sha3shake256-class) |
+| **Derived** | [`Sha3Hash224`](OnixLabs.Security.Cryptography.Sha3Hash224), [`Sha3Hash256`](OnixLabs.Security.Cryptography.Sha3Hash256), [`Sha3Hash384`](OnixLabs.Security.Cryptography.Sha3Hash384), [`Sha3Hash512`](OnixLabs.Security.Cryptography.Sha3Hash512), [`Sha3Shake128`](OnixLabs.Security.Cryptography.Sha3Shake128), [`Sha3Shake256`](OnixLabs.Security.Cryptography.Sha3Shake256) |
 
 ## Definition
 
@@ -21,8 +21,8 @@ public abstract partial class Sha3 : HashAlgorithm
 
 Two sub-families are provided:
 
-- **Fixed-length hash functions** — `Sha3Hash224`, `Sha3Hash256`, `Sha3Hash384`, and `Sha3Hash512` each produce a digest of a specific bit-length and use the domain-separation delimiter `0x06`. The output length is fixed at construction and cannot be changed.
-- **Extendable-output functions (XOFs)** — `Sha3Shake128` and `Sha3Shake256` use the delimiter `0x1f` and accept a caller-supplied output length in bytes, so an arbitrary number of output bytes can be produced from the same input.
+- **Fixed-length hash functions** — [`Sha3Hash224`](OnixLabs.Security.Cryptography.Sha3Hash224), [`Sha3Hash256`](OnixLabs.Security.Cryptography.Sha3Hash256), [`Sha3Hash384`](OnixLabs.Security.Cryptography.Sha3Hash384), and [`Sha3Hash512`](OnixLabs.Security.Cryptography.Sha3Hash512) each produce a digest of a specific bit-length and use the domain-separation delimiter `0x06`. The output length is fixed at construction and cannot be changed.
+- **Extendable-output functions (XOFs)** — [`Sha3Shake128`](OnixLabs.Security.Cryptography.Sha3Shake128) and [`Sha3Shake256`](OnixLabs.Security.Cryptography.Sha3Shake256) use the delimiter `0x1f` and accept a caller-supplied output length in bytes, so an arbitrary number of output bytes can be produced from the same input.
 
 Because `Sha3` extends `HashAlgorithm`, all derived types integrate transparently with BCL idioms: `ComputeHash`, `TransformBlock` / `TransformFinalBlock`, and the `using`-disposable pattern all work without modification.
 
@@ -145,7 +145,7 @@ Initializes a new instance of the `Sha3` class and resets the sponge state via `
 public static Sha3Hash224 CreateSha3Hash224()
 ```
 
-Creates and returns a new instance of the [`Sha3Hash224`](#sha3hash224) algorithm.
+Creates and returns a new instance of the [`Sha3Hash224`](OnixLabs.Security.Cryptography.Sha3Hash224) algorithm.
 
 **Returns** — A new `Sha3Hash224` instance ready to compute a 224-bit SHA-3 digest.
 
@@ -155,7 +155,7 @@ Creates and returns a new instance of the [`Sha3Hash224`](#sha3hash224) algorith
 public static Sha3Hash256 CreateSha3Hash256()
 ```
 
-Creates and returns a new instance of the [`Sha3Hash256`](#sha3hash256) algorithm.
+Creates and returns a new instance of the [`Sha3Hash256`](OnixLabs.Security.Cryptography.Sha3Hash256) algorithm.
 
 **Returns** — A new `Sha3Hash256` instance ready to compute a 256-bit SHA-3 digest.
 
@@ -165,7 +165,7 @@ Creates and returns a new instance of the [`Sha3Hash256`](#sha3hash256) algorith
 public static Sha3Hash384 CreateSha3Hash384()
 ```
 
-Creates and returns a new instance of the [`Sha3Hash384`](#sha3hash384) algorithm.
+Creates and returns a new instance of the [`Sha3Hash384`](OnixLabs.Security.Cryptography.Sha3Hash384) algorithm.
 
 **Returns** — A new `Sha3Hash384` instance ready to compute a 384-bit SHA-3 digest.
 
@@ -175,7 +175,7 @@ Creates and returns a new instance of the [`Sha3Hash384`](#sha3hash384) algorith
 public static Sha3Hash512 CreateSha3Hash512()
 ```
 
-Creates and returns a new instance of the [`Sha3Hash512`](#sha3hash512) algorithm.
+Creates and returns a new instance of the [`Sha3Hash512`](OnixLabs.Security.Cryptography.Sha3Hash512) algorithm.
 
 **Returns** — A new `Sha3Hash512` instance ready to compute a 512-bit SHA-3 digest.
 
@@ -185,7 +185,7 @@ Creates and returns a new instance of the [`Sha3Hash512`](#sha3hash512) algorith
 public static Sha3Shake128 CreateSha3Shake128(int length)
 ```
 
-Creates and returns a new instance of the [`Sha3Shake128`](#sha3shake128-class) extendable-output algorithm with the specified output length.
+Creates and returns a new instance of the [`Sha3Shake128`](OnixLabs.Security.Cryptography.Sha3Shake128) extendable-output algorithm with the specified output length.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -199,7 +199,7 @@ Creates and returns a new instance of the [`Sha3Shake128`](#sha3shake128-class) 
 public static Sha3Shake256 CreateSha3Shake256(int length)
 ```
 
-Creates and returns a new instance of the [`Sha3Shake256`](#sha3shake256-class) extendable-output algorithm with the specified output length.
+Creates and returns a new instance of the [`Sha3Shake256`](OnixLabs.Security.Cryptography.Sha3Shake256) extendable-output algorithm with the specified output length.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -241,208 +241,15 @@ Finalises the sponge computation. Applies FIPS 202 multi-rate padding using the 
 
 ---
 
-## Sha3Hash224 Class
-
-Represents the FIPS 202 SHA-3 224-bit fixed-length hash algorithm.
-
-| | |
-| --- | --- |
-| **Inheritance** | `object` → `HashAlgorithm` → `Sha3` → `Sha3Hash224` |
-
-### Definition
-
-```csharp
-public sealed class Sha3Hash224 : Sha3
-```
-
-`Sha3Hash224` always produces a **224-bit (28-byte)** digest. It uses a sponge rate of 144 bytes and the `HashDelimiter` (`0x06`) domain-separation byte as defined in FIPS 202.
-
-### Constructors
-
-| Constructor | Description |
-| --- | --- |
-| [`Sha3Hash224()`](#sha3hash224) | Initializes a new instance of the `Sha3Hash224` class. |
-
-#### Sha3Hash224()
-
-```csharp
-public Sha3Hash224()
-```
-
-Initializes a new instance of the `Sha3Hash224` class, configuring the sponge with a rate of 144 bytes and a 224-bit output length.
-
----
-
-## Sha3Hash256 Class
-
-Represents the FIPS 202 SHA-3 256-bit fixed-length hash algorithm.
-
-| | |
-| --- | --- |
-| **Inheritance** | `object` → `HashAlgorithm` → `Sha3` → `Sha3Hash256` |
-
-### Definition
-
-```csharp
-public sealed class Sha3Hash256 : Sha3
-```
-
-`Sha3Hash256` always produces a **256-bit (32-byte)** digest. It uses a sponge rate of 136 bytes and the `HashDelimiter` (`0x06`) domain-separation byte as defined in FIPS 202.
-
-### Constructors
-
-| Constructor | Description |
-| --- | --- |
-| [`Sha3Hash256()`](#sha3hash256) | Initializes a new instance of the `Sha3Hash256` class. |
-
-#### Sha3Hash256()
-
-```csharp
-public Sha3Hash256()
-```
-
-Initializes a new instance of the `Sha3Hash256` class, configuring the sponge with a rate of 136 bytes and a 256-bit output length.
-
----
-
-## Sha3Hash384 Class
-
-Represents the FIPS 202 SHA-3 384-bit fixed-length hash algorithm.
-
-| | |
-| --- | --- |
-| **Inheritance** | `object` → `HashAlgorithm` → `Sha3` → `Sha3Hash384` |
-
-### Definition
-
-```csharp
-public sealed class Sha3Hash384 : Sha3
-```
-
-`Sha3Hash384` always produces a **384-bit (48-byte)** digest. It uses a sponge rate of 104 bytes and the `HashDelimiter` (`0x06`) domain-separation byte as defined in FIPS 202.
-
-### Constructors
-
-| Constructor | Description |
-| --- | --- |
-| [`Sha3Hash384()`](#sha3hash384) | Initializes a new instance of the `Sha3Hash384` class. |
-
-#### Sha3Hash384()
-
-```csharp
-public Sha3Hash384()
-```
-
-Initializes a new instance of the `Sha3Hash384` class, configuring the sponge with a rate of 104 bytes and a 384-bit output length.
-
----
-
-## Sha3Hash512 Class
-
-Represents the FIPS 202 SHA-3 512-bit fixed-length hash algorithm.
-
-| | |
-| --- | --- |
-| **Inheritance** | `object` → `HashAlgorithm` → `Sha3` → `Sha3Hash512` |
-
-### Definition
-
-```csharp
-public sealed class Sha3Hash512 : Sha3
-```
-
-`Sha3Hash512` always produces a **512-bit (64-byte)** digest. It uses a sponge rate of 72 bytes and the `HashDelimiter` (`0x06`) domain-separation byte as defined in FIPS 202.
-
-### Constructors
-
-| Constructor | Description |
-| --- | --- |
-| [`Sha3Hash512()`](#sha3hash512) | Initializes a new instance of the `Sha3Hash512` class. |
-
-#### Sha3Hash512()
-
-```csharp
-public Sha3Hash512()
-```
-
-Initializes a new instance of the `Sha3Hash512` class, configuring the sponge with a rate of 72 bytes and a 512-bit output length.
-
----
-
-## Sha3Shake128 Class
-
-Represents the FIPS 202 SHAKE128 extendable-output function (XOF).
-
-| | |
-| --- | --- |
-| **Inheritance** | `object` → `HashAlgorithm` → `Sha3` → `Sha3Shake128` |
-
-### Definition
-
-```csharp
-public sealed class Sha3Shake128 : Sha3
-```
-
-`Sha3Shake128` is a **variable-length** XOF. Unlike the fixed-length hash variants, the output size is not predetermined; the caller specifies the desired number of output **bytes** at construction time. Any positive `length` is accepted, making SHAKE128 suitable for use cases that require an output of arbitrary size, such as key derivation. The underlying sponge rate is 168 bytes; the domain-separation delimiter is `ShakeDelimiter` (`0x1f`).
-
-### Constructors
-
-| Constructor | Description |
-| --- | --- |
-| [`Sha3Shake128(int)`](#sha3shake128int) | Initializes a new instance of the `Sha3Shake128` class with the specified output length. |
-
-#### Sha3Shake128(int)
-
-```csharp
-public Sha3Shake128(int length)
-```
-
-Initializes a new instance of the `Sha3Shake128` class, configuring the sponge with a rate of 168 bytes and an output length of `length * 8` bits.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `length` | `int` | The hash output length in **bytes**. |
-
----
-
-## Sha3Shake256 Class
-
-Represents the FIPS 202 SHAKE256 extendable-output function (XOF).
-
-| | |
-| --- | --- |
-| **Inheritance** | `object` → `HashAlgorithm` → `Sha3` → `Sha3Shake256` |
-
-### Definition
-
-```csharp
-public sealed class Sha3Shake256 : Sha3
-```
-
-`Sha3Shake256` is a **variable-length** XOF. Like `Sha3Shake128`, the output size is specified by the caller in bytes at construction time. SHAKE256 uses the same rate (136 bytes) as SHA3-256 but applies the SHAKE domain-separation byte (`0x1f`) and the caller-controlled output length, providing a higher security margin than SHAKE128 for applications that require it.
-
-### Constructors
-
-| Constructor | Description |
-| --- | --- |
-| [`Sha3Shake256(int)`](#sha3shake256int) | Initializes a new instance of the `Sha3Shake256` class with the specified output length. |
-
-#### Sha3Shake256(int)
-
-```csharp
-public Sha3Shake256(int length)
-```
-
-Initializes a new instance of the `Sha3Shake256` class, configuring the sponge with a rate of 136 bytes and an output length of `length * 8` bits.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `length` | `int` | The hash output length in **bytes**. |
-
----
-
 ## See Also
 
+- [Sha3Hash224](OnixLabs.Security.Cryptography.Sha3Hash224)
+- [Sha3Hash256](OnixLabs.Security.Cryptography.Sha3Hash256)
+- [Sha3Hash384](OnixLabs.Security.Cryptography.Sha3Hash384)
+- [Sha3Hash512](OnixLabs.Security.Cryptography.Sha3Hash512)
+- [Sha3Shake128](OnixLabs.Security.Cryptography.Sha3Shake128)
+- [Sha3Shake256](OnixLabs.Security.Cryptography.Sha3Shake256)
+- [Hash](OnixLabs.Security.Cryptography.Hash)
 - [OnixLabs.Security.Cryptography](OnixLabs.Security.Cryptography)
 - [Home](Home)
 - [HashAlgorithm](https://learn.microsoft.com/dotnet/api/system.security.cryptography.hashalgorithm)

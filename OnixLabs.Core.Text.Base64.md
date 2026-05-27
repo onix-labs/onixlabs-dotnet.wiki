@@ -7,7 +7,7 @@ Represents a Base-64 encoded value: an immutable wrapper around a sequence of by
 | **Namespace** | `OnixLabs.Core.Text` |
 | **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
 | **Inheritance** | `object` → `ValueType` → `Base64` |
-| **Implements** | [`IBaseValue&lt;Base64&gt;`](OnixLabs.Core.Text.Codecs) (and through it `IValueEquatable<Base64>`, `ISpanParsable<Base64>`, `IBinaryConvertible`, `ISpanFormattable`) |
+| **Implements** | [`IBaseValue&lt;Base64&gt;`](OnixLabs.Core.Text.IBaseValue-T) (and through it `IValueEquatable<Base64>`, `ISpanParsable<Base64>`, `IBinaryConvertible`, `ISpanFormattable`) |
 
 ## Definition
 
@@ -19,7 +19,7 @@ public readonly partial struct Base64 : IBaseValue<Base64>
 
 `Base64` models a binary value together with its Base-64 textual form. Base-64 is a binary-to-text encoding that represents binary data using a 64-character alphabet, encoding three bytes of input as four characters of output and padding the final group with the `=` character as required. It is one of the most common encodings for transmitting binary data over text-oriented protocols.
 
-The struct stores its underlying value as a defensive copy of the bytes supplied to its public constructors, which preserves value-type immutability. The encoding and decoding work is delegated to the Base-64 codec exposed through [`OnixLabs.Core.Text.Codecs`](OnixLabs.Core.Text.Codecs); the alphabet used during encoding and decoding is selected by an `IFormatProvider`, namely a `Base64FormatProvider` (the supplied variant is `Rfc4648`).
+The struct stores its underlying value as a defensive copy of the bytes supplied to its public constructors, which preserves value-type immutability. The encoding and decoding work is delegated to the Base-64 codec exposed through [`OnixLabs.Core.Text.Codecs`](OnixLabs.Core.Text); the alphabet used during encoding and decoding is selected by an `IFormatProvider`, namely a `Base64FormatProvider` (the supplied variant is `Rfc4648`).
 
 Equality is based on **value semantics**: two `Base64` instances are equal when their underlying byte sequences are equal. The default (parameterless) [`ToString()`](#tostring) encodes the value using the default Base-64 alphabet.
 
@@ -404,7 +404,7 @@ Implicitly converts the specified value into a new `Base64` instance. The byte-b
 
 - [OnixLabs.Core](OnixLabs.Core)
 - [Home](Home)
-- [OnixLabs.Core.Text.Codecs](OnixLabs.Core.Text.Codecs)
+- [Text](OnixLabs.Core.Text)
 - [OnixLabs.Core.Text.Base16](OnixLabs.Core.Text.Base16)
 - [OnixLabs.Core.Text.Base32](OnixLabs.Core.Text.Base32)
 - [OnixLabs.Core.Text.Base58](OnixLabs.Core.Text.Base58)

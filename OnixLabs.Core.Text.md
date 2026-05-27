@@ -9,7 +9,7 @@ The `OnixLabs.Core.Text` namespace provides strongly typed Base-N value types, t
 
 ## Remarks
 
-The `Base16`, `Base32`, `Base58`, and `Base64` types wrap binary data as an immutable, strongly typed text value with value semantics, so an encoded string is modelled as a distinct type rather than a bare `string`. Each value type parses and formats through a corresponding codec and [format provider](OnixLabs.Core.Text.Codecs), which perform the actual Base-N encode and decode and honour a format string. The extension methods augment common text and binary BCL types — `Encoding`, `ReadOnlySpan<byte>`, and `StringBuilder`.
+The `Base16`, `Base32`, `Base58`, and `Base64` types wrap binary data as an immutable, strongly typed text value with value semantics, so an encoded string is modelled as a distinct type rather than a bare `string`. Each value type parses and formats through a corresponding codec and [format providers](OnixLabs.Core.Text.IBaseCodec), which perform the actual Base-N encode and decode and honour a format string. The extension methods augment common text and binary BCL types — `Encoding`, `ReadOnlySpan<byte>`, and `StringBuilder`.
 
 Bring the namespace into scope with `using OnixLabs.Core.Text;`.
 
@@ -24,12 +24,39 @@ Bring the namespace into scope with `using OnixLabs.Core.Text;`.
 | [Base58](OnixLabs.Core.Text.Base58) | Strongly typed Base-58 value. |
 | [Base64](OnixLabs.Core.Text.Base64) | Strongly typed Base-64 value. |
 
-### Codecs, providers, and extensions
+### Codec and value contracts
 
 | Type | Description |
 | --- | --- |
-| [Codecs and providers](OnixLabs.Core.Text.Codecs) | `IBaseCodec`, `IBaseValue`, the Base-N codecs, and their format providers. |
-| [Text extensions](OnixLabs.Core.Text.Extensions) | Extensions for `Encoding`, `ReadOnlySpan<byte>`, and `StringBuilder`. |
+| [IBaseCodec](OnixLabs.Core.Text.IBaseCodec) | Base-N codec contract (encode/decode). |
+| [IBaseValue](OnixLabs.Core.Text.IBaseValue) | Non-generic Base-N value contract. |
+| [IBaseValue&lt;T&gt;](OnixLabs.Core.Text.IBaseValue-T) | Generic Base-N value contract. |
+
+### Codecs
+
+| Type | Description |
+| --- | --- |
+| [Base16Codec](OnixLabs.Core.Text.Base16Codec) | Base-16 codec. |
+| [Base32Codec](OnixLabs.Core.Text.Base32Codec) | Base-32 codec. |
+| [Base58Codec](OnixLabs.Core.Text.Base58Codec) | Base-58 codec. |
+| [Base64Codec](OnixLabs.Core.Text.Base64Codec) | Base-64 codec. |
+
+### Format providers
+
+| Type | Description |
+| --- | --- |
+| [Base16FormatProvider](OnixLabs.Core.Text.Base16FormatProvider) | Base-16 format provider. |
+| [Base32FormatProvider](OnixLabs.Core.Text.Base32FormatProvider) | Base-32 format provider. |
+| [Base58FormatProvider](OnixLabs.Core.Text.Base58FormatProvider) | Base-58 format provider. |
+| [Base64FormatProvider](OnixLabs.Core.Text.Base64FormatProvider) | Base-64 format provider. |
+
+### Extensions
+
+| Type | Description |
+| --- | --- |
+| [EncodingExtensions](OnixLabs.Core.Text.EncodingExtensions) | Extensions for `Encoding`. |
+| [ReadOnlySpanExtensions](OnixLabs.Core.Text.ReadOnlySpanExtensions) | Base-N conversion extensions for `ReadOnlySpan<byte>`. |
+| [StringBuilderExtensions](OnixLabs.Core.Text.StringBuilderExtensions) | Extensions for `StringBuilder`. |
 
 ## See Also
 

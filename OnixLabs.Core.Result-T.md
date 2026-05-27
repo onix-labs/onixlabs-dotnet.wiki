@@ -7,7 +7,7 @@ Represents a generic result value that signifies either the successful productio
 | **Namespace** | `OnixLabs.Core` |
 | **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
 | **Inheritance** | `object` → `Result<T>` |
-| **Derived** | [`Success<T>`](#successt-class), [`Failure<T>`](#failuret-class) |
+| **Derived** | [`Success<T>`](OnixLabs.Core.Success-T), [`Failure<T>`](OnixLabs.Core.Failure-T) |
 | **Implements** | `IValueEquatable<Result<T>>`, `IDisposable`, `IAsyncDisposable` |
 
 ## Definition
@@ -22,7 +22,7 @@ public abstract class Result<T> : IValueEquatable<Result<T>>, IDisposable, IAsyn
 | --- | --- |
 | `T` | The type of the underlying value carried by a successful result. There is no constraint on `T`; reference types, value types, and nullable types are all permitted. |
 
-`Result<T>` is an abstract base class with exactly two sealed derivations, [`Success<T>`](#successt-class) and [`Failure<T>`](#failuret-class). Its constructor is `internal`, so the only way to obtain a `Result<T>` is through the static factory members below, the implicit conversions from `T` or `Exception`, or the combinators of [Result](OnixLabs.Core.Result).
+`Result<T>` is an abstract base class with exactly two sealed derivations, [`Success<T>`](OnixLabs.Core.Success-T) and [`Failure<T>`](OnixLabs.Core.Failure-T). Its constructor is `internal`, so the only way to obtain a `Result<T>` is through the static factory members below, the implicit conversions from `T` or `Exception`, or the combinators of [Result](OnixLabs.Core.Result).
 
 For results that carry no value on success, see [Result](OnixLabs.Core.Result).
 
@@ -30,18 +30,19 @@ For results that carry no value on success, see [Result](OnixLabs.Core.Result).
 
 `Result<T>` models the outcome of an operation that either *succeeds* with a value of type `T` or *fails* with an `Exception`. It is the value-carrying counterpart of [Result](OnixLabs.Core.Result) and is intended to replace the `try`/`catch`/`throw` control-flow pattern with explicit, composable values.
 
-This is the **railway-oriented programming** pattern. An operation is modelled as a track with two rails: a *success* rail carrying a value and a *failure* rail carrying an exception. Combinators such as [`Select`](#selecttresultfunct-tresult) and [`SelectMany`](#selectmanytresultfunct-resulttresult) only execute their delegate when the current result is a [`Success<T>`](#successt-class); once a result becomes a [`Failure<T>`](#failuret-class) it short-circuits, passing the original failure through every subsequent combinator. The captured exception is preserved and never re-evaluated.
+This is the **railway-oriented programming** pattern. An operation is modelled as a track with two rails: a *success* rail carrying a value and a *failure* rail carrying an exception. Combinators such as [`Select<TResult>(Func<T, TResult>)`](#selecttresultfunct-tresult) and [`SelectMany<TResult>(Func<T, Result<TResult>>)`](#selectmanytresultfunct-resulttresult) only execute their delegate when the current result is a [`Success<T>`](OnixLabs.Core.Success-T); once a result becomes a [`Failure<T>`](OnixLabs.Core.Failure-T) it short-circuits, passing the original failure through every subsequent combinator. The captured exception is preserved and never re-evaluated.
 
 Key behaviours and gotchas:
 
-- **Capture, don't throw.** [`Of`](#offunct) and [`OfAsync`](#ofasyncfunctaskt-cancellationtoken) invoke a delegate, returning a [`Success<T>`](#successt-class) carrying the produced value, or wrapping any thrown `Exception` in a [`Failure<T>`](#failuret-class).
-- **Implicit conversions.** A value of type `T` converts implicitly to a [`Success<T>`](#successt-class), and any `Exception` converts implicitly to a [`Failure<T>`](#failuret-class). An explicit conversion to `T` is also defined, equivalent to [`GetValueOrThrow`](#getvalueorthrow).
-- **Deferred re-throw.** [`Throw`](#throw), [`GetValueOrThrow`](#getvalueorthrow), the explicit `T` conversion, and [`GetExceptionOrThrow`](#getexceptionorthrow) let you leave the rails. The captured exception is rethrown with its original stack trace preserved via `ExceptionDispatchInfo`.
-- **`IDisposable` / `IAsyncDisposable`.** `Result<T>` is disposable. Disposing a result disposes its underlying value **only when** the result is a [`Success<T>`](#successt-class) and that value implements `IDisposable` (for `Dispose`) or `IAsyncDisposable` (for `DisposeAsync`). A [`Failure<T>`](#failuret-class), or a success whose value is not disposable, is unaffected. This lets a `Result<T>` of, for example, a `Stream` participate in a `using` statement.
-- **Value equality.** Equality is delegated to [`ResultEqualityComparer<T>`](#resultequalitycomparert-class): two [`Failure<T>`](#failuret-class) instances are equal when their exceptions are equal; two [`Success<T>`](#successt-class) instances are equal when their values are equal under the comparer.
+- **Capture, don't throw.** [`Of(Func<T>)`](#offunct) and [`OfAsync`](#ofasyncfunctaskt-cancellationtoken) invoke a delegate, returning a [`Success<T>`](OnixLabs.Core.Success-T) carrying the produced value, or wrapping any thrown `Exception` in a [`Failure<T>`](OnixLabs.Core.Failure-T).
+- **Implicit conversions.** A value of type `T` converts implicitly to a [`Success<T>`](OnixLabs.Core.Success-T), and any `Exception` converts implicitly to a [`Failure<T>`](OnixLabs.Core.Failure-T). An explicit conversion to `T` is also defined, equivalent to [`GetValueOrThrow()`](#getvalueorthrow).
+- **Deferred re-throw.** [`Throw()`](#throw), [`GetValueOrThrow()`](#getvalueorthrow), the explicit `T` conversion, and [`GetExceptionOrThrow()`](#getexceptionorthrow) let you leave the rails. The captured exception is rethrown with its original stack trace preserved via `ExceptionDispatchInfo`.
+- **`IDisposable` / `IAsyncDisposable`.** `Result<T>` is disposable. Disposing a result disposes its underlying value **only when** the result is a [`Success<T>`](OnixLabs.Core.Success-T) and that value implements `IDisposable` (for `Dispose`) or `IAsyncDisposable` (for `DisposeAsync`). A [`Failure<T>`](OnixLabs.Core.Failure-T), or a success whose value is not disposable, is unaffected. This lets a `Result<T>` of, for example, a `Stream` participate in a `using` statement.
+- **Value equality.** Equality is delegated to [`ResultEqualityComparer<T>`](OnixLabs.Core.ResultEqualityComparer): two [`Failure<T>`](OnixLabs.Core.Failure-T) instances are equal when their exceptions are equal; two [`Success<T>`](OnixLabs.Core.Success-T) instances are equal when their values are equal under the comparer.
 - **`ToString`.** Returns `Value.ToString()` (or `string.Empty` when the value is `null`) for a success, or `Exception.Message` for a failure. `Equals`, `GetHashCode`, and `ToString` are sealed.
+- **Async instance methods.** `Match`, `Select`, and `SelectMany` each have async overloads (`MatchAsync`, `SelectAsync`, `SelectManyAsync`) declared directly on `Result<T>`. They accept synchronous or asynchronous `success`/`failure`/`selector` delegates and an optional `CancellationToken`. Further `Task<Result<T>>`-receiver overloads are supplied by `ResultExtensions` (documented separately).
 
-Asynchronous, `Task`-aware overloads of the instance methods are provided as extension methods; see [Extension Methods (ResultExtensions)](#extension-methods-resultextensions).
+The related types [`Success<T>`](OnixLabs.Core.Success-T), [`Failure<T>`](OnixLabs.Core.Failure-T), and [`ResultEqualityComparer<T>`](OnixLabs.Core.ResultEqualityComparer) are documented on their own pages.
 
 ## Examples
 
@@ -88,8 +89,8 @@ using (Result<FileStream> result = Result<FileStream>.Of(() => File.OpenRead(pat
 | [`Of(Func<T>)`](#offunct) | `Result<T>` | Invokes a function, returning a `Success<T>` carrying its value or a `Failure<T>` wrapping any thrown exception. |
 | [`OfAsync(Func<Task<T>>, CancellationToken)`](#ofasyncfunctaskt-cancellationtoken) | `Task<Result<T>>` | Asynchronously invokes a function, capturing its value or any thrown exception. |
 | [`OfAsync(Func<CancellationToken, Task<T>>, CancellationToken)`](#ofasyncfunccancellationtoken-taskt-cancellationtoken) | `Task<Result<T>>` | Asynchronously invokes a cancellable function, capturing its value or any thrown exception. |
-| [`Success(T)`](#successt) | [`Success<T>`](#successt-class) | Creates a successful result carrying the specified value. |
-| [`Failure(Exception)`](#failureexception) | [`Failure<T>`](#failuret-class) | Creates a failed result wrapping the specified exception. |
+| [`Success(T)`](#successt) | [`Success<T>`](OnixLabs.Core.Success-T) | Creates a successful result carrying the specified value. |
+| [`Failure(Exception)`](#failureexception) | [`Failure<T>`](OnixLabs.Core.Failure-T) | Creates a failed result wrapping the specified exception. |
 
 ### Of(Func&lt;T&gt;)
 
@@ -97,13 +98,13 @@ using (Result<FileStream> result = Result<FileStream>.Of(() => File.OpenRead(pat
 public static Result<T> Of(Func<T> func)
 ```
 
-Invokes the specified function. If it returns without throwing, a [`Success<T>`](#successt-class) carrying the returned value is produced; otherwise the thrown `Exception` is captured as a [`Failure<T>`](#failuret-class).
+Invokes the specified function. If it returns without throwing, a [`Success<T>`](OnixLabs.Core.Success-T) carrying the returned value is produced; otherwise the thrown `Exception` is captured as a [`Failure<T>`](OnixLabs.Core.Failure-T).
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `func` | `Func<T>` | The function to invoke to obtain a successful or failed result. |
 
-**Returns** — A [`Success<T>`](#successt-class) carrying the produced value; otherwise a [`Failure<T>`](#failuret-class).
+**Returns** — A [`Success<T>`](OnixLabs.Core.Success-T) carrying the produced value; otherwise a [`Failure<T>`](OnixLabs.Core.Failure-T).
 
 ### OfAsync(Func&lt;Task&lt;T&gt;&gt;, CancellationToken)
 
@@ -111,14 +112,14 @@ Invokes the specified function. If it returns without throwing, a [`Success<T>`]
 public static async Task<Result<T>> OfAsync(Func<Task<T>> func, CancellationToken token = default)
 ```
 
-Asynchronously invokes the specified function, capturing its produced value as a [`Success<T>`](#successt-class) or any thrown `Exception` as a [`Failure<T>`](#failuret-class).
+Asynchronously invokes the specified function, capturing its produced value as a [`Success<T>`](OnixLabs.Core.Success-T) or any thrown `Exception` as a [`Failure<T>`](OnixLabs.Core.Failure-T).
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `func` | `Func<Task<T>>` | The function to invoke to obtain a successful or failed result. |
 | `token` | `CancellationToken` | The cancellation token that can be used to cancel long-running tasks. |
 
-**Returns** — A `Task<Result<T>>` yielding a [`Success<T>`](#successt-class) or [`Failure<T>`](#failuret-class).
+**Returns** — A `Task<Result<T>>` yielding a [`Success<T>`](OnixLabs.Core.Success-T) or [`Failure<T>`](OnixLabs.Core.Failure-T).
 
 ### OfAsync(Func&lt;CancellationToken, Task&lt;T&gt;&gt;, CancellationToken)
 
@@ -133,7 +134,7 @@ Asynchronously invokes the specified cancellable function, passing `token` to it
 | `func` | `Func<CancellationToken, Task<T>>` | The function to invoke to obtain a successful or failed result. |
 | `token` | `CancellationToken` | The cancellation token to pass to the invoked function. |
 
-**Returns** — A `Task<Result<T>>` yielding a [`Success<T>`](#successt-class) or [`Failure<T>`](#failuret-class).
+**Returns** — A `Task<Result<T>>` yielding a [`Success<T>`](OnixLabs.Core.Success-T) or [`Failure<T>`](OnixLabs.Core.Failure-T).
 
 ### Success(T)
 
@@ -147,7 +148,7 @@ Creates a result representing a successful outcome carrying the specified value.
 | --- | --- | --- |
 | `value` | `T` | The underlying successful result value. |
 
-**Returns** — A new [`Success<T>`](#successt-class) carrying `value`.
+**Returns** — A new [`Success<T>`](OnixLabs.Core.Success-T) carrying `value`.
 
 ### Failure(Exception)
 
@@ -161,7 +162,7 @@ Creates a result representing a failed outcome wrapping the specified exception.
 | --- | --- | --- |
 | `exception` | `Exception` | The underlying failed exception value. |
 
-**Returns** — A new [`Failure<T>`](#failuret-class) wrapping `exception`.
+**Returns** — A new [`Failure<T>`](OnixLabs.Core.Failure-T) wrapping `exception`.
 
 ## Properties
 
@@ -176,7 +177,7 @@ Creates a result representing a failed outcome wrapping the specified exception.
 public bool IsSuccess { get; }
 ```
 
-Gets a value indicating whether the current `Result<T>` is in a successful state (that is, whether it is a [`Success<T>`](#successt-class)).
+Gets a value indicating whether the current `Result<T>` is in a successful state (that is, whether it is a [`Success<T>`](OnixLabs.Core.Success-T)).
 
 ### IsFailure
 
@@ -184,7 +185,7 @@ Gets a value indicating whether the current `Result<T>` is in a successful state
 public bool IsFailure { get; }
 ```
 
-Gets a value indicating whether the current `Result<T>` is in a failed state (that is, whether it is a [`Failure<T>`](#failuret-class)).
+Gets a value indicating whether the current `Result<T>` is in a failed state (that is, whether it is a [`Failure<T>`](OnixLabs.Core.Failure-T)).
 
 ## Instance Methods
 
@@ -202,18 +203,18 @@ Gets a value indicating whether the current `Result<T>` is in a failed state (th
 | [`GetValue(out T)`](#getvalueout-t) | `Result<T>` | Gets the underlying value as an `out` parameter and returns the result for chaining. |
 | [`Match(Action<T>, Action<Exception>)`](#matchactiont-actionexception) | `void` | Executes the delegate that matches the current state. |
 | [`Match<TResult>(Func<T, TResult>, Func<Exception, TResult>)`](#matchtresultfunct-tresult-funcexception-tresult) | `TResult` | Executes the matching delegate and returns its result. |
+| [`MatchAsync(...)`](#matchasync-overloads) | `Task` / `Task<TResult>` | Asynchronously executes the matching delegate. Multiple overloads accept sync or async `success`/`failure` delegates. |
 | [`Select(Action<T>)`](#selectactiont) | `Result` | Applies a selector to the value if successful, returning a `Result`. |
 | [`Select<TResult>(Func<T, TResult>)`](#selecttresultfunct-tresult) | `Result<TResult>` | Applies a value-producing selector if successful. |
+| [`SelectAsync(...)`](#selectasync-overloads) | `Task<Result>` / `Task<Result<TResult>>` | Asynchronously applies a selector if successful. Multiple overloads accept sync or async selectors. |
 | [`SelectMany(Func<T, Result>)`](#selectmanyfunct-result) | `Result` | Applies a `Result`-producing selector if successful. |
 | [`SelectMany<TResult>(Func<T, Result<TResult>>)`](#selectmanytresultfunct-resulttresult) | `Result<TResult>` | Applies a `Result<TResult>`-producing selector if successful. |
+| [`SelectManyAsync(...)`](#selectmanyasync-overloads) | `Task<Result>` / `Task<Result<TResult>>` | Asynchronously applies a `Result`-producing selector if successful. |
 | [`Throw()`](#throw) | `void` | Rethrows the captured exception if failed; otherwise a no-op. |
 | [`Equals(Result<T>?)`](#equalsresultt) | `bool` | Determines whether this result equals another. |
 | [`Equals(object?)`](#equalsobject) | `bool` | Determines whether this result equals another object. |
 | [`GetHashCode()`](#gethashcode) | `int` | Returns a hash code for this result. |
 | [`ToString()`](#tostring) | `string` | Returns the value's string, or the failure message. |
-
-> **Note**
-> `Match`, `Select`, and `SelectMany` each have asynchronous overloads (`MatchAsync`, `SelectAsync`, `SelectManyAsync`) declared directly on the `Result<T>` class, and further `Task<Result<T>>`-receiver overloads supplied by [ResultExtensions](#extension-methods-resultextensions). They follow the same semantics as their synchronous siblings, with an additional `CancellationToken token = default` parameter, and accept synchronous or asynchronous `success`/`failure`/`selector` delegates.
 
 ---
 
@@ -223,7 +224,7 @@ Gets a value indicating whether the current `Result<T>` is in a failed state (th
 public void Dispose()
 ```
 
-Disposes the underlying value when the current result is a [`Success<T>`](#successt-class) whose `Value` implements `IDisposable`. Otherwise no disposal occurs. Suppresses finalization on completion.
+Disposes the underlying value when the current result is a [`Success<T>`](OnixLabs.Core.Success-T) whose `Value` implements `IDisposable`. Otherwise no disposal occurs. Suppresses finalization on completion.
 
 ### DisposeAsync()
 
@@ -231,7 +232,7 @@ Disposes the underlying value when the current result is a [`Success<T>`](#succe
 public async ValueTask DisposeAsync()
 ```
 
-Asynchronously disposes the underlying value when the current result is a [`Success<T>`](#successt-class) whose `Value` implements `IAsyncDisposable`. Otherwise no disposal occurs. Suppresses finalization on completion.
+Asynchronously disposes the underlying value when the current result is a [`Success<T>`](OnixLabs.Core.Success-T) whose `Value` implements `IAsyncDisposable`. Otherwise no disposal occurs. Suppresses finalization on completion.
 
 **Returns** — A `ValueTask` representing the asynchronous dispose operation.
 
@@ -241,7 +242,7 @@ Asynchronously disposes the underlying value when the current result is a [`Succ
 public Exception? GetExceptionOrDefault()
 ```
 
-Gets the underlying exception if the current `Result<T>` is a [`Failure<T>`](#failuret-class); otherwise `null`.
+Gets the underlying exception if the current `Result<T>` is a [`Failure<T>`](OnixLabs.Core.Failure-T); otherwise `null`.
 
 **Returns** — The captured `Exception`, or `null` when successful.
 
@@ -251,7 +252,7 @@ Gets the underlying exception if the current `Result<T>` is a [`Failure<T>`](#fa
 public Exception GetExceptionOrDefault(Exception defaultException)
 ```
 
-Gets the underlying exception if the current `Result<T>` is a [`Failure<T>`](#failuret-class); otherwise returns `defaultException`.
+Gets the underlying exception if the current `Result<T>` is a [`Failure<T>`](OnixLabs.Core.Failure-T); otherwise returns `defaultException`.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -275,7 +276,7 @@ Gets the underlying exception as an [`Optional<Exception>`](OnixLabs.Core.Option
 public Exception GetExceptionOrThrow()
 ```
 
-Gets the underlying exception if the current `Result<T>` is a [`Failure<T>`](#failuret-class); otherwise throws.
+Gets the underlying exception if the current `Result<T>` is a [`Failure<T>`](OnixLabs.Core.Failure-T); otherwise throws.
 
 **Returns** — The captured `Exception`.
 
@@ -291,7 +292,7 @@ Gets the underlying exception if the current `Result<T>` is a [`Failure<T>`](#fa
 public T? GetValueOrDefault()
 ```
 
-Gets the underlying value if the current `Result<T>` is a [`Success<T>`](#successt-class); otherwise the default value of `T`.
+Gets the underlying value if the current `Result<T>` is a [`Success<T>`](OnixLabs.Core.Success-T); otherwise the default value of `T`.
 
 **Returns** — The underlying value, or `default(T)` when failed.
 
@@ -301,7 +302,7 @@ Gets the underlying value if the current `Result<T>` is a [`Success<T>`](#succes
 public T GetValueOrDefault(T defaultValue)
 ```
 
-Gets the underlying value if the current `Result<T>` is a [`Success<T>`](#successt-class); otherwise returns `defaultValue`.
+Gets the underlying value if the current `Result<T>` is a [`Success<T>`](OnixLabs.Core.Success-T); otherwise returns `defaultValue`.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -315,7 +316,7 @@ Gets the underlying value if the current `Result<T>` is a [`Success<T>`](#succes
 public T GetValueOrThrow()
 ```
 
-Gets the underlying value if the current `Result<T>` is a [`Success<T>`](#successt-class); otherwise rethrows the captured exception, preserving its original stack trace via `ExceptionDispatchInfo`.
+Gets the underlying value if the current `Result<T>` is a [`Success<T>`](OnixLabs.Core.Success-T); otherwise rethrows the captured exception, preserving its original stack trace via `ExceptionDispatchInfo`.
 
 **Returns** — The underlying value.
 
@@ -345,7 +346,7 @@ Sets `value` to the underlying value when successful, or `default!` when failed,
 public void Match(Action<T>? success = null, Action<Exception>? failure = null)
 ```
 
-Executes the delegate that matches the current state. If the result is a [`Success<T>`](#successt-class), `success` is invoked with the value; if a [`Failure<T>`](#failuret-class), `failure` is invoked with the exception. Both delegates are optional.
+Executes the delegate that matches the current state. If the result is a [`Success<T>`](OnixLabs.Core.Success-T), `success` is invoked with the value; if a [`Failure<T>`](OnixLabs.Core.Failure-T), `failure` is invoked with the exception. Both delegates are optional.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -373,13 +374,34 @@ Executes the delegate that matches the current state and returns its result.
 | --- | --- |
 | `InvalidOperationException` | The result is neither a `Success<T>` nor a `Failure<T>` (an unrecognised result type). |
 
+### MatchAsync Overloads
+
+The following async overloads are declared directly on `Result<T>`. Each accepts a trailing `CancellationToken token = default` and returns `Task` or `Task<TResult>`.
+
+| Signature | Returns |
+| --- | --- |
+| `MatchAsync(Func<T, Task>?, Action<Exception>?, CancellationToken)` | `Task` |
+| `MatchAsync(Func<T, CancellationToken, Task>?, Action<Exception>?, CancellationToken)` | `Task` |
+| `MatchAsync(Action<T>?, Func<Exception, Task>?, CancellationToken)` | `Task` |
+| `MatchAsync(Action<T>?, Func<Exception, CancellationToken, Task>?, CancellationToken)` | `Task` |
+| `MatchAsync(Func<T, Task>?, Func<Exception, Task>?, CancellationToken)` | `Task` |
+| `MatchAsync(Func<T, CancellationToken, Task>?, Func<Exception, CancellationToken, Task>?, CancellationToken)` | `Task` |
+| `MatchAsync<TResult>(Func<T, Task<TResult>>, Func<Exception, TResult>, CancellationToken)` | `Task<TResult>` |
+| `MatchAsync<TResult>(Func<T, CancellationToken, Task<TResult>>, Func<Exception, TResult>, CancellationToken)` | `Task<TResult>` |
+| `MatchAsync<TResult>(Func<T, TResult>, Func<Exception, Task<TResult>>, CancellationToken)` | `Task<TResult>` |
+| `MatchAsync<TResult>(Func<T, TResult>, Func<Exception, CancellationToken, Task<TResult>>, CancellationToken)` | `Task<TResult>` |
+| `MatchAsync<TResult>(Func<T, Task<TResult>>, Func<Exception, Task<TResult>>, CancellationToken)` | `Task<TResult>` |
+| `MatchAsync<TResult>(Func<T, CancellationToken, Task<TResult>>, Func<Exception, CancellationToken, Task<TResult>>, CancellationToken)` | `Task<TResult>` |
+
+Each overload follows the same semantics as [`Match`](#matchactiont-actionexception): when the result is a [`Success<T>`](OnixLabs.Core.Success-T) the `success` delegate is invoked; when a [`Failure<T>`](OnixLabs.Core.Failure-T) the `failure` delegate is invoked.
+
 ### Select(Action&lt;T&gt;)
 
 ```csharp
 public Result Select(Action<T> selector)
 ```
 
-If the current result is not a [`Success<T>`](#successt-class), the captured exception is returned as an untyped [`Failure`](OnixLabs.Core.Result#failure-class). Otherwise `selector` is invoked with the value: a [`Success`](OnixLabs.Core.Result#success-class) is returned if it completes, or a [`Failure`](OnixLabs.Core.Result#failure-class) wrapping any thrown exception.
+If the current result is not a [`Success<T>`](OnixLabs.Core.Success-T), the captured exception is returned as an untyped [`Failure`](OnixLabs.Core.Failure). Otherwise `selector` is invoked with the value: a [`Success`](OnixLabs.Core.Success) is returned if it completes, or a [`Failure`](OnixLabs.Core.Failure) wrapping any thrown exception.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -393,7 +415,7 @@ If the current result is not a [`Success<T>`](#successt-class), the captured exc
 public Result<TResult> Select<TResult>(Func<T, TResult> selector)
 ```
 
-If the current result is not a [`Success<T>`](#successt-class), the captured exception is returned as a [`Failure<TResult>`](#failuret-class). Otherwise `selector` is invoked with the value: its return value becomes a [`Success<TResult>`](#successt-class), or any thrown exception becomes a [`Failure<TResult>`](#failuret-class).
+If the current result is not a [`Success<T>`](OnixLabs.Core.Success-T), the captured exception is returned as a [`Failure<TResult>`](OnixLabs.Core.Failure-T). Otherwise `selector` is invoked with the value: its return value becomes a [`Success<TResult>`](OnixLabs.Core.Success-T), or any thrown exception becomes a [`Failure<TResult>`](OnixLabs.Core.Failure-T).
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -401,13 +423,24 @@ If the current result is not a [`Success<T>`](#successt-class), the captured exc
 
 **Returns** — A `Result<TResult>` representing the outcome.
 
+### SelectAsync Overloads
+
+The following async overloads are declared directly on `Result<T>`. Each accepts a trailing `CancellationToken token = default`.
+
+| Signature | Returns |
+| --- | --- |
+| `SelectAsync(Func<T, Task>, CancellationToken)` | `Task<Result>` |
+| `SelectAsync(Func<T, CancellationToken, Task>, CancellationToken)` | `Task<Result>` |
+| `SelectAsync<TResult>(Func<T, Task<TResult>>, CancellationToken)` | `Task<Result<TResult>>` |
+| `SelectAsync<TResult>(Func<T, CancellationToken, Task<TResult>>, CancellationToken)` | `Task<Result<TResult>>` |
+
 ### SelectMany(Func&lt;T, Result&gt;)
 
 ```csharp
 public Result SelectMany(Func<T, Result> selector)
 ```
 
-If the current result is not a [`Success<T>`](#successt-class), the captured exception is returned as an untyped [`Failure`](OnixLabs.Core.Result#failure-class). Otherwise `selector` is invoked with the value and its [Result](OnixLabs.Core.Result) is returned; any thrown exception is captured as a [`Failure`](OnixLabs.Core.Result#failure-class).
+If the current result is not a [`Success<T>`](OnixLabs.Core.Success-T), the captured exception is returned as an untyped [`Failure`](OnixLabs.Core.Failure). Otherwise `selector` is invoked with the value and its [Result](OnixLabs.Core.Result) is returned; any thrown exception is captured as a [`Failure`](OnixLabs.Core.Failure).
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -421,7 +454,7 @@ If the current result is not a [`Success<T>`](#successt-class), the captured exc
 public Result<TResult> SelectMany<TResult>(Func<T, Result<TResult>> selector)
 ```
 
-If the current result is not a [`Success<T>`](#successt-class), the captured exception is returned as a [`Failure<TResult>`](#failuret-class). Otherwise `selector` is invoked with the value and its `Result<TResult>` is returned; any thrown exception is captured as a [`Failure<TResult>`](#failuret-class).
+If the current result is not a [`Success<T>`](OnixLabs.Core.Success-T), the captured exception is returned as a [`Failure<TResult>`](OnixLabs.Core.Failure-T). Otherwise `selector` is invoked with the value and its `Result<TResult>` is returned; any thrown exception is captured as a [`Failure<TResult>`](OnixLabs.Core.Failure-T).
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -429,13 +462,24 @@ If the current result is not a [`Success<T>`](#successt-class), the captured exc
 
 **Returns** — A `Result<TResult>` representing the outcome.
 
+### SelectManyAsync Overloads
+
+The following async overloads are declared directly on `Result<T>`. Each accepts a trailing `CancellationToken token = default`.
+
+| Signature | Returns |
+| --- | --- |
+| `SelectManyAsync(Func<T, Task<Result>>, CancellationToken)` | `Task<Result>` |
+| `SelectManyAsync(Func<T, CancellationToken, Task<Result>>, CancellationToken)` | `Task<Result>` |
+| `SelectManyAsync<TResult>(Func<T, Task<Result<TResult>>>, CancellationToken)` | `Task<Result<TResult>>` |
+| `SelectManyAsync<TResult>(Func<T, CancellationToken, Task<Result<TResult>>>, CancellationToken)` | `Task<Result<TResult>>` |
+
 ### Throw()
 
 ```csharp
 public void Throw()
 ```
 
-If the current result is a [`Failure<T>`](#failuret-class), rethrows the captured exception with its original stack trace preserved via `ExceptionDispatchInfo`; otherwise does nothing.
+If the current result is a [`Failure<T>`](OnixLabs.Core.Failure-T), rethrows the captured exception with its original stack trace preserved via `ExceptionDispatchInfo`; otherwise does nothing.
 
 **Exceptions**
 
@@ -449,7 +493,7 @@ If the current result is a [`Failure<T>`](#failuret-class), rethrows the capture
 public bool Equals(Result<T>? other)
 ```
 
-Determines whether the current result equals another, delegating to [`ResultEqualityComparer<T>.Default`](#resultequalitycomparert-class). Two failures are equal when their exceptions are equal; two successes are equal when their values are equal.
+Determines whether the current result equals another, delegating to [`ResultEqualityComparer<T>.Default`](OnixLabs.Core.ResultEqualityComparer#default). Two failures are equal when their exceptions are equal; two successes are equal when their values are equal.
 
 **Returns** — `true` if the results are equal; otherwise, `false`.
 
@@ -469,7 +513,7 @@ Determines whether the current result equals another object. Behaves as [`Equals
 public sealed override int GetHashCode()
 ```
 
-Returns a hash code for the current result. A [`Success<T>`](#successt-class) returns the hash code of its value (or `0` when the value is `null`); a [`Failure<T>`](#failuret-class) returns the hash code of its exception.
+Returns a hash code for the current result. A [`Success<T>`](OnixLabs.Core.Success-T) returns the hash code of its value (or `0` when the value is `null`); a [`Failure<T>`](OnixLabs.Core.Failure-T) returns the hash code of its exception.
 
 **Returns** — A 32-bit signed integer hash code.
 
@@ -485,7 +529,7 @@ Returns a hash code for the current result. A [`Success<T>`](#successt-class) re
 public sealed override string ToString()
 ```
 
-Returns the string representation of the underlying value (or `string.Empty` when the value is `null`) for a [`Success<T>`](#successt-class), or the message of the captured exception for a [`Failure<T>`](#failuret-class).
+Returns the string representation of the underlying value (or `string.Empty` when the value is `null`) for a [`Success<T>`](OnixLabs.Core.Success-T), or the message of the captured exception for a [`Failure<T>`](OnixLabs.Core.Failure-T).
 
 **Returns** — `Value.ToString()`/empty string when successful; otherwise `Exception.Message`.
 
@@ -511,7 +555,7 @@ Returns the string representation of the underlying value (or `string.Empty` whe
 public static implicit operator Result<T>(T value)
 ```
 
-Implicitly converts a value of type `T` to a [`Success<T>`](#successt-class).
+Implicitly converts a value of type `T` to a [`Success<T>`](OnixLabs.Core.Success-T).
 
 ### implicit operator Result&lt;T&gt;(Exception)
 
@@ -519,7 +563,7 @@ Implicitly converts a value of type `T` to a [`Success<T>`](#successt-class).
 public static implicit operator Result<T>(Exception exception)
 ```
 
-Implicitly converts an `Exception` to a [`Failure<T>`](#failuret-class). This is what allows combinator `catch` blocks to `return exception;` directly.
+Implicitly converts an `Exception` to a [`Failure<T>`](OnixLabs.Core.Failure-T). This is what allows combinator `catch` blocks to `return exception;` directly.
 
 ### explicit operator T(Result&lt;T&gt;)
 
@@ -527,7 +571,7 @@ Implicitly converts an `Exception` to a [`Failure<T>`](#failuret-class). This is
 public static explicit operator T(Result<T> value)
 ```
 
-Extracts the underlying value of the result. Equivalent to [`GetValueOrThrow`](#getvalueorthrow): rethrows the captured exception (preserving its stack trace) when the result is failed.
+Extracts the underlying value of the result. Equivalent to [`GetValueOrThrow()`](#getvalueorthrow): rethrows the captured exception (preserving its stack trace) when the result is failed.
 
 **Exceptions**
 
@@ -551,260 +595,13 @@ public static bool operator !=(Result<T>? left, Result<T>? right)
 
 Determines whether two results are not equal. Returns `true` if `left` does not equal `right`.
 
----
-
-# Success&lt;T&gt; Class
-
-Represents a successful generic result that carries the underlying value.
-
-| | |
-| --- | --- |
-| **Namespace** | `OnixLabs.Core` |
-| **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
-| **Inheritance** | `object` → [`Result<T>`](#resultt-class) → `Success<T>` |
-
-## Definition
-
-```csharp
-public sealed class Success<T> : Result<T>
-```
-
-`Success<T>` has no public constructor; obtain an instance via [`Result<T>.Success(T)`](#successt) or the implicit conversion from `T`.
-
-## Properties
-
-| Property | Type | Description |
-| --- | --- | --- |
-| [`Value`](#value) | `T` | Gets the underlying value representing the successful result. |
-
-### Value
-
-```csharp
-public T Value { get; }
-```
-
-Gets the underlying value representing the successful result.
-
----
-
-# Failure&lt;T&gt; Class
-
-Represents a failed generic result that carries the underlying exception.
-
-| | |
-| --- | --- |
-| **Namespace** | `OnixLabs.Core` |
-| **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
-| **Inheritance** | `object` → [`Result<T>`](#resultt-class) → `Failure<T>` |
-
-## Definition
-
-```csharp
-public sealed class Failure<T> : Result<T>
-```
-
-`Failure<T>` has no public constructor; obtain an instance via [`Result<T>.Failure(Exception)`](#failureexception) or the implicit conversion from `Exception`.
-
-## Properties
-
-| Property | Type | Description |
-| --- | --- | --- |
-| [`Exception`](#exception) | `Exception` | Gets the underlying exception representing the failed result. |
-
-### Exception
-
-```csharp
-public Exception Exception { get; }
-```
-
-Gets the underlying exception representing the failed result.
-
-## Methods
-
-| Method | Returns | Description |
-| --- | --- | --- |
-| [`ToTypedResult<TResult>()`](#totypedresulttresult) | `Failure<TResult>` | Re-types this failure to carry the same exception under a different result type. |
-| [`ToUntypedResult()`](#tountypedresult) | [`Failure`](OnixLabs.Core.Result#failure-class) | Converts this failure to a non-generic [`Failure`](OnixLabs.Core.Result#failure-class) carrying the same exception. |
-
-### ToTypedResult&lt;TResult&gt;()
-
-```csharp
-public Failure<TResult> ToTypedResult<TResult>()
-```
-
-Obtains a new `Failure<TResult>` containing the current exception, re-typing a failure from one value type to another.
-
-**Returns** — A new `Failure<TResult>` carrying [`Exception`](#exception).
-
-### ToUntypedResult()
-
-```csharp
-public Failure ToUntypedResult()
-```
-
-Obtains a new non-generic [`Failure`](OnixLabs.Core.Result#failure-class) containing the current exception.
-
-**Returns** — A new [`Failure`](OnixLabs.Core.Result#failure-class) carrying [`Exception`](#exception).
-
----
-
-# ResultEqualityComparer&lt;T&gt; Class
-
-Represents an equality comparer for comparing [`Result<T>`](#resultt-class) instances.
-
-| | |
-| --- | --- |
-| **Namespace** | `OnixLabs.Core` |
-| **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
-| **Inheritance** | `object` → `ResultEqualityComparer<T>` |
-| **Implements** | `IEqualityComparer<Result<T>>` |
-
-## Definition
-
-```csharp
-public sealed class ResultEqualityComparer<T>(EqualityComparer<T>? valueComparer = null) : IEqualityComparer<Result<T>>
-```
-
-### Type Parameters
-
-| Parameter | Description |
-| --- | --- |
-| `T` | The underlying type of the [`Result<T>`](#resultt-class) instances being compared. |
-
-### Constructor
-
-```csharp
-public ResultEqualityComparer(EqualityComparer<T>? valueComparer = null)
-```
-
-Initializes a new comparer. When `valueComparer` is `null`, the comparer falls back to the default equality comparer for `T` when comparing the values of two successful results.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `valueComparer` | `EqualityComparer<T>?` | The comparer used to compare the underlying values of two [`Success<T>`](#successt-class) instances. Optional. |
-
-## Remarks
-
-This comparer is used internally by [`Result<T>.Equals(Result<T>?)`](#equalsresultt) via the [`Default`](#default) instance. The comparison rules are:
-
-- Reference-equal instances (including two `null` references) are equal.
-- A single `null` is never equal to a non-`null` instance.
-- Two [`Failure<T>`](#failuret-class) instances are equal when their `Exception` values are equal.
-- Two [`Success<T>`](#successt-class) instances are equal when their `Value`s are equal under the value comparer.
-- A success is never equal to a failure.
-
-## Fields
-
-| Field | Type | Description |
-| --- | --- | --- |
-| [`Default`](#default) | `ResultEqualityComparer<T>` | The default comparer instance, using the default value comparer for `T`. |
-
-### Default
-
-```csharp
-public static readonly ResultEqualityComparer<T> Default
-```
-
-The default `ResultEqualityComparer<T>` instance, constructed with no explicit value comparer.
-
-## Methods
-
-| Method | Returns | Description |
-| --- | --- | --- |
-| [`Equals(Result<T>?, Result<T>?)`](#equalsresultt-resultt) | `bool` | Determines whether two results are equal. |
-| [`GetHashCode(Result<T>)`](#gethashcoderesultt) | `int` | Returns a hash code for a result. |
-
-### Equals(Result&lt;T&gt;?, Result&lt;T&gt;?)
-
-```csharp
-public bool Equals(Result<T>? x, Result<T>? y)
-```
-
-Determines whether the two specified results are equal, applying the rules described in [Remarks](#remarks-1).
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `x` | `Result<T>?` | The first result to compare. |
-| `y` | `Result<T>?` | The second result to compare. |
-
-**Returns** — `true` if the results are equal; otherwise, `false`.
-
-### GetHashCode(Result&lt;T&gt;)
-
-```csharp
-public int GetHashCode(Result<T> obj)
-```
-
-Returns a hash code for the specified result. For a [`Success<T>`](#successt-class) the value's hash code under the value comparer is used (or `0` when the value is `null`); otherwise the result's own `GetHashCode` is used.
-
-| Parameter | Type | Description |
-| --- | --- | --- |
-| `obj` | `Result<T>` | The result for which to obtain a hash code. |
-
-**Returns** — A 32-bit signed integer hash code.
-
----
-
-## Extension Methods (ResultExtensions)
-
-The static class `ResultExtensions` provides asynchronous, `Task`-aware extension methods over `Task<Result<T>>` (and over `Task<Result>`, documented on the [Result](OnixLabs.Core.Result#extension-methods-resultextensions) page), plus a set of `Optional`-bridging helpers. They let you await a `Task<Result<T>>` and apply a combinator in a single call, mirroring the instance API.
-
-> **Note**
-> `ResultExtensions` is decorated with `[EditorBrowsable(EditorBrowsableState.Never)]`, so its members are hidden from IntelliSense by default; they remain fully callable.
-
-### Async combinators over `Task<Result<T>>`
-
-Each accepts a trailing `CancellationToken token = default`.
-
-| Method | Returns | Description |
-| --- | --- | --- |
-| `GetExceptionOrDefaultAsync(CancellationToken)` | `ValueTask<Exception?>` | Awaits the result and gets the underlying exception, or `null` if successful. |
-| `GetExceptionOrDefaultAsync(Exception, CancellationToken)` | `ValueTask<Exception>` | Awaits the result and gets the underlying exception, or the specified default if successful. |
-| `GetExceptionOrThrowAsync(CancellationToken)` | `ValueTask<Exception>` | Awaits the result and gets the underlying exception, or throws if successful. |
-| `GetValueOrDefaultAsync(CancellationToken)` | `ValueTask<T?>` | Awaits the result and gets the underlying value, or `default` if failed. |
-| `GetValueOrDefaultAsync(T, CancellationToken)` | `ValueTask<T>` | Awaits the result and gets the underlying value, or the specified default if failed. |
-| `GetValueOrThrowAsync(CancellationToken)` | `ValueTask<T>` | Awaits the result and gets the underlying value, or rethrows the captured exception if failed. |
-| `MatchAsync(...)` | `Task` / `Task<TResult>` | Awaits the result and executes the matching delegate. Overloads accept synchronous or asynchronous `success`/`failure` delegates. |
-| `SelectAsync(Action<T>, CancellationToken)` and async forms | `Task<Result>` | Awaits the result and applies a selector, returning a `Result`. |
-| `SelectAsync<TResult>(Func<T, TResult>, CancellationToken)` and async forms | `Task<Result<TResult>>` | Awaits the result and applies a value-producing selector. |
-| `SelectManyAsync(Func<T, Result>, CancellationToken)` and async forms | `Task<Result>` | Awaits the result and applies a `Result`-producing selector. |
-| `SelectManyAsync<TResult>(Func<T, Result<TResult>>, CancellationToken)` and async forms | `Task<Result<TResult>>` | Awaits the result and applies a `Result<TResult>`-producing selector. |
-| `ThrowAsync(CancellationToken)` | `ValueTask` | Awaits the result and rethrows the captured exception if failed. |
-
-### Optional-bridging and conversion helpers
-
-| Method | Returns | Description |
-| --- | --- | --- |
-| `GetValueOrNone<T>(this Result<T>)` where `T : notnull` | `Optional<T>` | Gets the value as an [`Optional<T>`](OnixLabs.Core.Optional), or `None` if failed. |
-| `GetValueOrNone<T>(this Result<Optional<T>>)` where `T : notnull` | `Optional<T>` | Gets the inner [`Optional<T>`](OnixLabs.Core.Optional), or `None` if failed. |
-| `GetValueOrNoneAsync<T>(this Task<Result<T>>, CancellationToken)` where `T : notnull` | `ValueTask<Optional<T>>` | Awaits and gets the value as an [`Optional<T>`](OnixLabs.Core.Optional). |
-| `GetValueOrNoneAsync<T>(this Task<Result<Optional<T>>>, CancellationToken)` where `T : notnull` | `ValueTask<Optional<T>>` | Awaits and gets the inner [`Optional<T>`](OnixLabs.Core.Optional). |
-| `GetOptionalValueOrThrow<T>(this Result<Optional<T>>)` where `T : notnull` | `T` | Gets the inner value, or throws if failed or the optional is `None`. |
-| `GetOptionalValueOrThrowAsync<T>(this Task<Result<Optional<T>>>, CancellationToken)` where `T : notnull` | `ValueTask<T>` | Awaits and gets the inner value, or throws if failed or `None`. |
-| `GetOptionalValueOrDefault<T>(this Result<Optional<T>>, T)` where `T : notnull` | `T` | Gets the inner value, or the specified default if failed or `None`. |
-| `GetOptionalValueOrDefaultAsync<T>(this Task<Result<Optional<T>>>, T, CancellationToken)` where `T : notnull` | `ValueTask<T>` | Awaits and gets the inner value, or the specified default if failed or `None`. |
-| `ToTypedResultAsync<TResult>(this Task<Failure>, CancellationToken)` | `ValueTask<Failure<TResult>>` | Awaits a `Task<Failure>` and promotes it to a typed `Failure<TResult>`. |
-| `ToTypedResultAsync<T, TResult>(this Task<Failure<T>>, CancellationToken)` | `ValueTask<Failure<TResult>>` | Awaits a `Task<Failure<T>>` and re-types it to a `Failure<TResult>`. |
-| `ToUntypedResultAsync<T>(this Task<Failure<T>>, CancellationToken)` | `ValueTask<Failure>` | Awaits a `Task<Failure<T>>` and converts it to a non-generic [`Failure`](OnixLabs.Core.Result#failure-class). |
-
-### Example
-
-```csharp
-using OnixLabs.Core;
-
-Task<Result<User>> fetch = Result<User>.OfAsync(token => FetchUserAsync(id, token), token);
-
-string name = await fetch.MatchAsync(
-    success: user => user.Name,
-    failure: _ => "(unknown)");
-
-Optional<User> maybeUser = await fetch.GetValueOrNoneAsync();
-```
-
 ## See Also
 
 - [OnixLabs.Core](OnixLabs.Core)
 - [Home](Home)
 - [Result](OnixLabs.Core.Result)
-- [OnixLabs.Core.Optional](OnixLabs.Core.Optional)
+- [Success&lt;T&gt;](OnixLabs.Core.Success-T)
+- [Failure&lt;T&gt;](OnixLabs.Core.Failure-T)
+- [ResultEqualityComparer&lt;T&gt;](OnixLabs.Core.ResultEqualityComparer)
+- [Optional](OnixLabs.Core.Optional)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)

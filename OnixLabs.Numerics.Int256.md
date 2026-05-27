@@ -1428,5 +1428,5 @@ Returns `true` when `left` is greater than or equal to `right` (signed compariso
 - [OnixLabs.Numerics.Int512](OnixLabs.Numerics.Int512)
 - [OnixLabs.Numerics.UInt256](OnixLabs.Numerics.UInt256)
 - [OnixLabs.Numerics.UInt512](OnixLabs.Numerics.UInt512)
-- [Value semantics](OnixLabs.Core.ValueSemantics)
+- [Value semantics](OnixLabs.Core.IValueEquatable)
 - [OnixLabs.Numerics on NuGet](https://www.nuget.org/packages/OnixLabs.Numerics)

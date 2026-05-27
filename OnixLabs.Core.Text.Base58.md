@@ -7,7 +7,7 @@ Represents a Base-58 encoded value: an immutable wrapper around a sequence of by
 | **Namespace** | `OnixLabs.Core.Text` |
 | **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
 | **Inheritance** | `object` → `ValueType` → `Base58` |
-| **Implements** | [`IBaseValue&lt;Base58&gt;`](OnixLabs.Core.Text.Codecs) (and through it `IValueEquatable<Base58>`, `ISpanParsable<Base58>`, `IBinaryConvertible`, `ISpanFormattable`) |
+| **Implements** | [`IBaseValue&lt;Base58&gt;`](OnixLabs.Core.Text.IBaseValue-T) (and through it `IValueEquatable<Base58>`, `ISpanParsable<Base58>`, `IBinaryConvertible`, `ISpanFormattable`) |
 
 ## Definition
 
@@ -19,7 +19,7 @@ public readonly partial struct Base58 : IBaseValue<Base58>
 
 `Base58` models a binary value together with its Base-58 textual form. Base-58 is a binary-to-text encoding that uses 58 alphanumeric characters, omitting the visually ambiguous characters `0` (zero), `O` (capital o), `I` (capital i), and `l` (lower-case L), along with the `+` and `/` characters used by Base-64. It is widely used by cryptocurrency and distributed-system projects where human transcription of values is common.
 
-The struct stores its underlying value as a defensive copy of the bytes supplied to its public constructors, which preserves value-type immutability. The encoding and decoding work is delegated to the Base-58 codec exposed through [`OnixLabs.Core.Text.Codecs`](OnixLabs.Core.Text.Codecs); the specific alphabet used during encoding and decoding is selected by an `IFormatProvider`, namely a `Base58FormatProvider` (for example, `Bitcoin`, `Flickr`, or `Ripple`).
+The struct stores its underlying value as a defensive copy of the bytes supplied to its public constructors, which preserves value-type immutability. The encoding and decoding work is delegated to the Base-58 codec exposed through [`OnixLabs.Core.Text.Codecs`](OnixLabs.Core.Text); the specific alphabet used during encoding and decoding is selected by an `IFormatProvider`, namely a `Base58FormatProvider` (for example, `Bitcoin`, `Flickr`, or `Ripple`).
 
 > **Note**
 > The alphabet variants supported by this type are alphabet substitutions only. They do not add or verify a checksum; this type does not implement the Base58Check variant used by some Bitcoin address formats.
@@ -407,7 +407,7 @@ Implicitly converts the specified value into a new `Base58` instance. The byte-b
 
 - [OnixLabs.Core](OnixLabs.Core)
 - [Home](Home)
-- [OnixLabs.Core.Text.Codecs](OnixLabs.Core.Text.Codecs)
+- [Text](OnixLabs.Core.Text)
 - [OnixLabs.Core.Text.Base16](OnixLabs.Core.Text.Base16)
 - [OnixLabs.Core.Text.Base32](OnixLabs.Core.Text.Base32)
 - [OnixLabs.Core.Text.Base64](OnixLabs.Core.Text.Base64)

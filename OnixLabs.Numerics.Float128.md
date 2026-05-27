@@ -1998,5 +1998,5 @@ Returns `true` when `left` is greater than or equal to `right`. Returns `false` 
 - [OnixLabs.Numerics.Float256](OnixLabs.Numerics.Float256)
 - [OnixLabs.Numerics.BigDecimal](OnixLabs.Numerics.BigDecimal)
 - [OnixLabs.Numerics.NumericsExtensions](OnixLabs.Numerics.NumericsExtensions)
-- [Value semantics](OnixLabs.Core.ValueSemantics)
+- [Value semantics](OnixLabs.Core.IValueEquatable)
 - [OnixLabs.Numerics on NuGet](https://www.nuget.org/packages/OnixLabs.Numerics)

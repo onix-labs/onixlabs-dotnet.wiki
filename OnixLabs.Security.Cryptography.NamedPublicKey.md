@@ -215,5 +215,5 @@ Determines whether two `NamedPublicKey` values are not equal. The negation of [`
 - [OnixLabs.Security.Cryptography.PublicKey](OnixLabs.Security.Cryptography.PublicKey)
 - [OnixLabs.Security.Cryptography.NamedHash](OnixLabs.Security.Cryptography.NamedHash)
 - [OnixLabs.Security.Cryptography.NamedPrivateKey](OnixLabs.Security.Cryptography.NamedPrivateKey)
-- [OnixLabs.Core.ValueSemantics](OnixLabs.Core.ValueSemantics)
+- [IValueEquatable](OnixLabs.Core.IValueEquatable)
 - [OnixLabs.Security.Cryptography on NuGet](https://www.nuget.org/packages/OnixLabs.Security.Cryptography)
