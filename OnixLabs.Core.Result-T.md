@@ -609,7 +609,7 @@ public sealed class Failure<T> : Result<T>
 
 | Property | Type | Description |
 | --- | --- | --- |
-| [`Exception`](#exception-1) | `Exception` | Gets the underlying exception representing the failed result. |
+| [`Exception`](#exception) | `Exception` | Gets the underlying exception representing the failed result. |
 
 ### Exception
 
@@ -634,7 +634,7 @@ public Failure<TResult> ToTypedResult<TResult>()
 
 Obtains a new `Failure<TResult>` containing the current exception, re-typing a failure from one value type to another.
 
-**Returns** — A new `Failure<TResult>` carrying [`Exception`](#exception-1).
+**Returns** — A new `Failure<TResult>` carrying [`Exception`](#exception).
 
 ### ToUntypedResult()
 
@@ -644,7 +644,7 @@ public Failure ToUntypedResult()
 
 Obtains a new non-generic [`Failure`](OnixLabs.Core.Result#failure-class) containing the current exception.
 
-**Returns** — A new [`Failure`](OnixLabs.Core.Result#failure-class) carrying [`Exception`](#exception-1).
+**Returns** — A new [`Failure`](OnixLabs.Core.Result#failure-class) carrying [`Exception`](#exception).
 
 ---
 
@@ -720,7 +720,7 @@ The default `ResultEqualityComparer<T>` instance, constructed with no explicit v
 public bool Equals(Result<T>? x, Result<T>? y)
 ```
 
-Determines whether the two specified results are equal, applying the rules described in [Remarks](#remarks-2).
+Determines whether the two specified results are equal, applying the rules described in [Remarks](#remarks-1).
 
 | Parameter | Type | Description |
 | --- | --- | --- |
