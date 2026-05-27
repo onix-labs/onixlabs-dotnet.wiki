@@ -1,3 +1,5 @@
+![ONIX Labs](https://raw.githubusercontent.com/onix-labs/onixlabs-website/refs/heads/main/OnixLabs.Web/wwwroot/onixlabs/images/logo/logo-full-light.svg)
+
 # ONIXLabs .NET Library
 
 The **ONIXLabs .NET Library** is a suite of general-purpose, production-ready libraries for modern .NET application development, with a strong emphasis on **correctness**, **composability**, and **value semantics**. The libraries integrate cleanly into both small utilities and large-scale systems without imposing architectural constraints or framework lock-in.
