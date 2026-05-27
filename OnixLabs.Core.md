@@ -49,19 +49,23 @@ Foundational patterns, primitives, abstractions, and general-purpose extensions.
 
 | Type | Description |
 | --- | --- |
-| [Collections](OnixLabs.Core.Collections) | The `Collection` factory generators (`OnixLabs.Core.Collections`) and `IEqualityComparer` extensions (`OnixLabs.Core.Collections.Generic`). |
+| [Collection](OnixLabs.Core.Collections.Collection) | Factory generators for empty or pre-populated mutable and immutable collections. |
+| [IEqualityComparerExtensions](OnixLabs.Core.Collections.Generic.IEqualityComparerExtensions) | Resolves an optional `IEqualityComparer<T>` to a concrete comparer (in `OnixLabs.Core.Collections.Generic`). |
 
 ### OnixLabs.Core.Linq
 
 | Type | Description |
 | --- | --- |
-| [LINQ extensions](OnixLabs.Core.Linq) | `Expression`, `IEnumerable`, and `IQueryable` extensions, including specification-aware queries. |
+| [ExpressionExtensions](OnixLabs.Core.Linq.ExpressionExtensions) | Combines and negates boolean predicate expressions. |
+| [IEnumerableExtensions](OnixLabs.Core.Linq.IEnumerableExtensions) | LINQ-like helpers for `IEnumerable` and `IEnumerable<T>`. |
+| [IQueryableExtensions](OnixLabs.Core.Linq.IQueryableExtensions) | Specification-based filtering for `IQueryable<T>`. |
 
 ### OnixLabs.Core.Reflection
 
 | Type | Description |
 | --- | --- |
-| [Reflection extensions](OnixLabs.Core.Reflection) | `Type` extensions for rendering C# type declarations, with `TypeDeclarationFlags`. |
+| [TypeExtensions](OnixLabs.Core.Reflection.TypeExtensions) | `Type` extensions for rendering C# type-declaration strings. |
+| [TypeDeclarationFlags](OnixLabs.Core.Reflection.TypeDeclarationFlags) | Flags enum configuring type-declaration formatting. |
 
 ### OnixLabs.Core.Text
 
