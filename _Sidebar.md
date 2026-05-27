@@ -47,6 +47,7 @@
  - [IServiceCollection extensions](OnixLabs.DependencyInjection.IServiceCollectionExtensions)
 
 #### [OnixLabs.Numerics](OnixLabs.Numerics)
+
  - [BigDecimal](OnixLabs.Numerics.BigDecimal)
  - [NumberInfo](OnixLabs.Numerics.NumberInfo)
  - [Int256](OnixLabs.Numerics.Int256)
@@ -66,7 +67,7 @@
  - [SecurityTokenBuilder](OnixLabs.Security.SecurityTokenBuilder)
 
 #### [OnixLabs.Security.Cryptography](OnixLabs.Security.Cryptography)
- 
+
  - [Hash](OnixLabs.Security.Cryptography.Hash)
  - [NamedHash](OnixLabs.Security.Cryptography.NamedHash)
  - [Sha3](OnixLabs.Security.Cryptography.Sha3)
