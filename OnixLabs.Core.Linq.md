@@ -31,4 +31,3 @@ Bring the namespace into scope with `using OnixLabs.Core.Linq;`.
 - [OnixLabs.Core.Optional](OnixLabs.Core.Optional)
 - [OnixLabs.Core.Result&lt;T&gt;](OnixLabs.Core.Result-T)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)
-</content>

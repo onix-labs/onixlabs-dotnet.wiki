@@ -91,4 +91,3 @@ Foundational patterns, primitives, abstractions, and general-purpose extensions.
 - [Home](Home)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)
 - [Source repository](https://github.com/onix-labs/onixlabs-dotnet)
-</content>

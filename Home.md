@@ -61,4 +61,3 @@ dotnet add package OnixLabs.Security.Cryptography
 - [Source repository](https://github.com/onix-labs/onixlabs-dotnet)
 - [All packages on NuGet](https://www.nuget.org/packages?q=onixlabs)
 - [Apache License 2.0](https://github.com/onix-labs/onixlabs-dotnet/blob/main/LICENSE)
-</content>

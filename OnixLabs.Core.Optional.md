@@ -629,5 +629,3 @@ Returns a hash code for the specified `Optional<T>` instance. For a [`Some<T>`](
 - [Result&lt;T&gt;](OnixLabs.Core.Result-T)
 - [OnixLabs.Core.ValueSemantics](OnixLabs.Core.ValueSemantics)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)
-</content>
-</invoke>

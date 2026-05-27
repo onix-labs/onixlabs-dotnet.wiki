@@ -253,4 +253,3 @@ Builds a new [`SecurityToken`](OnixLabs.Security.SecurityToken) of the configure
 - [Home](Home)
 - [OnixLabs.Security.SecurityToken](OnixLabs.Security.SecurityToken)
 - [OnixLabs.Security on NuGet](https://www.nuget.org/packages/OnixLabs.Security)
-</content>

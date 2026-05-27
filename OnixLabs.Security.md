@@ -39,4 +39,3 @@ All types are in the `OnixLabs.Security` namespace.
 - [OnixLabs.Security.Cryptography](OnixLabs.Security.Cryptography)
 - [OnixLabs.Security on NuGet](https://www.nuget.org/packages/OnixLabs.Security)
 - [Source repository](https://github.com/onix-labs/onixlabs-dotnet)
-</content>

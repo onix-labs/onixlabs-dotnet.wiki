@@ -68,4 +68,3 @@ All types are in the `OnixLabs.Numerics` namespace.
 - [Home](Home)
 - [OnixLabs.Numerics on NuGet](https://www.nuget.org/packages/OnixLabs.Numerics)
 - [Source repository](https://github.com/onix-labs/onixlabs-dotnet)
-</content>

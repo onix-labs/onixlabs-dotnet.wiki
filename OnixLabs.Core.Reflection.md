@@ -25,4 +25,3 @@ Bring the namespace into scope with `using OnixLabs.Core.Reflection;`.
 - [OnixLabs.Core](OnixLabs.Core)
 - [Home](Home)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)
-</content>

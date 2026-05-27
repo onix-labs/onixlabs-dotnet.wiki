@@ -364,5 +364,3 @@ services.AddKeyedService(typeof(IRepository), typeof(SqlRepository), "primary", 
 - [OnixLabs.Core.Preconditions](OnixLabs.Core.Preconditions)
 - [Dependency injection in .NET](https://learn.microsoft.com/dotnet/core/extensions/dependency-injection)
 - [OnixLabs.DependencyInjection on NuGet](https://www.nuget.org/packages/OnixLabs.DependencyInjection)
-</content>
-</invoke>

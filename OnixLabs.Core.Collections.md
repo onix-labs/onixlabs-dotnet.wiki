@@ -26,4 +26,3 @@ Bring the namespace into scope with `using OnixLabs.Core.Collections;` (and `usi
 - [Home](Home)
 - [OnixLabs.Core.Linq](OnixLabs.Core.Linq)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)
-</content>

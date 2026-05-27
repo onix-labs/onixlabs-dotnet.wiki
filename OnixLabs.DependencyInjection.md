@@ -35,4 +35,3 @@ dotnet add package OnixLabs.DependencyInjection
 - [Home](Home)
 - [OnixLabs.DependencyInjection on NuGet](https://www.nuget.org/packages/OnixLabs.DependencyInjection)
 - [Source repository](https://github.com/onix-labs/onixlabs-dotnet)
-</content>
