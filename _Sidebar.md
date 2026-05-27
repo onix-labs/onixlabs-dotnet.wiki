@@ -17,13 +17,10 @@
   - [Value semantics](OnixLabs.Core.ValueSemantics)
   - [Binary conversion](OnixLabs.Core.BinaryConvertible)
   - [General extensions](OnixLabs.Core.Extensions)
-- OnixLabs.Core.Collections
-  - [Collections](OnixLabs.Core.Collections)
-- OnixLabs.Core.Linq
-  - [LINQ extensions](OnixLabs.Core.Linq)
-- OnixLabs.Core.Reflection
-  - [Reflection extensions](OnixLabs.Core.Reflection)
-- OnixLabs.Core.Text
+- [OnixLabs.Core.Collections](OnixLabs.Core.Collections)
+- [OnixLabs.Core.Linq](OnixLabs.Core.Linq)
+- [OnixLabs.Core.Reflection](OnixLabs.Core.Reflection)
+- [OnixLabs.Core.Text](OnixLabs.Core.Text)
   - [Base16](OnixLabs.Core.Text.Base16)
   - [Base32](OnixLabs.Core.Text.Base32)
   - [Base58](OnixLabs.Core.Text.Base58)

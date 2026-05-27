@@ -1,15 +1,15 @@
-# Linq
+# OnixLabs.Core.Linq Namespace
 
-LINQ-like extension methods for predicate expressions, enumerable sequences, and queryable sources.
+The `OnixLabs.Core.Linq` namespace provides LINQ-like extension methods for predicate expressions, enumerable sequences, and queryable sources.
 
 | | |
 | --- | --- |
 | **Namespace** | `OnixLabs.Core.Linq` |
 | **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
 
-## Definition
+## Types in this namespace
 
-This page documents three `static` extension classes:
+This namespace contains three `static` extension classes:
 
 - [`ExpressionExtensions`](#expressionextensions-class) — combines and negates boolean predicate expressions (`Expression<Func<T, bool>>`).
 - [`IEnumerableExtensions`](#ienumerableextensions-class) — LINQ-like helpers for both non-generic [`IEnumerable`](https://learn.microsoft.com/dotnet/api/system.collections.ienumerable) and generic [`IEnumerable<T>`](https://learn.microsoft.com/dotnet/api/system.collections.generic.ienumerable-1) sequences.

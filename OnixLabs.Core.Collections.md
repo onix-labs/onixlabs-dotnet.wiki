@@ -1,15 +1,15 @@
-# Collections
+# OnixLabs.Core.Collections Namespace
 
-Factory helpers and comparer extensions for working with mutable and immutable collections.
+The `OnixLabs.Core.Collections` namespace provides factory helpers and comparer extensions for working with mutable and immutable collections. The `IEqualityComparerExtensions` class resides in the nested `OnixLabs.Core.Collections.Generic` namespace.
 
 | | |
 | --- | --- |
-| **Namespace** | `OnixLabs.Core.Collections` (the `Collection` factory class), `OnixLabs.Core.Collections.Generic` (the `IEqualityComparerExtensions` class) |
+| **Namespace** | `OnixLabs.Core.Collections`, `OnixLabs.Core.Collections.Generic` |
 | **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
 
-## Definition
+## Types in this namespace
 
-This page documents two collection-oriented building blocks:
+This namespace contains two collection-oriented building blocks:
 
 - [`Collection`](#collection-class) — a `static` factory class that creates empty or pre-populated instances of the standard mutable and immutable collection types, using a single, uniform naming convention.
 - [`IEqualityComparerExtensions`](#iequalitycomparerextensions-class) — a `static` class that supplies a convenience extension over a possibly-`null` [`IEqualityComparer<T>`](https://learn.microsoft.com/dotnet/api/system.collections.generic.iequalitycomparer-1).

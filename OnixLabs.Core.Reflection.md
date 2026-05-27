@@ -1,14 +1,22 @@
-# TypeExtensions Class
+# OnixLabs.Core.Reflection Namespace
 
-Provides extension methods over [`System.Type`](https://learn.microsoft.com/dotnet/api/system.type) for rendering a `Type` as a C# type declaration string, with configurable formatting controlled by [`TypeDeclarationFlags`](#typedeclarationflags-enum).
+The `OnixLabs.Core.Reflection` namespace provides reflection helpers for rendering CLR types as C# type-declaration strings. It contains the `TypeExtensions` extension class and the [`TypeDeclarationFlags`](#typedeclarationflags-enum) enum that configures it.
 
 | | |
 | --- | --- |
 | **Namespace** | `OnixLabs.Core.Reflection` |
 | **Assembly** | OnixLabs.Core.dll ([NuGet](https://www.nuget.org/packages/OnixLabs.Core)) |
-| **Inheritance** | `object` → `TypeExtensions` |
 
-## Definition
+## Types in this namespace
+
+| Type | Description |
+| --- | --- |
+| [`TypeExtensions`](#typeextensions) | Extension methods over `System.Type` for rendering a type as a C# type-declaration string. |
+| [`TypeDeclarationFlags`](#typedeclarationflags-enum) | Bit-field enum that configures how `GetCSharpTypeDeclaration` formats its output. |
+
+## TypeExtensions
+
+Provides extension methods over [`System.Type`](https://learn.microsoft.com/dotnet/api/system.type) for rendering a `Type` as a C# type declaration string, with configurable formatting controlled by [`TypeDeclarationFlags`](#typedeclarationflags-enum).
 
 ```csharp
 [EditorBrowsable(EditorBrowsableState.Never)]
