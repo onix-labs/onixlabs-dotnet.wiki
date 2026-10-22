@@ -191,7 +191,7 @@ Optional<int> some = ((int?)42).ToOptional();
 ### ToOptionalAsync&lt;T&gt;(this Task&lt;T?&gt;, CancellationToken) (class)
 
 ```csharp
-public static async Task<Optional<T>> ToOptionalAsync<T>(this Task<T?> value, CancellationToken token = default)
+public static async Task<Optional<T>> ToOptionalAsync<T>(this Task<T?> value, CancellationToken cancellationToken = default)
     where T : notnull
 ```
 
@@ -200,14 +200,14 @@ Asynchronously obtains an [`Optional<T>`](OnixLabs.Core.Optional) representation
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `value` | `Task<T?>` | The task whose result is wrapped as an `Optional<T>` value. |
-| `token` | `CancellationToken` | A cancellation token that can be used to cancel long-running tasks. Defaults to `default`. |
+| `cancellationToken` | `CancellationToken` | The token to monitor for cancellation requests. |
 
 **Returns** — A task that produces an `Optional<T>` representation of the awaited result.
 
 ### ToOptionalAsync&lt;T&gt;(this Task&lt;T?&gt;, CancellationToken) (struct)
 
 ```csharp
-public static async Task<Optional<T>> ToOptionalAsync<T>(this Task<T?> value, CancellationToken token = default)
+public static async Task<Optional<T>> ToOptionalAsync<T>(this Task<T?> value, CancellationToken cancellationToken = default)
     where T : struct
 ```
 
@@ -216,7 +216,7 @@ Asynchronously obtains an [`Optional<T>`](OnixLabs.Core.Optional) representation
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `value` | `Task<T?>` | The task whose result is wrapped as an `Optional<T>` value. |
-| `token` | `CancellationToken` | A cancellation token that can be used to cancel long-running tasks. Defaults to `default`. |
+| `cancellationToken` | `CancellationToken` | The token to monitor for cancellation requests. |
 
 **Returns** — A task that produces an `Optional<T>` representation of the awaited result.
 
@@ -241,7 +241,7 @@ Success<int> success = 42.ToSuccess();
 ### ToSuccessAsync&lt;T&gt;(this Task&lt;T&gt;, CancellationToken)
 
 ```csharp
-public static async Task<Success<T>> ToSuccessAsync<T>(this Task<T> value, CancellationToken token = default)
+public static async Task<Success<T>> ToSuccessAsync<T>(this Task<T> value, CancellationToken cancellationToken = default)
 ```
 
 Asynchronously obtains a [`Success<T>`](OnixLabs.Core.Result-T) representation of the value produced by the awaited task.
@@ -249,7 +249,7 @@ Asynchronously obtains a [`Success<T>`](OnixLabs.Core.Result-T) representation o
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `value` | `Task<T>` | The task whose result is wrapped as a `Success<T>` result. |
-| `token` | `CancellationToken` | A cancellation token that can be used to cancel long-running tasks. Defaults to `default`. |
+| `cancellationToken` | `CancellationToken` | The token to monitor for cancellation requests. |
 
 **Returns** — A task that produces a `Success<T>` representation of the awaited result.
 

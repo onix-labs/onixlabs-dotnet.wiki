@@ -40,6 +40,7 @@ Foundational patterns, primitives, abstractions, and general-purpose extensions.
 | [Some&lt;T&gt;](OnixLabs.Core.Some) | The `Optional<T>` case representing a present value. |
 | [None&lt;T&gt;](OnixLabs.Core.None) | The `Optional<T>` case representing an absent value. |
 | [OptionalEqualityComparer&lt;T&gt;](OnixLabs.Core.OptionalEqualityComparer) | Equality comparer for `Optional<T>` values. |
+| [OptionalExtensions](OnixLabs.Core.OptionalExtensions) | Async extension methods over `Task<Optional<T>>`/`ValueTask<Optional<T>>`. |
 | [Result](OnixLabs.Core.Result) | Functional error-handling result (railway-oriented programming). |
 | [Success](OnixLabs.Core.Success) | The successful `Result` case. |
 | [Failure](OnixLabs.Core.Failure) | The failed `Result` case, carrying an `Exception`. |
@@ -47,7 +48,7 @@ Foundational patterns, primitives, abstractions, and general-purpose extensions.
 | [Success&lt;T&gt;](OnixLabs.Core.Success-T) | The successful `Result<T>` case. |
 | [Failure&lt;T&gt;](OnixLabs.Core.Failure-T) | The failed `Result<T>` case. |
 | [ResultEqualityComparer&lt;T&gt;](OnixLabs.Core.ResultEqualityComparer) | Equality comparer for `Result<T>` values. |
-| [ResultExtensions](OnixLabs.Core.ResultExtensions) | Extension methods over `Result`/`Result<T>`, including async combinators. |
+| [ResultExtensions](OnixLabs.Core.ResultExtensions) | Extension methods over `Result`/`Result<T>`, including async combinators over `Task`/`ValueTask` receivers. |
 | [Specification&lt;T&gt;](OnixLabs.Core.Specification) | Composable specification pattern over LINQ expression trees. |
 | [CriteriaSpecification&lt;T&gt;](OnixLabs.Core.CriteriaSpecification) | Concrete criteria-based specification. |
 | [Preconditions](OnixLabs.Core.Preconditions) | Guard-clause helpers (`Check`, `Require`, `RequireNotNull`). |

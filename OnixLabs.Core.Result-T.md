@@ -40,7 +40,10 @@ Key behaviours and gotchas:
 - **`IDisposable` / `IAsyncDisposable`.** `Result<T>` is disposable. Disposing a result disposes its underlying value **only when** the result is a [`Success<T>`](OnixLabs.Core.Success-T) and that value implements `IDisposable` (for `Dispose`) or `IAsyncDisposable` (for `DisposeAsync`). A [`Failure<T>`](OnixLabs.Core.Failure-T), or a success whose value is not disposable, is unaffected. This lets a `Result<T>` of, for example, a `Stream` participate in a `using` statement.
 - **Value equality.** Equality is delegated to [`ResultEqualityComparer<T>`](OnixLabs.Core.ResultEqualityComparer): two [`Failure<T>`](OnixLabs.Core.Failure-T) instances are equal when their exceptions are equal; two [`Success<T>`](OnixLabs.Core.Success-T) instances are equal when their values are equal under the comparer.
 - **`ToString`.** Returns `Value.ToString()` (or `string.Empty` when the value is `null`) for a success, or `Exception.Message` for a failure. `Equals`, `GetHashCode`, and `ToString` are sealed.
-- **Async instance methods.** `Match`, `Select`, and `SelectMany` each have async overloads (`MatchAsync`, `SelectAsync`, `SelectManyAsync`) declared directly on `Result<T>`. They accept synchronous or asynchronous `success`/`failure`/`selector` delegates and an optional `CancellationToken`. Further `Task<Result<T>>`-receiver overloads are supplied by `ResultExtensions` (documented separately).
+- **Async instance methods.** `Match`, `Select`, and `SelectMany` each have async overloads (`MatchAsync`, `SelectAsync`, `SelectManyAsync`) declared directly on `Result<T>`. They accept synchronous, `Task`-returning, or `ValueTask`-returning `success`/`failure`/`selector` delegates and a trailing `CancellationToken cancellationToken = default`; overloads taking `ValueTask`-returning delegates return `ValueTask`/`ValueTask<TResult>`. Further overloads over `Task<Result<T>>` and `ValueTask<Result<T>>` receivers are supplied by [ResultExtensions](OnixLabs.Core.ResultExtensions).
+
+> **Overload resolution note**
+> `MatchAsync`, `SelectAsync`, and `SelectManyAsync` have both `Task`-returning and `ValueTask`-returning delegate overloads. An `async` lambda (or a lambda whose body is only a `throw` expression) is convertible to both delegate types, so such a call is ambiguous and fails with compiler error CS0121. Give the lambda an explicit return type to select an overload, for example `async Task<Result> (_) => ...` or `async ValueTask (value) => ...`.
 
 The related types [`Success<T>`](OnixLabs.Core.Success-T), [`Failure<T>`](OnixLabs.Core.Failure-T), and [`ResultEqualityComparer<T>`](OnixLabs.Core.ResultEqualityComparer) are documented on their own pages.
 
@@ -109,7 +112,7 @@ Invokes the specified function. If it returns without throwing, a [`Success<T>`]
 ### OfAsync(Func&lt;Task&lt;T&gt;&gt;, CancellationToken)
 
 ```csharp
-public static async Task<Result<T>> OfAsync(Func<Task<T>> func, CancellationToken token = default)
+public static async Task<Result<T>> OfAsync(Func<Task<T>> func, CancellationToken cancellationToken = default)
 ```
 
 Asynchronously invokes the specified function, capturing its produced value as a [`Success<T>`](OnixLabs.Core.Success-T) or any thrown `Exception` as a [`Failure<T>`](OnixLabs.Core.Failure-T).
@@ -117,22 +120,22 @@ Asynchronously invokes the specified function, capturing its produced value as a
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `func` | `Func<Task<T>>` | The function to invoke to obtain a successful or failed result. |
-| `token` | `CancellationToken` | The cancellation token that can be used to cancel long-running tasks. |
+| `cancellationToken` | `CancellationToken` | The token to monitor for cancellation requests. |
 
 **Returns** — A `Task<Result<T>>` yielding a [`Success<T>`](OnixLabs.Core.Success-T) or [`Failure<T>`](OnixLabs.Core.Failure-T).
 
 ### OfAsync(Func&lt;CancellationToken, Task&lt;T&gt;&gt;, CancellationToken)
 
 ```csharp
-public static async Task<Result<T>> OfAsync(Func<CancellationToken, Task<T>> func, CancellationToken token = default)
+public static async Task<Result<T>> OfAsync(Func<CancellationToken, Task<T>> func, CancellationToken cancellationToken = default)
 ```
 
-Asynchronously invokes the specified cancellable function, passing `token` to it, capturing its produced value or any thrown exception.
+Asynchronously invokes the specified cancellable function, passing `cancellationToken` to it, capturing its produced value or any thrown exception.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
 | `func` | `Func<CancellationToken, Task<T>>` | The function to invoke to obtain a successful or failed result. |
-| `token` | `CancellationToken` | The cancellation token to pass to the invoked function. |
+| `cancellationToken` | `CancellationToken` | The token to monitor for cancellation requests, which is passed to the invoked function. |
 
 **Returns** — A `Task<Result<T>>` yielding a [`Success<T>`](OnixLabs.Core.Success-T) or [`Failure<T>`](OnixLabs.Core.Failure-T).
 
@@ -203,13 +206,13 @@ Gets a value indicating whether the current `Result<T>` is in a failed state (th
 | [`GetValue(out T)`](#getvalueout-t) | `Result<T>` | Gets the underlying value as an `out` parameter and returns the result for chaining. |
 | [`Match(Action<T>, Action<Exception>)`](#matchactiont-actionexception) | `void` | Executes the delegate that matches the current state. |
 | [`Match<TResult>(Func<T, TResult>, Func<Exception, TResult>)`](#matchtresultfunct-tresult-funcexception-tresult) | `TResult` | Executes the matching delegate and returns its result. |
-| [`MatchAsync(...)`](#matchasync-overloads) | `Task` / `Task<TResult>` | Asynchronously executes the matching delegate. Multiple overloads accept sync or async `success`/`failure` delegates. |
+| [`MatchAsync(...)`](#matchasync-overloads) | `Task` / `Task<TResult>` / `ValueTask` / `ValueTask<TResult>` | Asynchronously executes the matching delegate. Overloads accept synchronous, `Task`-returning, or `ValueTask`-returning `success`/`failure` delegates. |
 | [`Select(Action<T>)`](#selectactiont) | `Result` | Applies a selector to the value if successful, returning a `Result`. |
 | [`Select<TResult>(Func<T, TResult>)`](#selecttresultfunct-tresult) | `Result<TResult>` | Applies a value-producing selector if successful. |
-| [`SelectAsync(...)`](#selectasync-overloads) | `Task<Result>` / `Task<Result<TResult>>` | Asynchronously applies a selector if successful. Multiple overloads accept sync or async selectors. |
+| [`SelectAsync(...)`](#selectasync-overloads) | `Task<Result>` / `Task<Result<TResult>>` / `ValueTask<Result>` / `ValueTask<Result<TResult>>` | Asynchronously applies a selector if successful. Overloads accept `Task`-returning or `ValueTask`-returning selectors. |
 | [`SelectMany(Func<T, Result>)`](#selectmanyfunct-result) | `Result` | Applies a `Result`-producing selector if successful. |
 | [`SelectMany<TResult>(Func<T, Result<TResult>>)`](#selectmanytresultfunct-resulttresult) | `Result<TResult>` | Applies a `Result<TResult>`-producing selector if successful. |
-| [`SelectManyAsync(...)`](#selectmanyasync-overloads) | `Task<Result>` / `Task<Result<TResult>>` | Asynchronously applies a `Result`-producing selector if successful. |
+| [`SelectManyAsync(...)`](#selectmanyasync-overloads) | `Task<Result>` / `Task<Result<TResult>>` / `ValueTask<Result>` / `ValueTask<Result<TResult>>` | Asynchronously applies a `Result`-producing selector if successful. |
 | [`Throw()`](#throw) | `void` | Rethrows the captured exception if failed; otherwise a no-op. |
 | [`Equals(Result<T>?)`](#equalsresultt) | `bool` | Determines whether this result equals another. |
 | [`Equals(object?)`](#equalsobject) | `bool` | Determines whether this result equals another object. |
@@ -376,24 +379,82 @@ Executes the delegate that matches the current state and returns its result.
 
 ### MatchAsync Overloads
 
-The following async overloads are declared directly on `Result<T>`. Each accepts a trailing `CancellationToken token = default` and returns `Task` or `Task<TResult>`.
+Asynchronously executes the delegate that matches the state of the current `Result<T>`. Overloads cover combinations of synchronous, `Task`-returning, and `ValueTask`-returning `success`/`failure` delegates (at least one asynchronous), with and without a `CancellationToken` parameter, for both the `void` and value-returning (`<TResult>`) forms. Both delegates are optional in the `void` forms.
 
-| Signature | Returns |
+| Overload | Returns | Delegates |
+| --- | --- | --- |
+| `MatchAsync(Func<T, Task>?, Action<Exception>?, CancellationToken)` | `Task` | `success`: `Task`-returning; `failure`: synchronous |
+| `MatchAsync(Func<T, ValueTask>?, Action<Exception>?, CancellationToken)` | `ValueTask` | `success`: `ValueTask`-returning; `failure`: synchronous |
+| `MatchAsync(Func<T, CancellationToken, Task>?, Action<Exception>?, CancellationToken)` | `Task` | `success`: `Task`-returning (cancellable); `failure`: synchronous |
+| `MatchAsync(Func<T, CancellationToken, ValueTask>?, Action<Exception>?, CancellationToken)` | `ValueTask` | `success`: `ValueTask`-returning (cancellable); `failure`: synchronous |
+| `MatchAsync(Action<T>?, Func<Exception, Task>?, CancellationToken)` | `Task` | `success`: synchronous; `failure`: `Task`-returning |
+| `MatchAsync(Action<T>?, Func<Exception, ValueTask>?, CancellationToken)` | `ValueTask` | `success`: synchronous; `failure`: `ValueTask`-returning |
+| `MatchAsync(Action<T>?, Func<Exception, CancellationToken, Task>?, CancellationToken)` | `Task` | `success`: synchronous; `failure`: `Task`-returning (cancellable) |
+| `MatchAsync(Action<T>?, Func<Exception, CancellationToken, ValueTask>?, CancellationToken)` | `ValueTask` | `success`: synchronous; `failure`: `ValueTask`-returning (cancellable) |
+| `MatchAsync(Func<T, Task>?, Func<Exception, Task>?, CancellationToken)` | `Task` | `success`: `Task`-returning; `failure`: `Task`-returning |
+| `MatchAsync(Func<T, ValueTask>?, Func<Exception, ValueTask>?, CancellationToken)` | `ValueTask` | `success`: `ValueTask`-returning; `failure`: `ValueTask`-returning |
+| `MatchAsync(Func<T, CancellationToken, Task>?, Func<Exception, CancellationToken, Task>?, CancellationToken)` | `Task` | `success`: `Task`-returning (cancellable); `failure`: `Task`-returning (cancellable) |
+| `MatchAsync(Func<T, CancellationToken, ValueTask>?, Func<Exception, CancellationToken, ValueTask>?, CancellationToken)` | `ValueTask` | `success`: `ValueTask`-returning (cancellable); `failure`: `ValueTask`-returning (cancellable) |
+| `MatchAsync<TResult>(Func<T, Task<TResult>>, Func<Exception, TResult>, CancellationToken)` | `Task<TResult>` | `success`: `Task`-returning; `failure`: synchronous |
+| `MatchAsync<TResult>(Func<T, ValueTask<TResult>>, Func<Exception, TResult>, CancellationToken)` | `ValueTask<TResult>` | `success`: `ValueTask`-returning; `failure`: synchronous |
+| `MatchAsync<TResult>(Func<T, CancellationToken, Task<TResult>>, Func<Exception, TResult>, CancellationToken)` | `Task<TResult>` | `success`: `Task`-returning (cancellable); `failure`: synchronous |
+| `MatchAsync<TResult>(Func<T, CancellationToken, ValueTask<TResult>>, Func<Exception, TResult>, CancellationToken)` | `ValueTask<TResult>` | `success`: `ValueTask`-returning (cancellable); `failure`: synchronous |
+| `MatchAsync<TResult>(Func<T, TResult>, Func<Exception, Task<TResult>>, CancellationToken)` | `Task<TResult>` | `success`: synchronous; `failure`: `Task`-returning |
+| `MatchAsync<TResult>(Func<T, TResult>, Func<Exception, ValueTask<TResult>>, CancellationToken)` | `ValueTask<TResult>` | `success`: synchronous; `failure`: `ValueTask`-returning |
+| `MatchAsync<TResult>(Func<T, TResult>, Func<Exception, CancellationToken, Task<TResult>>, CancellationToken)` | `Task<TResult>` | `success`: synchronous; `failure`: `Task`-returning (cancellable) |
+| `MatchAsync<TResult>(Func<T, TResult>, Func<Exception, CancellationToken, ValueTask<TResult>>, CancellationToken)` | `ValueTask<TResult>` | `success`: synchronous; `failure`: `ValueTask`-returning (cancellable) |
+| `MatchAsync<TResult>(Func<T, Task<TResult>>, Func<Exception, Task<TResult>>, CancellationToken)` | `Task<TResult>` | `success`: `Task`-returning; `failure`: `Task`-returning |
+| `MatchAsync<TResult>(Func<T, ValueTask<TResult>>, Func<Exception, ValueTask<TResult>>, CancellationToken)` | `ValueTask<TResult>` | `success`: `ValueTask`-returning; `failure`: `ValueTask`-returning |
+| `MatchAsync<TResult>(Func<T, CancellationToken, Task<TResult>>, Func<Exception, CancellationToken, Task<TResult>>, CancellationToken)` | `Task<TResult>` | `success`: `Task`-returning (cancellable); `failure`: `Task`-returning (cancellable) |
+| `MatchAsync<TResult>(Func<T, CancellationToken, ValueTask<TResult>>, Func<Exception, CancellationToken, ValueTask<TResult>>, CancellationToken)` | `ValueTask<TResult>` | `success`: `ValueTask`-returning (cancellable); `failure`: `ValueTask`-returning (cancellable) |
+
+```csharp
+public async Task MatchAsync(Func<T, Task>? success = null, Action<Exception>? failure = null, CancellationToken cancellationToken = default)
+public async ValueTask MatchAsync(Func<T, ValueTask>? success = null, Action<Exception>? failure = null, CancellationToken cancellationToken = default)
+public async Task MatchAsync(Func<T, CancellationToken, Task>? success = null, Action<Exception>? failure = null, CancellationToken cancellationToken = default)
+public async ValueTask MatchAsync(Func<T, CancellationToken, ValueTask>? success = null, Action<Exception>? failure = null, CancellationToken cancellationToken = default)
+public async Task MatchAsync(Action<T>? success = null, Func<Exception, Task>? failure = null, CancellationToken cancellationToken = default)
+public async ValueTask MatchAsync(Action<T>? success = null, Func<Exception, ValueTask>? failure = null, CancellationToken cancellationToken = default)
+public async Task MatchAsync(Action<T>? success = null, Func<Exception, CancellationToken, Task>? failure = null, CancellationToken cancellationToken = default)
+public async ValueTask MatchAsync(Action<T>? success = null, Func<Exception, CancellationToken, ValueTask>? failure = null, CancellationToken cancellationToken = default)
+public async Task MatchAsync(Func<T, Task>? success = null, Func<Exception, Task>? failure = null, CancellationToken cancellationToken = default)
+public async ValueTask MatchAsync(Func<T, ValueTask>? success = null, Func<Exception, ValueTask>? failure = null, CancellationToken cancellationToken = default)
+public async Task MatchAsync(Func<T, CancellationToken, Task>? success = null, Func<Exception, CancellationToken, Task>? failure = null, CancellationToken cancellationToken = default)
+public async ValueTask MatchAsync(Func<T, CancellationToken, ValueTask>? success = null, Func<Exception, CancellationToken, ValueTask>? failure = null, CancellationToken cancellationToken = default)
+public async Task<TResult> MatchAsync<TResult>(Func<T, Task<TResult>> success, Func<Exception, TResult> failure, CancellationToken cancellationToken = default)
+public async ValueTask<TResult> MatchAsync<TResult>(Func<T, ValueTask<TResult>> success, Func<Exception, TResult> failure, CancellationToken cancellationToken = default)
+public async Task<TResult> MatchAsync<TResult>(Func<T, CancellationToken, Task<TResult>> success, Func<Exception, TResult> failure, CancellationToken cancellationToken = default)
+public async ValueTask<TResult> MatchAsync<TResult>(Func<T, CancellationToken, ValueTask<TResult>> success, Func<Exception, TResult> failure, CancellationToken cancellationToken = default)
+public async Task<TResult> MatchAsync<TResult>(Func<T, TResult> success, Func<Exception, Task<TResult>> failure, CancellationToken cancellationToken = default)
+public async ValueTask<TResult> MatchAsync<TResult>(Func<T, TResult> success, Func<Exception, ValueTask<TResult>> failure, CancellationToken cancellationToken = default)
+public async Task<TResult> MatchAsync<TResult>(Func<T, TResult> success, Func<Exception, CancellationToken, Task<TResult>> failure, CancellationToken cancellationToken = default)
+public async ValueTask<TResult> MatchAsync<TResult>(Func<T, TResult> success, Func<Exception, CancellationToken, ValueTask<TResult>> failure, CancellationToken cancellationToken = default)
+public async Task<TResult> MatchAsync<TResult>(Func<T, Task<TResult>> success, Func<Exception, Task<TResult>> failure, CancellationToken cancellationToken = default)
+public async ValueTask<TResult> MatchAsync<TResult>(Func<T, ValueTask<TResult>> success, Func<Exception, ValueTask<TResult>> failure, CancellationToken cancellationToken = default)
+public async Task<TResult> MatchAsync<TResult>(Func<T, CancellationToken, Task<TResult>> success, Func<Exception, CancellationToken, Task<TResult>> failure, CancellationToken cancellationToken = default)
+public async ValueTask<TResult> MatchAsync<TResult>(Func<T, CancellationToken, ValueTask<TResult>> success, Func<Exception, CancellationToken, ValueTask<TResult>> failure, CancellationToken cancellationToken = default)
+```
+
+**Parameters**
+
+| Parameter | Description |
 | --- | --- |
-| `MatchAsync(Func<T, Task>?, Action<Exception>?, CancellationToken)` | `Task` |
-| `MatchAsync(Func<T, CancellationToken, Task>?, Action<Exception>?, CancellationToken)` | `Task` |
-| `MatchAsync(Action<T>?, Func<Exception, Task>?, CancellationToken)` | `Task` |
-| `MatchAsync(Action<T>?, Func<Exception, CancellationToken, Task>?, CancellationToken)` | `Task` |
-| `MatchAsync(Func<T, Task>?, Func<Exception, Task>?, CancellationToken)` | `Task` |
-| `MatchAsync(Func<T, CancellationToken, Task>?, Func<Exception, CancellationToken, Task>?, CancellationToken)` | `Task` |
-| `MatchAsync<TResult>(Func<T, Task<TResult>>, Func<Exception, TResult>, CancellationToken)` | `Task<TResult>` |
-| `MatchAsync<TResult>(Func<T, CancellationToken, Task<TResult>>, Func<Exception, TResult>, CancellationToken)` | `Task<TResult>` |
-| `MatchAsync<TResult>(Func<T, TResult>, Func<Exception, Task<TResult>>, CancellationToken)` | `Task<TResult>` |
-| `MatchAsync<TResult>(Func<T, TResult>, Func<Exception, CancellationToken, Task<TResult>>, CancellationToken)` | `Task<TResult>` |
-| `MatchAsync<TResult>(Func<T, Task<TResult>>, Func<Exception, Task<TResult>>, CancellationToken)` | `Task<TResult>` |
-| `MatchAsync<TResult>(Func<T, CancellationToken, Task<TResult>>, Func<Exception, CancellationToken, Task<TResult>>, CancellationToken)` | `Task<TResult>` |
+| `success` | The delegate to execute when the current [`Result<T>`](OnixLabs.Core.Result-T) instance is in a successful state. |
+| `failure` | The delegate to execute when the current [`Result<T>`](OnixLabs.Core.Result-T) instance is in a failed state. |
+| `cancellationToken` | The token to monitor for cancellation requests. |
 
-Each overload follows the same semantics as [`Match`](#matchactiont-actionexception): when the result is a [`Success<T>`](OnixLabs.Core.Success-T) the `success` delegate is invoked; when a [`Failure<T>`](OnixLabs.Core.Failure-T) the `failure` delegate is invoked.
+**Type Parameters**
+
+| Type Parameter | Description |
+| --- | --- |
+| `TResult` | The underlying type of the result produced by the matching delegate. |
+
+**Returns**
+
+- `Task` / `ValueTask` — A `Task` or `ValueTask` (matching the overload) that represents the asynchronous operation.
+- `Task<TResult>` / `ValueTask<TResult>` — The result of the `success` delegate if the current [`Result<T>`](OnixLabs.Core.Result-T) instance is in a successful state; otherwise, returns the result of the `failure` delegate if the current [`Result<T>`](OnixLabs.Core.Result-T) instance is in a failed state.
+
+Every overload that takes a `Task`-returning delegate has a twin that takes the equivalent `ValueTask`-returning delegate and returns `ValueTask` or `ValueTask<…>` instead of `Task` or `Task<…>`. See the overload resolution note under [Remarks](#remarks).
 
 ### Select(Action&lt;T&gt;)
 
@@ -425,14 +486,49 @@ If the current result is not a [`Success<T>`](OnixLabs.Core.Success-T), the capt
 
 ### SelectAsync Overloads
 
-The following async overloads are declared directly on `Result<T>`. Each accepts a trailing `CancellationToken token = default`.
+Asynchronously applies the selector delegate to the underlying value if the current `Result<T>` is successful; otherwise the failure is propagated. Overloads accept `Task`-returning or `ValueTask`-returning selectors, with and without a `CancellationToken` parameter, producing either a `Result` or a `Result<TResult>`. Any exception thrown by the selector is captured as a failure.
 
-| Signature | Returns |
+| Overload | Returns | Delegates |
+| --- | --- | --- |
+| `SelectAsync(Func<T, Task>, CancellationToken)` | `Task<Result>` | `selector`: `Task`-returning |
+| `SelectAsync(Func<T, ValueTask>, CancellationToken)` | `ValueTask<Result>` | `selector`: `ValueTask`-returning |
+| `SelectAsync(Func<T, CancellationToken, Task>, CancellationToken)` | `Task<Result>` | `selector`: `Task`-returning (cancellable) |
+| `SelectAsync(Func<T, CancellationToken, ValueTask>, CancellationToken)` | `ValueTask<Result>` | `selector`: `ValueTask`-returning (cancellable) |
+| `SelectAsync<TResult>(Func<T, Task<TResult>>, CancellationToken)` | `Task<Result<TResult>>` | `selector`: `Task`-returning |
+| `SelectAsync<TResult>(Func<T, ValueTask<TResult>>, CancellationToken)` | `ValueTask<Result<TResult>>` | `selector`: `ValueTask`-returning |
+| `SelectAsync<TResult>(Func<T, CancellationToken, Task<TResult>>, CancellationToken)` | `Task<Result<TResult>>` | `selector`: `Task`-returning (cancellable) |
+| `SelectAsync<TResult>(Func<T, CancellationToken, ValueTask<TResult>>, CancellationToken)` | `ValueTask<Result<TResult>>` | `selector`: `ValueTask`-returning (cancellable) |
+
+```csharp
+public async Task<Result> SelectAsync(Func<T, Task> selector, CancellationToken cancellationToken = default)
+public async ValueTask<Result> SelectAsync(Func<T, ValueTask> selector, CancellationToken cancellationToken = default)
+public async Task<Result> SelectAsync(Func<T, CancellationToken, Task> selector, CancellationToken cancellationToken = default)
+public async ValueTask<Result> SelectAsync(Func<T, CancellationToken, ValueTask> selector, CancellationToken cancellationToken = default)
+public async Task<Result<TResult>> SelectAsync<TResult>(Func<T, Task<TResult>> selector, CancellationToken cancellationToken = default)
+public async ValueTask<Result<TResult>> SelectAsync<TResult>(Func<T, ValueTask<TResult>> selector, CancellationToken cancellationToken = default)
+public async Task<Result<TResult>> SelectAsync<TResult>(Func<T, CancellationToken, Task<TResult>> selector, CancellationToken cancellationToken = default)
+public async ValueTask<Result<TResult>> SelectAsync<TResult>(Func<T, CancellationToken, ValueTask<TResult>> selector, CancellationToken cancellationToken = default)
+```
+
+**Parameters**
+
+| Parameter | Description |
 | --- | --- |
-| `SelectAsync(Func<T, Task>, CancellationToken)` | `Task<Result>` |
-| `SelectAsync(Func<T, CancellationToken, Task>, CancellationToken)` | `Task<Result>` |
-| `SelectAsync<TResult>(Func<T, Task<TResult>>, CancellationToken)` | `Task<Result<TResult>>` |
-| `SelectAsync<TResult>(Func<T, CancellationToken, Task<TResult>>, CancellationToken)` | `Task<Result<TResult>>` |
+| `selector` | The delegate to apply to the value of the current [`Result<T>`](OnixLabs.Core.Result-T) instance. |
+| `cancellationToken` | The token to monitor for cancellation requests. |
+
+**Type Parameters**
+
+| Type Parameter | Description |
+| --- | --- |
+| `TResult` | The underlying type of the result produced by the selector delegate. |
+
+**Returns**
+
+- `Task<Result>` / `ValueTask<Result>` — [`Success`](OnixLabs.Core.Success) if the current [`Result<T>`](OnixLabs.Core.Result-T) is in a successful state, and the delegate invocation is also successful; otherwise; [`Failure`](OnixLabs.Core.Failure).
+- `Task<Result<TResult>>` / `ValueTask<Result<TResult>>` — [`Success<T>`](OnixLabs.Core.Success-T) if the current [`Result<T>`](OnixLabs.Core.Result-T) is in a successful state, and the delegate invocation is also successful; otherwise; [`Failure<T>`](OnixLabs.Core.Failure-T).
+
+Every overload that takes a `Task`-returning delegate has a twin that takes the equivalent `ValueTask`-returning delegate and returns `ValueTask` or `ValueTask<…>` instead of `Task` or `Task<…>`. See the overload resolution note under [Remarks](#remarks).
 
 ### SelectMany(Func&lt;T, Result&gt;)
 
@@ -464,14 +560,49 @@ If the current result is not a [`Success<T>`](OnixLabs.Core.Success-T), the capt
 
 ### SelectManyAsync Overloads
 
-The following async overloads are declared directly on `Result<T>`. Each accepts a trailing `CancellationToken token = default`.
+Asynchronously applies a `Result`-producing selector to the underlying value if the current `Result<T>` is successful, flattening the outcome; otherwise the failure is propagated. Overloads accept `Task`-returning or `ValueTask`-returning selectors, with and without a `CancellationToken` parameter. Any exception thrown by the selector is captured as a failure.
 
-| Signature | Returns |
+| Overload | Returns | Delegates |
+| --- | --- | --- |
+| `SelectManyAsync(Func<T, Task<Result>>, CancellationToken)` | `Task<Result>` | `selector`: `Task`-returning |
+| `SelectManyAsync(Func<T, ValueTask<Result>>, CancellationToken)` | `ValueTask<Result>` | `selector`: `ValueTask`-returning |
+| `SelectManyAsync(Func<T, CancellationToken, Task<Result>>, CancellationToken)` | `Task<Result>` | `selector`: `Task`-returning (cancellable) |
+| `SelectManyAsync(Func<T, CancellationToken, ValueTask<Result>>, CancellationToken)` | `ValueTask<Result>` | `selector`: `ValueTask`-returning (cancellable) |
+| `SelectManyAsync<TResult>(Func<T, Task<Result<TResult>>>, CancellationToken)` | `Task<Result<TResult>>` | `selector`: `Task`-returning |
+| `SelectManyAsync<TResult>(Func<T, ValueTask<Result<TResult>>>, CancellationToken)` | `ValueTask<Result<TResult>>` | `selector`: `ValueTask`-returning |
+| `SelectManyAsync<TResult>(Func<T, CancellationToken, Task<Result<TResult>>>, CancellationToken)` | `Task<Result<TResult>>` | `selector`: `Task`-returning (cancellable) |
+| `SelectManyAsync<TResult>(Func<T, CancellationToken, ValueTask<Result<TResult>>>, CancellationToken)` | `ValueTask<Result<TResult>>` | `selector`: `ValueTask`-returning (cancellable) |
+
+```csharp
+public async Task<Result> SelectManyAsync(Func<T, Task<Result>> selector, CancellationToken cancellationToken = default)
+public async ValueTask<Result> SelectManyAsync(Func<T, ValueTask<Result>> selector, CancellationToken cancellationToken = default)
+public async Task<Result> SelectManyAsync(Func<T, CancellationToken, Task<Result>> selector, CancellationToken cancellationToken = default)
+public async ValueTask<Result> SelectManyAsync(Func<T, CancellationToken, ValueTask<Result>> selector, CancellationToken cancellationToken = default)
+public async Task<Result<TResult>> SelectManyAsync<TResult>(Func<T, Task<Result<TResult>>> selector, CancellationToken cancellationToken = default)
+public async ValueTask<Result<TResult>> SelectManyAsync<TResult>(Func<T, ValueTask<Result<TResult>>> selector, CancellationToken cancellationToken = default)
+public async Task<Result<TResult>> SelectManyAsync<TResult>(Func<T, CancellationToken, Task<Result<TResult>>> selector, CancellationToken cancellationToken = default)
+public async ValueTask<Result<TResult>> SelectManyAsync<TResult>(Func<T, CancellationToken, ValueTask<Result<TResult>>> selector, CancellationToken cancellationToken = default)
+```
+
+**Parameters**
+
+| Parameter | Description |
 | --- | --- |
-| `SelectManyAsync(Func<T, Task<Result>>, CancellationToken)` | `Task<Result>` |
-| `SelectManyAsync(Func<T, CancellationToken, Task<Result>>, CancellationToken)` | `Task<Result>` |
-| `SelectManyAsync<TResult>(Func<T, Task<Result<TResult>>>, CancellationToken)` | `Task<Result<TResult>>` |
-| `SelectManyAsync<TResult>(Func<T, CancellationToken, Task<Result<TResult>>>, CancellationToken)` | `Task<Result<TResult>>` |
+| `selector` | The delegate to apply to the value of the current [`Result<T>`](OnixLabs.Core.Result-T) instance. |
+| `cancellationToken` | The token to monitor for cancellation requests. |
+
+**Type Parameters**
+
+| Type Parameter | Description |
+| --- | --- |
+| `TResult` | The underlying type of the result produced by the selector delegate. |
+
+**Returns**
+
+- `Task<Result>` / `ValueTask<Result>` — [`Success`](OnixLabs.Core.Success) if the current [`Result<T>`](OnixLabs.Core.Result-T) is in a successful state, and the delegate invocation is also successful; otherwise; [`Failure`](OnixLabs.Core.Failure).
+- `Task<Result<TResult>>` / `ValueTask<Result<TResult>>` — [`Success<T>`](OnixLabs.Core.Success-T) if the current [`Result<T>`](OnixLabs.Core.Result-T) is in a successful state, and the delegate invocation is also successful; otherwise; [`Failure<T>`](OnixLabs.Core.Failure-T).
+
+Every overload that takes a `Task`-returning delegate has a twin that takes the equivalent `ValueTask`-returning delegate and returns `ValueTask` or `ValueTask<…>` instead of `Task` or `Task<…>`. See the overload resolution note under [Remarks](#remarks).
 
 ### Throw()
 

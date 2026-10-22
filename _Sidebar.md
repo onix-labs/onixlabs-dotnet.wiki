@@ -12,6 +12,7 @@
    - [Some&lt;T&gt;](OnixLabs.Core.Some)
    - [None&lt;T&gt;](OnixLabs.Core.None)
  - [OptionalEqualityComparer&lt;T&gt;](OnixLabs.Core.OptionalEqualityComparer)
+ - [OptionalExtensions](OnixLabs.Core.OptionalExtensions)
  - [Result](OnixLabs.Core.Result)
    - [Success](OnixLabs.Core.Success)
    - [Failure](OnixLabs.Core.Failure)
