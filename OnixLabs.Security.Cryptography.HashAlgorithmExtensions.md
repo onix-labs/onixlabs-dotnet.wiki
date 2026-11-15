@@ -109,7 +109,7 @@ byte[] hash = SHA256.Create().ComputeHash((ReadOnlySpan<byte>)data, offset: 1, c
 public byte[] ComputeHash(ReadOnlySpan<char> data, Encoding? encoding = null, int rounds = 1)
 ```
 
-Computes the hash value for the specified `ReadOnlySpan<char>` value by first encoding it to bytes using the specified `encoding`. When `encoding` is `null`, a default encoding is used.
+Computes the hash value for the specified `ReadOnlySpan<char>` value by first encoding it to bytes using the specified `encoding`. When `encoding` is `null`, a default encoding is used. Because the text is often a password, it is encoded into a temporary stack or pooled buffer that is zeroed after hashing, rather than into a new array that would stay on the heap until collected.
 
 | Parameter | Type | Description |
 | --- | --- | --- |

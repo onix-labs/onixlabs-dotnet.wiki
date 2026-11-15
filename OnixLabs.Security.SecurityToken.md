@@ -129,7 +129,7 @@ Determines whether the current token is equal to another object.
 public override int GetHashCode()
 ```
 
-Returns a hash code derived from the token's character content, consistent with [`Equals(SecurityToken)`](#equalssecuritytoken).
+Returns a hash code derived from the token's character content, consistent with [`Equals(SecurityToken)`](#equalssecuritytoken). Equal values produce equal hash codes; like `HashCode`, the result is randomised per process and must not be persisted.
 
 **Returns** — A 32-bit signed integer hash code.
 

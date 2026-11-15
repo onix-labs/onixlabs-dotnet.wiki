@@ -17,7 +17,7 @@ public sealed class Success : Result
 
 `Success` has no public constructor; obtain the shared instance via [`Result.Success()`](OnixLabs.Core.Result#success). All successful non-generic results share a single singleton instance — there is nothing to distinguish one success from another, so allocating multiple instances would be wasteful.
 
-`Success` is one of exactly two sealed derivations of [`Result`](OnixLabs.Core.Result). The other is [`Failure`](OnixLabs.Core.Failure).
+`Success` is one of exactly two sealed derivations of [`Result`](OnixLabs.Core.Result). The other is [`Failure`](OnixLabs.Core.Failure). Because [`Result`](OnixLabs.Core.Result) is a `closed` class, a C# 15 `switch` over `Success` and `Failure` is exhaustive without a discard arm.
 
 ## Remarks
 

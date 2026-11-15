@@ -177,7 +177,7 @@ public IReadOnlyList<T> GetLeafValues()
 
 Traverses the tree and returns the original typed leaf values in left-to-right order. Empty padding nodes are not included.
 
-**Returns** — An immutable, read-only list of `T` values, one per original leaf passed to `Create`.
+**Returns** — An immutable, read-only list of `T` values, one per original leaf passed to `Create`. The list is backed by an `ImmutableArray<T>`, and each call builds a new one.
 
 ---
 
@@ -189,7 +189,7 @@ public IReadOnlyList<Hash> GetLeafHashes()
 
 Traverses the tree and returns the leaf hashes in left-to-right order. Inherited from [`MerkleTree`](OnixLabs.Security.Cryptography.MerkleTree). Empty padding nodes added during construction to keep the tree balanced are not included in the result.
 
-**Returns** — An immutable, read-only list of [`Hash`](OnixLabs.Security.Cryptography.Hash) values, one per original leaf.
+**Returns** — An immutable, read-only list of [`Hash`](OnixLabs.Security.Cryptography.Hash) values, one per original leaf. The list is backed by an `ImmutableArray<Hash>`, and each call builds a new one.
 
 ---
 

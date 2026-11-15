@@ -32,7 +32,7 @@ The constraint `where T : Enumeration<T>` is the [curiously recurring template p
 
 `Enumeration<T>` provides the benefits of a C# `enum` — a fixed, named set of values — while allowing each entry to be a full object that can hold additional data and behaviour. This makes it well suited to modelling closed domains where each value needs more than an integer, such as states in a workflow, units of measure, or strategy selectors.
 
-Each entry is declared as a **`public static readonly` field** on the derived type. Entries are discovered automatically by reflection over the public, static, declared fields of `T`. The discovered set is computed **once per concrete type** and cached in a `FrozenSet<T>`, so repeated calls to the static query methods do not re-scan the type.
+Each entry is declared as a **`public static readonly` field** on the derived type. Entries are discovered automatically by reflection over the public, static, declared fields of `T`. The discovered set is computed **once per concrete type** and cached in a `FrozenSet<T>`, so repeated calls to the static query methods do not re-scan the type. The name and value lookups used by [`FromName`](#fromnamestring) and [`FromValue`](#fromvalueint), and the sets returned by [`GetEntries`](#getentries), [`GetNames`](#getnames) and [`GetValues`](#getvalues), are also built once per concrete type, so those methods return the same shared instance on every call.
 
 Equality and ordering are based on **value semantics**:
 
@@ -253,7 +253,7 @@ public static IReadOnlySet<(int Value, string Name)> GetEntries()
 
 #### Returns
 
-Returns a read-only set of `(int Value, string Name)` tuples.
+Returns a read-only set of `(int Value, string Name)` tuples. The set is cached per concrete type, and the same instance is returned on every call.
 
 ### GetNames()
 
@@ -265,7 +265,7 @@ public static IReadOnlySet<string> GetNames()
 
 #### Returns
 
-Returns a read-only set of entry names.
+Returns a read-only set of entry names. The set is cached per concrete type, and the same instance is returned on every call.
 
 ### GetValues()
 
@@ -277,7 +277,7 @@ public static IReadOnlySet<int> GetValues()
 
 #### Returns
 
-Returns a read-only set of entry values.
+Returns a read-only set of entry values. The set is cached per concrete type, and the same instance is returned on every call.
 
 ### CompareTo(T?)
 

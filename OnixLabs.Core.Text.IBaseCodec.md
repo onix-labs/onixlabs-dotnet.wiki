@@ -18,7 +18,7 @@ public interface IBaseCodec
 
 `IBaseCodec` is the unifying contract for the four Base-N codecs. It declares the four instance members every codec must provide — [`Encode`](#encodereadonlyspanbyte-iformatprovider), [`Decode`](#decodereadonlyspanchar-iformatprovider), [`TryEncode`](#tryencodereadonlyspanbyte-iformatprovider-out-string), and [`TryDecode`](#trydecodereadonlyspanchar-iformatprovider-out-byte) — and supplies a set of `static` convenience members.
 
-The static factory properties ([`Base16`](#base16), [`Base32`](#base32), [`Base58`](#base58), [`Base64`](#base64)) each return a newly-allocated codec instance. The static [`GetString`](#getstringreadonlyspanbyte-iformatprovider) / [`GetBytes`](#getbytesreadonlyspanchar-iformatprovider) (and their `Try` counterparts) inspect the runtime type of the supplied [`IFormatProvider`](https://learn.microsoft.com/dotnet/api/system.iformatprovider) and dispatch to the matching codec, which makes them convenient when the encoding is selected solely by the format provider.
+The static factory properties ([`Base16`](#base16), [`Base32`](#base32), [`Base58`](#base58), [`Base64`](#base64)) each return a shared codec instance: the same instance is returned on every access. The codecs are stateless and safe for concurrent use. The static [`GetString`](#getstringreadonlyspanbyte-iformatprovider) / [`GetBytes`](#getbytesreadonlyspanchar-iformatprovider) (and their `Try` counterparts) inspect the runtime type of the supplied [`IFormatProvider`](https://learn.microsoft.com/dotnet/api/system.iformatprovider) and dispatch to the matching codec, which makes them convenient when the encoding is selected solely by the format provider.
 
 The `Encode`/`Decode` operations throw a [`FormatException`](https://learn.microsoft.com/dotnet/api/system.formatexception) on failure, whereas the `Try*` operations report failure through their `bool` return value and produce an empty result.
 
@@ -28,42 +28,42 @@ Every codec treats an empty input as a successful no-op, producing an empty `str
 
 | Property | Type | Description |
 | --- | --- | --- |
-| [`Base16`](#base16) | [`Base16Codec`](OnixLabs.Core.Text.Base16Codec) | Gets a new [`Base16Codec`](OnixLabs.Core.Text.Base16Codec) instance. |
-| [`Base32`](#base32) | [`Base32Codec`](OnixLabs.Core.Text.Base32Codec) | Gets a new [`Base32Codec`](OnixLabs.Core.Text.Base32Codec) instance. |
-| [`Base58`](#base58) | [`Base58Codec`](OnixLabs.Core.Text.Base58Codec) | Gets a new [`Base58Codec`](OnixLabs.Core.Text.Base58Codec) instance. |
-| [`Base64`](#base64) | [`Base64Codec`](OnixLabs.Core.Text.Base64Codec) | Gets a new [`Base64Codec`](OnixLabs.Core.Text.Base64Codec) instance. |
+| [`Base16`](#base16) | [`Base16Codec`](OnixLabs.Core.Text.Base16Codec) | Gets the shared [`Base16Codec`](OnixLabs.Core.Text.Base16Codec) instance. |
+| [`Base32`](#base32) | [`Base32Codec`](OnixLabs.Core.Text.Base32Codec) | Gets the shared [`Base32Codec`](OnixLabs.Core.Text.Base32Codec) instance. |
+| [`Base58`](#base58) | [`Base58Codec`](OnixLabs.Core.Text.Base58Codec) | Gets the shared [`Base58Codec`](OnixLabs.Core.Text.Base58Codec) instance. |
+| [`Base64`](#base64) | [`Base64Codec`](OnixLabs.Core.Text.Base64Codec) | Gets the shared [`Base64Codec`](OnixLabs.Core.Text.Base64Codec) instance. |
 
 ### Base16
 
 ```csharp
-public static Base16Codec Base16 => new();
+public static Base16Codec Base16 { get; }
 ```
 
-Gets a newly-allocated [`Base16Codec`](OnixLabs.Core.Text.Base16Codec) instance.
+Gets the shared [`Base16Codec`](OnixLabs.Core.Text.Base16Codec) instance, which is stateless and safe for concurrent use. Every access returns the same instance.
 
 ### Base32
 
 ```csharp
-public static Base32Codec Base32 => new();
+public static Base32Codec Base32 { get; }
 ```
 
-Gets a newly-allocated [`Base32Codec`](OnixLabs.Core.Text.Base32Codec) instance.
+Gets the shared [`Base32Codec`](OnixLabs.Core.Text.Base32Codec) instance, which is stateless and safe for concurrent use. Every access returns the same instance.
 
 ### Base58
 
 ```csharp
-public static Base58Codec Base58 => new();
+public static Base58Codec Base58 { get; }
 ```
 
-Gets a newly-allocated [`Base58Codec`](OnixLabs.Core.Text.Base58Codec) instance.
+Gets the shared [`Base58Codec`](OnixLabs.Core.Text.Base58Codec) instance, which is stateless and safe for concurrent use. Every access returns the same instance.
 
 ### Base64
 
 ```csharp
-public static Base64Codec Base64 => new();
+public static Base64Codec Base64 { get; }
 ```
 
-Gets a newly-allocated [`Base64Codec`](OnixLabs.Core.Text.Base64Codec) instance.
+Gets the shared [`Base64Codec`](OnixLabs.Core.Text.Base64Codec) instance, which is stateless and safe for concurrent use. Every access returns the same instance.
 
 ## Static Methods
 

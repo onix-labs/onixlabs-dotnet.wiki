@@ -39,8 +39,8 @@ At a high level, the library provides:
 
 | Item | Supported |
 | --- | --- |
-| Target frameworks | .NET 8.0, .NET 9.0, .NET 10.0 |
-| Language version | C# 14 |
+| Target frameworks | .NET 8.0, .NET 9.0, .NET 10.0, .NET 11.0 |
+| Language version | C# 15 |
 | Nullable reference types | Enabled |
 | License | Apache-2.0 |
 

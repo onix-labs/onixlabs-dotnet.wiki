@@ -99,6 +99,12 @@ Repeats the current `string` by the specified number of repetitions. Returns `st
 
 **Returns** — A new `string` representing the repetition of the current `string`.
 
+**Exceptions**
+
+| Exception | Condition |
+| --- | --- |
+| `OverflowException` | The length of the result would exceed `int.MaxValue`. |
+
 ```csharp
 string line = "ab".Repeat(3); // "ababab"
 ```
@@ -479,4 +485,5 @@ string wrapped = "value".Wrap("<<", ">>"); // "<<value>>"
 - [OnixLabs.Core.ObjectExtensions](OnixLabs.Core.ObjectExtensions)
 - [OnixLabs.Core.RandomExtensions](OnixLabs.Core.RandomExtensions)
 - [OnixLabs.Core.ReadOnlySequenceExtensions](OnixLabs.Core.ReadOnlySequenceExtensions)
+- [OnixLabs.Core.ReadOnlySpanExtensions](OnixLabs.Core.ReadOnlySpanExtensions)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)

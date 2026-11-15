@@ -845,7 +845,7 @@ Exports the Ed25519 private key as an encrypted RFC 7468 PEM-encoded string usin
 public EddsaPublicKey GetPublicKey()
 ```
 
-Derives the 32-byte Ed25519 public key from this private key's seed using the Ed25519 scalar-multiplication formula. The seed is zeroed from the intermediate stack buffer immediately after derivation.
+Derives the 32-byte Ed25519 public key from this private key's seed using the Ed25519 scalar-multiplication formula. The public key is derived the first time it is needed (by this method or by signing) and then reused by the same instance, because it is not secret and the seed never changes. The decrypted seed is zeroed from the intermediate stack buffer immediately after use.
 
 **Returns** — A new [`EddsaPublicKey`](OnixLabs.Security.Cryptography.EddsaPublicKey) corresponding to this private key.
 

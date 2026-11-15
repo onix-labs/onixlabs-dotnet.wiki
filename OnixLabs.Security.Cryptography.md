@@ -112,9 +112,18 @@ All types are in the `OnixLabs.Security.Cryptography` namespace.
 
 | Item | Supported |
 | --- | --- |
-| Target frameworks | .NET 8.0, .NET 9.0, .NET 10.0 |
-| Language version | C# 14 |
+| Target frameworks | .NET 8.0, .NET 9.0, .NET 10.0, .NET 11.0 |
+| Language version | C# 15 |
 | License | Apache-2.0 |
+
+### Package Dependencies
+
+`Pkcs8PrivateKeyInfo` is not part of the shared framework on any target, so each target framework references `System.Security.Cryptography.Pkcs` from its own runtime's servicing line.
+
+| Package | .NET 8.0 | .NET 9.0 | .NET 10.0 | .NET 11.0 |
+| --- | --- | --- | --- | --- |
+| [OnixLabs.Core](OnixLabs.Core) | Same version | Same version | Same version | Same version |
+| `System.Security.Cryptography.Pkcs` | 8.0.2 | 9.0.23 | 10.0.15 | 11.0.0 |
 
 ## See Also
 

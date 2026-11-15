@@ -135,7 +135,9 @@ Initializes a new instance of the `Sha3` class and resets the sponge state via `
 | --- | --- | --- |
 | [`Initialize()`](#initialize) | `void` | Resets the hash algorithm to its initial state. |
 | [`HashCore(byte[], int, int)`](#hashcorebyte-int-int) | `void` | Routes data written to the object into the sponge absorb phase. |
+| [`HashCore(ReadOnlySpan<byte>)`](#hashcorereadonlyspanbyte) | `void` | Routes span data written to the object into the sponge absorb phase. |
 | [`HashFinal()`](#hashfinal) | `byte[]` | Finalises the hash computation and returns the digest. |
+| [`TryHashFinal(Span<byte>, out int)`](#tryhashfinalspanbyte-out-int) | `bool` | Finalises the hash computation and writes the digest into the specified destination. |
 
 ---
 
@@ -213,7 +215,7 @@ Creates and returns a new instance of the [`Sha3Shake256`](OnixLabs.Security.Cry
 public sealed override void Initialize()
 ```
 
-Resets the hash algorithm to its initial state, clearing the sponge state array, the block-size counter, and the result buffer. Called automatically by the constructor and by `HashAlgorithm` after each `ComputeHash` call.
+Resets the hash algorithm to its initial state, clearing the sponge state array and the block-size counter. Called automatically by the constructor and by `HashAlgorithm` after each `ComputeHash` call.
 
 ### HashCore(byte[], int, int)
 
@@ -229,6 +231,18 @@ Routes data written to the object into the Keccak sponge absorb phase. Input is 
 | `ibStart` | `int` | The offset into `array` at which to begin reading. |
 | `cbSize` | `int` | The number of bytes to read from `array`. |
 
+### HashCore(ReadOnlySpan&lt;byte&gt;)
+
+```csharp
+protected override void HashCore(ReadOnlySpan<byte> source)
+```
+
+Routes span data written to the object into the Keccak sponge absorb phase, in the same way as [`HashCore(byte[], int, int)`](#hashcorebyte-int-int), which delegates to this overload. The span-based `HashAlgorithm` members, such as `TryComputeHash(ReadOnlySpan<byte>, Span<byte>, out int)`, call this method without copying the input to an array.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `source` | `ReadOnlySpan<byte>` | The input data to absorb. |
+
 ### HashFinal()
 
 ```csharp
@@ -238,6 +252,21 @@ protected override byte[] HashFinal()
 Finalises the sponge computation. Applies FIPS 202 multi-rate padding using the configured delimiter, performs the final Keccak-f[1600] permutation(s), and squeezes the requested number of bytes from the state.
 
 **Returns** — A `byte[]` containing the computed hash. The array length equals `HashSize / 8`.
+
+### TryHashFinal(Span&lt;byte&gt;, out int)
+
+```csharp
+protected override bool TryHashFinal(Span<byte> destination, out int bytesWritten)
+```
+
+Finalises the sponge computation in the same way as [`HashFinal()`](#hashfinal), writing the digest directly into `destination` instead of allocating an array. `HashFinal()` delegates to this method.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `destination` | `Span<byte>` | The buffer that receives the computed hash. |
+| `bytesWritten` | `out int` | When this method returns, contains `HashSize / 8` on success; otherwise, `0`. |
+
+**Returns** — `true` if `destination` is at least `HashSize / 8` bytes long and the hash was written; otherwise, `false`.
 
 ---
 

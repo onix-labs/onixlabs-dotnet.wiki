@@ -29,8 +29,8 @@ All types are in the `OnixLabs.Security` namespace.
 
 | Item | Supported |
 | --- | --- |
-| Target frameworks | .NET 8.0, .NET 9.0, .NET 10.0 |
-| Language version | C# 14 |
+| Target frameworks | .NET 8.0, .NET 9.0, .NET 10.0, .NET 11.0 |
+| Language version | C# 15 |
 | License | Apache-2.0 |
 
 ## See Also

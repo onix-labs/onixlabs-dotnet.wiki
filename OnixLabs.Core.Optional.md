@@ -13,7 +13,7 @@ Represents an **optional value** — a functional *Optional* (also known as *May
 ## Definition
 
 ```csharp
-public abstract class Optional<T> : IValueEquatable<Optional<T>>
+public closed class Optional<T> : IValueEquatable<Optional<T>>
     where T : notnull
 ```
 
@@ -30,7 +30,19 @@ public abstract class Optional<T> : IValueEquatable<Optional<T>>
 - [`Some<T>`](OnixLabs.Core.Some) — a *present* value, holding the underlying `T` in its `Value` property.
 - [`None<T>`](OnixLabs.Core.None) — an *absent* value, carrying no data.
 
-The base constructor is `internal`, and both cases are `sealed`, so the only instances that can exist are `Some<T>` and `None<T>`. This lets you pattern-match exhaustively over the two cases, or use the [`Match`](#matchactiont-action), [`Select`](#selecttresultfunct-tresult), and [`SelectMany`](#selectmanytresultfunct-optionaltresult) methods to operate on the value without ever touching `null`.
+`Optional<T>` is a C# 15 `closed` class: it cannot be instantiated directly, its constructor is `private protected`, and both cases are `sealed`, so the only instances that can exist are `Some<T>` and `None<T>`. This lets you pattern-match exhaustively over the two cases, or use the [`Match`](#matchactiont-action), [`Select`](#selecttresultfunct-tresult), and [`SelectMany`](#selectmanytresultfunct-optionaltresult) methods to operate on the value without ever touching `null`.
+
+Because the hierarchy is closed, the compiler knows that `Some<T>` and `None<T>` are the only cases. With C# 15, a `switch` over them is exhaustive without a discard arm:
+
+```csharp
+string message = optional switch
+{
+    Some<int> some => $"Value: {some.Value}",
+    None<int> => "No value"
+};
+```
+
+This works on every target framework, including .NET 8.0. Consumers compiling with an earlier language version see no change and can keep their existing discard arms.
 
 There are several ways to construct an `Optional<T>`, and they differ in how they treat default values:
 

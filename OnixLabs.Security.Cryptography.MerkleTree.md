@@ -175,7 +175,7 @@ public IReadOnlyList<Hash> GetLeafHashes()
 
 Traverses the tree and returns the leaf hashes in left-to-right order. Empty padding nodes added during construction to keep the tree balanced are not included in the result.
 
-**Returns** — An immutable, read-only list of `Hash` values, one per original leaf.
+**Returns** — An immutable, read-only list of `Hash` values, one per original leaf. The list is backed by an `ImmutableArray<Hash>`, and each call builds a new one.
 
 ---
 

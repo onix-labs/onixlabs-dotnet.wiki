@@ -24,7 +24,7 @@ public sealed class None<T> : Optional<T>
 
 ## Remarks
 
-`None<T>` is one of the two cases of [`Optional<T>`](OnixLabs.Core.Optional) and signifies that **no value is present**. It carries no data and exposes no public members of its own beyond those inherited from `Optional<T>`.
+`None<T>` is one of the two cases of [`Optional<T>`](OnixLabs.Core.Optional) and signifies that **no value is present**. Because `Optional<T>` is a `closed` class, a C# 15 `switch` over `Some<T>` and `None<T>` is exhaustive without a discard arm. It carries no data and exposes no public members of its own beyond those inherited from `Optional<T>`.
 
 The constructor is `private`. A single shared instance is allocated per closed type `T` and is accessible through the static [`Optional<T>.None`](OnixLabs.Core.Optional#none) field. You should never need to reference `None<T>` by type directly — use the static field, the [`Of`](OnixLabs.Core.Optional#oft) factory, or an implicit `null` conversion to obtain an absent optional.
 

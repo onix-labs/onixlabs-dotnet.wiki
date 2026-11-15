@@ -65,5 +65,6 @@ TimeOnly time = now.ToTimeOnly(); // 14:30
 - [OnixLabs.Core.ObjectExtensions](OnixLabs.Core.ObjectExtensions)
 - [OnixLabs.Core.RandomExtensions](OnixLabs.Core.RandomExtensions)
 - [OnixLabs.Core.ReadOnlySequenceExtensions](OnixLabs.Core.ReadOnlySequenceExtensions)
+- [OnixLabs.Core.ReadOnlySpanExtensions](OnixLabs.Core.ReadOnlySpanExtensions)
 - [OnixLabs.Core.StringExtensions](OnixLabs.Core.StringExtensions)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)

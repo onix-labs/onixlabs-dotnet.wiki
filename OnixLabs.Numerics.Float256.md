@@ -1737,7 +1737,10 @@ Returns the string representation of the current value using the `G` (general) f
 public string ToString(string? format, IFormatProvider? formatProvider = null)
 ```
 
-Returns the string representation using the specified format and format provider. The `G` and `R` specifiers produce a round-trip representation with up to 73 significant digits; precision-bearing specifiers (`N`, `F`, `C`, `P`, etc.) route through `NumberInfo` for correct padding and grouping. NaN and infinity symbols are always sourced from the `NumberFormatInfo` of the supplied provider.
+Returns the string representation using the specified format and format provider. The `G` and `R` specifiers produce a round-trip representation with up to 73 significant digits, for values of any magnitude, including values whose integer part has more digits than the requested precision; precision-bearing specifiers (`N`, `F`, `C`, `P`, etc.) route through `NumberInfo` for correct padding and grouping. NaN and infinity symbols are always sourced from the `NumberFormatInfo` of the supplied provider.
+
+> **Note**
+> The round-trip output does not always parse back to exactly the same bits: some values come back a few units in the last place out.
 
 | Parameter | Type | Description |
 | --- | --- | --- |
@@ -1833,7 +1836,7 @@ Returns the string representation using the specified format and format provider
 | `explicit operator Half(Float256)` | Converts to the nearest `Half` (via `double`); may lose precision. |
 | `explicit operator float(Float256)` | Converts to the nearest `float` (via `double`); may lose precision. |
 | `explicit operator double(Float256)` | Converts to the nearest `double`; rounds to nearest, ties-to-even, saturating to ±infinity on overflow. |
-| `explicit operator decimal(Float256)` | Converts via `double` intermediate (doubly-rounded); throws `OverflowException` for NaN, infinity, or out-of-range. |
+| `explicit operator decimal(Float256)` | Converts exactly from the binary significand and exponent, rounding once to nearest, ties-to-even, at the largest scale (up to 28) whose rounded 96-bit mantissa fits; trailing fractional zeros are removed, so the result carries its shortest scale. Magnitudes below 0.5E-28 (and negative zero) convert to `0`. The result is the same on every target framework, and `decimal` values with up to 29 significant digits round-trip (for example, `(decimal)(Float256)0.1m` is `0.1m`). Throws `OverflowException` for NaN, infinity, or once the magnitude rounds to 2^96. |
 | `explicit operator BigDecimal(Float256)` | Converts to an exact `BigDecimal`; throws `OverflowException` for NaN or infinity. |
 | `explicit operator Float256(BigDecimal)` | Converts a `BigDecimal` to the nearest `Float256`; saturates to ±infinity on overflow. |
 | `explicit operator Float256(BigInteger)` | Converts a `BigInteger` to the nearest `Float256`; saturates to ±infinity on overflow. |

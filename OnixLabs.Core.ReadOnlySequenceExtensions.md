@@ -55,5 +55,6 @@ sequence.CopyTo(out byte[] bytes);
 - [OnixLabs.Core.ISpanParsableExtensions](OnixLabs.Core.ISpanParsableExtensions)
 - [OnixLabs.Core.ObjectExtensions](OnixLabs.Core.ObjectExtensions)
 - [OnixLabs.Core.RandomExtensions](OnixLabs.Core.RandomExtensions)
+- [OnixLabs.Core.ReadOnlySpanExtensions](OnixLabs.Core.ReadOnlySpanExtensions)
 - [OnixLabs.Core.StringExtensions](OnixLabs.Core.StringExtensions)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)

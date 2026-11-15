@@ -26,9 +26,18 @@ dotnet add package OnixLabs.DependencyInjection
 
 | Item | Supported |
 | --- | --- |
-| Target frameworks | .NET 8.0, .NET 9.0, .NET 10.0 |
-| Language version | C# 14 |
+| Target frameworks | .NET 8.0, .NET 9.0, .NET 10.0, .NET 11.0 |
+| Language version | C# 15 |
 | License | Apache-2.0 |
+
+### Package Dependencies
+
+Each target framework references `Microsoft.Extensions.DependencyInjection.Abstractions` from its own runtime's servicing line. On .NET 11.0 the abstractions are part of the shared framework, so there is no package reference.
+
+| Package | .NET 8.0 | .NET 9.0 | .NET 10.0 | .NET 11.0 |
+| --- | --- | --- | --- | --- |
+| [OnixLabs.Core](OnixLabs.Core) | Same version | Same version | Same version | Same version |
+| `Microsoft.Extensions.DependencyInjection.Abstractions` | 8.0.2 | 9.0.23 | 10.0.15 | Shared framework (no package reference) |
 
 ## See Also
 

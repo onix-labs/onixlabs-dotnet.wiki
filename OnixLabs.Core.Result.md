@@ -13,10 +13,22 @@ Represents a non-generic result value that signifies either the successful compl
 ## Definition
 
 ```csharp
-public abstract class Result : IValueEquatable<Result>
+public closed class Result : IValueEquatable<Result>
 ```
 
-`Result` is an abstract base class with exactly two sealed derivations, [`Success`](OnixLabs.Core.Success) and [`Failure`](OnixLabs.Core.Failure). Its constructor is `internal`, so the only way to obtain a `Result` is through the static factory members described below or the implicit conversion from `Exception`.
+`Result` is a C# 15 `closed` class with exactly two sealed derivations, [`Success`](OnixLabs.Core.Success) and [`Failure`](OnixLabs.Core.Failure). It cannot be instantiated directly, and its constructor is `private protected`, so no other assembly can derive from it; the only way to obtain a `Result` is through the static factory members described below or the implicit conversion from `Exception`.
+
+Because the hierarchy is closed, the compiler knows that `Success` and `Failure` are the only cases. With C# 15, a `switch` over them is exhaustive without a discard arm:
+
+```csharp
+string message = result switch
+{
+    Success => "Done.",
+    Failure failure => $"Error: {failure.Exception.Message}"
+};
+```
+
+This works on every target framework, including .NET 8.0. Consumers compiling with an earlier language version see no change and can keep their existing discard arms.
 
 For results that carry a value on success, see [Result&lt;T&gt;](OnixLabs.Core.Result-T).
 

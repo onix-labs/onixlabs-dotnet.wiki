@@ -57,5 +57,6 @@ string picked = Random.Shared.Next(colors);
 - [OnixLabs.Core.ISpanParsableExtensions](OnixLabs.Core.ISpanParsableExtensions)
 - [OnixLabs.Core.ObjectExtensions](OnixLabs.Core.ObjectExtensions)
 - [OnixLabs.Core.ReadOnlySequenceExtensions](OnixLabs.Core.ReadOnlySequenceExtensions)
+- [OnixLabs.Core.ReadOnlySpanExtensions](OnixLabs.Core.ReadOnlySpanExtensions)
 - [OnixLabs.Core.StringExtensions](OnixLabs.Core.StringExtensions)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)

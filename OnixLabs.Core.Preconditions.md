@@ -31,6 +31,7 @@ Key behaviours:
 - **`CallerArgumentExpression`** — every `Require…` member captures the caller's argument expression text into its `parameterName` parameter automatically (unless an explicit value is supplied), so the thrown `ArgumentException` / `ArgumentNullException` / `ArgumentOutOfRangeException` reports the offending expression. The `Check…` members do not capture a parameter name, because they validate state rather than a named argument.
 - **`[NotNull]` flow analysis** — the null-guarding members annotate their `value` parameter with `[NotNull]`, so after a successful call the compiler treats the value as non-null. These members also *return* the non-null value, enabling fluent assignment such as `Some<T> Some(T value) => new(RequireNotNull(value));`.
 - **Narrowing returns** — the `…IsFailure`, `…IsSuccess`, `…IsNone` and `…IsSome` members return the value cast to the asserted concrete type (`Failure`, `Success<T>`, `None<T>`, and so on), so a single call both validates and narrows.
+- **Lazy interpolated messages** — [`Check`](#checkbool-ref-preconditioninterpolatedstringhandler) and [`Require`](#requirebool-ref-preconditioninterpolatedstringhandler-string) have overloads that take a [`PreconditionInterpolatedStringHandler`](OnixLabs.Core.PreconditionInterpolatedStringHandler). When the message is an interpolated string, the compiler selects these overloads automatically and passes the condition to the handler, so the message is only formatted when the condition is `false`. No code changes are needed. Because the holes are not evaluated when the check passes, any side effects inside the `{…}` holes only run when the check fails.
 
 ## Examples
 
@@ -64,6 +65,9 @@ public void Ship(Order order)
 {
     // Throws InvalidOperationException if the condition is false.
     Check(order.IsPaid, "Order must be paid before it can be shipped.");
+
+    // The interpolated message is only formatted if the check fails.
+    Check(order.Lines.Count > 0, $"Order '{order.Reference}' has no lines.");
 }
 ```
 
@@ -108,6 +112,7 @@ All members are static. They are grouped below by the exception type they throw.
 | Method | Returns | Description |
 | --- | --- | --- |
 | [`Check(bool, string)`](#checkbool-string) | `void` | Fails when the specified condition is `false`. |
+| [`Check(bool, ref PreconditionInterpolatedStringHandler)`](#checkbool-ref-preconditioninterpolatedstringhandler) | `void` | Fails when the specified condition is `false`; the interpolated message is only formatted on failure. |
 | [`CheckIsFailure(Result, string)`](#checkisfailureresult-string) | `Failure` | Fails when the `Result` is not a `Failure`. |
 | [`CheckIsSuccess(Result, string)`](#checkissuccessresult-string) | `Success` | Fails when the `Result` is not a `Success`. |
 | [`CheckIsFailure<T>(Result<T>, string)`](#checkisfailuretresultt-string) | `Failure<T>` | Fails when the `Result<T>` is not a `Failure<T>`. |
@@ -124,6 +129,7 @@ All members are static. They are grouped below by the exception type they throw.
 | Method | Returns | Description |
 | --- | --- | --- |
 | [`Require(bool, string, string?)`](#requirebool-string-string) | `void` | Fails when the specified condition is `false`. |
+| [`Require(bool, ref PreconditionInterpolatedStringHandler, string?)`](#requirebool-ref-preconditioninterpolatedstringhandler-string) | `void` | Fails when the specified condition is `false`; the interpolated message is only formatted on failure. |
 | [`RequireIsFailure(Result, string, string?)`](#requireisfailureresult-string-string) | `Failure` | Fails when the `Result` is not a `Failure`. |
 | [`RequireIsSuccess(Result, string, string?)`](#requireissuccessresult-string-string) | `Success` | Fails when the `Result` is not a `Success`. |
 | [`RequireIsFailure<T>(Result<T>, string, string?)`](#requireisfailuretresultt-string-string) | `Failure<T>` | Fails when the `Result<T>` is not a `Failure<T>`. |
@@ -168,6 +174,32 @@ Performs a general pre-condition check that fails when the specified condition i
 | Exception | Condition |
 | --- | --- |
 | `InvalidOperationException` | `condition` is `false`. |
+
+### Check(bool, ref PreconditionInterpolatedStringHandler)
+
+```csharp
+public static void Check(
+    bool condition,
+    [InterpolatedStringHandlerArgument(nameof(condition))] ref PreconditionInterpolatedStringHandler message)
+```
+
+Performs a general pre-condition check that fails when the specified condition is `false`. The compiler selects this overload when `message` is an interpolated string, and passes `condition` to the [`PreconditionInterpolatedStringHandler`](OnixLabs.Core.PreconditionInterpolatedStringHandler), so the message is only formatted when `condition` is `false`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `condition` | `bool` | The condition to check. |
+| `message` | `ref PreconditionInterpolatedStringHandler` | The interpolated exception message to throw when `condition` is `false`, which is only formatted when `condition` is `false`. |
+
+**Exceptions**
+
+| Exception | Condition |
+| --- | --- |
+| `InvalidOperationException` | `condition` is `false`. |
+
+```csharp
+// order.Reference is only read, and the message only built, when the check fails.
+Check(order.IsPaid, $"Order '{order.Reference}' must be paid before it can be shipped.");
+```
 
 ### CheckIsFailure(Result, string)
 
@@ -425,6 +457,34 @@ Performs a general pre-condition requirement that fails when the specified condi
 | Exception | Condition |
 | --- | --- |
 | `ArgumentException` | `condition` is `false`. |
+
+### Require(bool, ref PreconditionInterpolatedStringHandler, string?)
+
+```csharp
+public static void Require(
+    bool condition,
+    [InterpolatedStringHandlerArgument(nameof(condition))] ref PreconditionInterpolatedStringHandler message,
+    string? parameterName = null)
+```
+
+Performs a general pre-condition requirement that fails when the specified condition is `false`. The compiler selects this overload when `message` is an interpolated string, and passes `condition` to the [`PreconditionInterpolatedStringHandler`](OnixLabs.Core.PreconditionInterpolatedStringHandler), so the message is only formatted when `condition` is `false`.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `condition` | `bool` | The condition to check. |
+| `message` | `ref PreconditionInterpolatedStringHandler` | The interpolated exception message to throw when `condition` is `false`, which is only formatted when `condition` is `false`. |
+| `parameterName` | `string?` | The name of the invalid parameter. |
+
+**Exceptions**
+
+| Exception | Condition |
+| --- | --- |
+| `ArgumentException` | `condition` is `false`. |
+
+```csharp
+// The message is only built when no entry matches.
+Require(found, $"Entry '{name}' not found in {typeof(T).Name}.", nameof(name));
+```
 
 ### RequireIsFailure(Result, string, string?)
 
@@ -807,4 +867,5 @@ Requires that the specified value is a defined member of the enumeration type `T
 - [OnixLabs.Core.Result&lt;T&gt;](OnixLabs.Core.Result-T)
 - [OnixLabs.Core.Optional](OnixLabs.Core.Optional)
 - [OnixLabs.Core.Specification](OnixLabs.Core.Specification)
+- [OnixLabs.Core.PreconditionInterpolatedStringHandler](OnixLabs.Core.PreconditionInterpolatedStringHandler)
 - [OnixLabs.Core on NuGet](https://www.nuget.org/packages/OnixLabs.Core)

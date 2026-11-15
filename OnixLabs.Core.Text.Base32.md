@@ -300,7 +300,7 @@ Determines whether the current instance is equal to another object.
 public override int GetHashCode()
 ```
 
-Returns a hash code for the current instance, derived from its byte content.
+Returns a hash code for the current instance, derived from its byte content. Equal values produce equal hash codes; like `HashCode`, the result is randomised per process and must not be persisted.
 
 **Returns** — A 32-bit signed integer hash code.
 

@@ -52,6 +52,7 @@ Foundational patterns, primitives, abstractions, and general-purpose extensions.
 | [Specification&lt;T&gt;](OnixLabs.Core.Specification) | Composable specification pattern over LINQ expression trees. |
 | [CriteriaSpecification&lt;T&gt;](OnixLabs.Core.CriteriaSpecification) | Concrete criteria-based specification. |
 | [Preconditions](OnixLabs.Core.Preconditions) | Guard-clause helpers (`Check`, `Require`, `RequireNotNull`). |
+| [PreconditionInterpolatedStringHandler](OnixLabs.Core.PreconditionInterpolatedStringHandler) | Interpolated string handler that formats precondition messages only when the precondition fails. |
 | [IValueEquatable&lt;T&gt;](OnixLabs.Core.IValueEquatable) | Value-based equality contract. |
 | [IValueComparable&lt;T&gt;](OnixLabs.Core.IValueComparable) | Value-based comparison contract. |
 | [IBinaryConvertible](OnixLabs.Core.IBinaryConvertible) | Conversion to a `byte[]`. |
@@ -64,6 +65,7 @@ Foundational patterns, primitives, abstractions, and general-purpose extensions.
 | [ObjectExtensions](OnixLabs.Core.ObjectExtensions) | Functional and conversion helpers for `object`. |
 | [RandomExtensions](OnixLabs.Core.RandomExtensions) | Extensions for `Random`. |
 | [ReadOnlySequenceExtensions](OnixLabs.Core.ReadOnlySequenceExtensions) | Extensions for `ReadOnlySequence<T>`. |
+| [ReadOnlySpanExtensions](OnixLabs.Core.ReadOnlySpanExtensions) | Content hash codes for `ReadOnlySpan<byte>` and `ReadOnlySpan<char>`. |
 | [StringExtensions](OnixLabs.Core.StringExtensions) | Extensions for `string`. |
 
 ### OnixLabs.Core.Collections
@@ -115,8 +117,8 @@ Foundational patterns, primitives, abstractions, and general-purpose extensions.
 
 | Item | Supported |
 | --- | --- |
-| Target frameworks | .NET 8.0, .NET 9.0, .NET 10.0 |
-| Language version | C# 14 |
+| Target frameworks | .NET 8.0, .NET 9.0, .NET 10.0, .NET 11.0 |
+| Language version | C# 15 |
 | License | Apache-2.0 |
 
 ## See Also

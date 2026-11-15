@@ -17,7 +17,7 @@ public sealed class Failure : Result
 
 `Failure` has no public constructor; obtain an instance via [`Result.Failure(Exception)`](OnixLabs.Core.Result#failureexception) or the implicit conversion from `Exception`.
 
-`Failure` is one of exactly two sealed derivations of [`Result`](OnixLabs.Core.Result). The other is [`Success`](OnixLabs.Core.Success).
+`Failure` is one of exactly two sealed derivations of [`Result`](OnixLabs.Core.Result). The other is [`Success`](OnixLabs.Core.Success). Because [`Result`](OnixLabs.Core.Result) is a `closed` class, a C# 15 `switch` over `Success` and `Failure` is exhaustive without a discard arm.
 
 ## Remarks
 

@@ -24,7 +24,7 @@ public sealed class Success<T> : Result<T>
 
 ## Remarks
 
-`Success<T>` is the success rail of the railway-oriented `Result<T>` pattern. It is one of exactly two sealed derivations of the abstract base class [`Result<T>`](OnixLabs.Core.Result-T) (the other being [`Failure<T>`](OnixLabs.Core.Failure-T)).
+`Success<T>` is the success rail of the railway-oriented `Result<T>` pattern. It is one of exactly two sealed derivations of the closed base class [`Result<T>`](OnixLabs.Core.Result-T) (the other being [`Failure<T>`](OnixLabs.Core.Failure-T)), so a C# 15 `switch` over `Success<T>` and `Failure<T>` is exhaustive without a discard arm.
 
 Key behaviours:
 

@@ -273,7 +273,7 @@ Determines whether this instance is equal to another object.
 public override int GetHashCode()
 ```
 
-Returns a hash code derived from the content of the underlying byte array.
+Returns a hash code derived from the content of the underlying byte array. Equal values produce equal hash codes; like `HashCode`, the result is randomised per process and must not be persisted.
 
 **Returns** — A 32-bit signed integer hash code.
 

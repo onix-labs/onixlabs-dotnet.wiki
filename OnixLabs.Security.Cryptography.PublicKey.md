@@ -251,7 +251,7 @@ Computes a [`Hash`](OnixLabs.Security.Cryptography.Hash) of the raw public key b
 public override int GetHashCode()
 ```
 
-Returns a hash code for the current instance, combining the runtime type and the content of the key bytes.
+Returns a hash code for the current instance, combining the runtime type and the content of the key bytes. Equal values produce equal hash codes; like `HashCode`, the result is randomised per process and must not be persisted.
 
 **Returns** — A 32-bit signed integer hash code.
 

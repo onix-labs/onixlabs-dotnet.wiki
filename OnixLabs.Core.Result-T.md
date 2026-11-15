@@ -13,7 +13,7 @@ Represents a generic result value that signifies either the successful productio
 ## Definition
 
 ```csharp
-public abstract class Result<T> : IValueEquatable<Result<T>>, IDisposable, IAsyncDisposable
+public closed class Result<T> : IValueEquatable<Result<T>>, IDisposable, IAsyncDisposable
 ```
 
 ### Type Parameters
@@ -22,7 +22,19 @@ public abstract class Result<T> : IValueEquatable<Result<T>>, IDisposable, IAsyn
 | --- | --- |
 | `T` | The type of the underlying value carried by a successful result. There is no constraint on `T`; reference types, value types, and nullable types are all permitted. |
 
-`Result<T>` is an abstract base class with exactly two sealed derivations, [`Success<T>`](OnixLabs.Core.Success-T) and [`Failure<T>`](OnixLabs.Core.Failure-T). Its constructor is `internal`, so the only way to obtain a `Result<T>` is through the static factory members below, the implicit conversions from `T` or `Exception`, or the combinators of [Result](OnixLabs.Core.Result).
+`Result<T>` is a C# 15 `closed` class with exactly two sealed derivations, [`Success<T>`](OnixLabs.Core.Success-T) and [`Failure<T>`](OnixLabs.Core.Failure-T). It cannot be instantiated directly, and its constructor is `private protected`, so no other assembly can derive from it; the only way to obtain a `Result<T>` is through the static factory members below, the implicit conversions from `T` or `Exception`, or the combinators of [Result](OnixLabs.Core.Result).
+
+Because the hierarchy is closed, the compiler knows that `Success<T>` and `Failure<T>` are the only cases. With C# 15, a `switch` over them is exhaustive without a discard arm:
+
+```csharp
+string message = result switch
+{
+    Success<int> success => $"Value: {success.Value}",
+    Failure<int> failure => $"Error: {failure.Exception.Message}"
+};
+```
+
+This works on every target framework, including .NET 8.0. Consumers compiling with an earlier language version see no change and can keep their existing discard arms.
 
 For results that carry no value on success, see [Result](OnixLabs.Core.Result).
 
@@ -371,12 +383,6 @@ Executes the delegate that matches the current state and returns its result.
 
 **Returns** — The result of `success` applied to the value when successful; otherwise the result of `failure` applied to the exception.
 
-**Exceptions**
-
-| Exception | Condition |
-| --- | --- |
-| `InvalidOperationException` | The result is neither a `Success<T>` nor a `Failure<T>` (an unrecognised result type). |
-
 ### MatchAsync Overloads
 
 Asynchronously executes the delegate that matches the state of the current `Result<T>`. Overloads cover combinations of synchronous, `Task`-returning, and `ValueTask`-returning `success`/`failure` delegates (at least one asynchronous), with and without a `CancellationToken` parameter, for both the `void` and value-returning (`<TResult>`) forms. Both delegates are optional in the `void` forms.
@@ -648,12 +654,6 @@ Returns a hash code for the current result. A [`Success<T>`](OnixLabs.Core.Succe
 
 **Returns** — A 32-bit signed integer hash code.
 
-**Exceptions**
-
-| Exception | Condition |
-| --- | --- |
-| `InvalidOperationException` | The result is neither a `Success<T>` nor a `Failure<T>` (an unrecognised result type). |
-
 ### ToString()
 
 ```csharp
@@ -663,12 +663,6 @@ public sealed override string ToString()
 Returns the string representation of the underlying value (or `string.Empty` when the value is `null`) for a [`Success<T>`](OnixLabs.Core.Success-T), or the message of the captured exception for a [`Failure<T>`](OnixLabs.Core.Failure-T).
 
 **Returns** — `Value.ToString()`/empty string when successful; otherwise `Exception.Message`.
-
-**Exceptions**
-
-| Exception | Condition |
-| --- | --- |
-| `InvalidOperationException` | The result is neither a `Success<T>` nor a `Failure<T>` (an unrecognised result type). |
 
 ## Operators
 

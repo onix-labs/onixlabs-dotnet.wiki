@@ -20,7 +20,11 @@ public readonly partial struct Secret :
 
 ## Remarks
 
-`Secret` wraps sensitive byte data — such as a password, key material, or private token — and protects it in memory using OS-level data protection (`System.Security.Cryptography.ProtectedData`). The plaintext bytes are never stored directly; they are encrypted on construction and decrypted on demand via [`AsReadOnlySpan()`](#asreadonlyspan) and [`AsReadOnlyMemory()`](#asreadonlymemory).
+`Secret` wraps sensitive byte data — such as a password, key material, or private token — and protects it in memory using OS-level data protection (`System.Security.Cryptography.ProtectedData`). The plaintext bytes are never stored directly; they are encrypted on construction and decrypted on demand via [`CopyTo(Span<byte>)`](#copytospanbyte), [`AsReadOnlySpan()`](#asreadonlyspan) and [`AsReadOnlyMemory()`](#asreadonlymemory). The temporary copy made by each constructor is zeroed as soon as it has been encrypted.
+
+**Keeping plaintext off the heap**
+
+`AsReadOnlySpan()` and `AsReadOnlyMemory()` decrypt the secret into a new array on every call. That array stays on the heap until the garbage collector reclaims it, and it cannot be zeroed through the returned span or memory. When the plaintext must not linger, use [`CopyTo(Span<byte>)`](#copytospanbyte) to decrypt into a buffer you own, sized by [`Length`](#length), and zero it with `CryptographicOperations.ZeroMemory` when you are done. The `ToString` overloads follow the same pattern internally: they decrypt into a temporary buffer (on the stack for secrets of up to 256 bytes) and zero it after formatting.
 
 In addition to encryption, a SHA-256 hash of the original bytes is computed on construction and stored as a [`Hash`](OnixLabs.Security.Cryptography.Hash). This hash is used for equality comparisons, allowing two `Secret` values to be compared without exposing the underlying plaintext.
 
@@ -154,6 +158,22 @@ Initializes a new instance of the `Secret` struct from a `ReadOnlySequence<byte>
 | --- | --- |
 | [`CryptographicException`](https://learn.microsoft.com/en-us/dotnet/api/system.security.cryptography.cryptographicexception) | The SHA-256 hash of the secret value could not be computed. |
 
+## Properties
+
+| Property | Type | Description |
+| --- | --- | --- |
+| [`Length`](#length) | `int` | Gets the length of the secret value, in bytes. |
+
+---
+
+### Length
+
+```csharp
+public int Length { get; }
+```
+
+Gets the length of the secret value, in bytes, or zero for a default `Secret`. Use it to size the buffer passed to [`CopyTo(Span<byte>)`](#copytospanbyte). Reading `Length` does not decrypt the secret.
+
 ## Static Methods
 
 | Method | Returns | Description |
@@ -251,6 +271,7 @@ Tries to parse a base-encoded character span into a `Secret`. When `provider` is
 | --- | --- | --- |
 | [`AsReadOnlyMemory()`](#asreadonlymemory) | `ReadOnlyMemory<byte>` | Decrypts and returns the underlying bytes as a `ReadOnlyMemory<byte>`. |
 | [`AsReadOnlySpan()`](#asreadonlyspan) | `ReadOnlySpan<byte>` | Decrypts and returns the underlying bytes as a `ReadOnlySpan<byte>`. |
+| [`CopyTo(Span<byte>)`](#copytospanbyte) | `void` | Decrypts the underlying bytes into the specified buffer, without placing plaintext on the heap. |
 | [`Dispose()`](#dispose) | `void` | Zeros and frees the protected key material from memory. |
 | [`Equals(Secret)`](#equalssecret) | `bool` | Determines whether this instance equals another `Secret` by comparing their SHA-256 hashes. |
 | [`Equals(object?)`](#equalsobject) | `bool` | Determines whether this instance equals another object. |
@@ -268,6 +289,8 @@ public ReadOnlyMemory<byte> AsReadOnlyMemory()
 ```
 
 Decrypts the protected data and returns the plaintext bytes as a [`ReadOnlyMemory<byte>`](https://learn.microsoft.com/en-us/dotnet/api/system.readonlymemory-1). Returns `ReadOnlyMemory<byte>.Empty` if the instance has been disposed. Satisfies `IBinaryConvertible`.
+
+Each call decrypts the secret into a new array, which stays on the heap until it is collected and cannot be zeroed through the returned value. To keep plaintext off the heap, use [`CopyTo(Span<byte>)`](#copytospanbyte) with a buffer you zero after use.
 
 **Returns** — A `ReadOnlyMemory<byte>` containing the decrypted secret bytes, or empty if disposed.
 
@@ -287,6 +310,8 @@ public ReadOnlySpan<byte> AsReadOnlySpan()
 
 Decrypts the protected data and returns the plaintext bytes as a [`ReadOnlySpan<byte>`](https://learn.microsoft.com/en-us/dotnet/api/system.readonlyspan-1). Returns `ReadOnlySpan<byte>.Empty` if the instance has been disposed. Satisfies `IBinaryConvertible`.
 
+Each call decrypts the secret into a new array, which stays on the heap until it is collected and cannot be zeroed through the returned value. To keep plaintext off the heap, use [`CopyTo(Span<byte>)`](#copytospanbyte) with a buffer you zero after use.
+
 **Returns** — A `ReadOnlySpan<byte>` over the decrypted secret bytes, or empty if disposed.
 
 **Exceptions**
@@ -294,6 +319,46 @@ Decrypts the protected data and returns the plaintext bytes as a [`ReadOnlySpan<
 | Exception | Condition |
 | --- | --- |
 | [`ObjectDisposedException`](https://learn.microsoft.com/en-us/dotnet/api/system.objectdisposedexception) | The underlying `ProtectedData` has been disposed. |
+
+---
+
+### CopyTo(Span&lt;byte&gt;)
+
+```csharp
+public void CopyTo(Span<byte> destination)
+```
+
+Copies the decrypted secret value into the specified destination, without placing plaintext on the heap. Only the first [`Length`](#length) bytes of `destination` are written. Unlike [`AsReadOnlySpan()`](#asreadonlyspan) and [`AsReadOnlyMemory()`](#asreadonlymemory), the plaintext exists only in `destination`; zero it with `CryptographicOperations.ZeroMemory` when done.
+
+| Parameter | Type | Description |
+| --- | --- | --- |
+| `destination` | `Span<byte>` | The buffer that receives the secret value, which must be at least `Length` bytes long. |
+
+**Exceptions**
+
+| Exception | Condition |
+| --- | --- |
+| [`ObjectDisposedException`](https://learn.microsoft.com/en-us/dotnet/api/system.objectdisposedexception) | The underlying `ProtectedData` has been disposed. |
+| [`ArgumentException`](https://learn.microsoft.com/en-us/dotnet/api/system.argumentexception) | `destination` is shorter than `Length`. |
+
+```csharp
+using System.Security.Cryptography;
+using OnixLabs.Security.Cryptography;
+
+using Secret secret = new Secret("p@ssw0rd"u8);
+
+Span<byte> plaintext = stackalloc byte[secret.Length];
+
+try
+{
+    secret.CopyTo(plaintext);
+    // Use plaintext...
+}
+finally
+{
+    CryptographicOperations.ZeroMemory(plaintext);
+}
+```
 
 ---
 
@@ -345,7 +410,7 @@ Determines whether this instance is equal to another object.
 public override int GetHashCode()
 ```
 
-Returns a hash code derived from the stored SHA-256 hash of the underlying secret bytes.
+Returns a hash code derived from the stored SHA-256 hash of the underlying secret bytes. The secret is not decrypted. Like `HashCode`, the result is randomised per process and must not be persisted.
 
 **Returns** — A 32-bit signed integer hash code.
 

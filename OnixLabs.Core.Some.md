@@ -24,7 +24,7 @@ public sealed class Some<T> : Optional<T>
 
 ## Remarks
 
-`Some<T>` is one of the two cases of [`Optional<T>`](OnixLabs.Core.Optional) and signifies that a value is **present**. Instances are created through:
+`Some<T>` is one of the two cases of [`Optional<T>`](OnixLabs.Core.Optional) and signifies that a value is **present**. Because `Optional<T>` is a `closed` class, a C# 15 `switch` over `Some<T>` and `None<T>` is exhaustive without a discard arm. Instances are created through:
 
 - [`Optional<T>.Some(T)`](OnixLabs.Core.Optional#somet) — wraps any non-`null` value, preserving value-type defaults such as `0`.
 - [`Optional<T>.Of(T?)`](OnixLabs.Core.Optional#oft) — for non-`null`, non-default values only.
